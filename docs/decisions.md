@@ -51,3 +51,11 @@ Toutes prises avec Dada en décembre 2026.
 
 ## Premier test utilisateur (10/12)
 - La personne n'a pas compris tout de suite que l'appli parlait d'alcool : le nom évite exprès le mot. Ajout d'une accroche sous le nom (« Ta conso d'alcool, sans jugement »), du mot « alcool » dès la première phrase de l'accueil, dans le titre de la page et les descriptions.
+
+## Écran « Ajouter un verre » allégé (10/12)
+- Écran jugé « trop chargé » par Dada. Maquette validée : `docs/maquettes/ajout-verre.html`.
+- **Un seul titre** : le bandeau « Mon Verre Clair » est masqué sur cet écran, « Aide » devient un « ? » sur la ligne du titre.
+- **« Quand » replié** en une ligne (« Aujourd'hui · 16:09 · Modifier »), déplié d'un tap ; déplié d'office pour un autre jour.
+- Le format de bière n'est plus répété sous le nom (les puces demi / 33 cl / pinte sont juste au-dessus). La barre de validation n'apparaît qu'après un premier choix.
+- Écartés : ajout en un tap avec « Annuler » (casse « Ajouter N boissons »), fusion des formats dans la ligne (cache le choix qui change le calcul). Inchangés : compteur − n +, étoile, bouton + central.
+- À regarder à l'usage : si les mêmes verres reviennent presque toujours, pousser les favoris plutôt qu'alléger encore l'écran.

@@ -10,7 +10,7 @@ let store, drinks = [], profile = {}, favs = [];
 let weekStart = monday(new Date());
 let tab = "mois", selDay = sod(new Date()), monthRef = new Date(), beerSize = "demi", undo = null, tt = 0;
 // Écran « Ajouter un verre »
-let addAgo = 0, addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false;
+let addAgo = 0, addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false, whenOpen = false;
 let wz = 0, wzWhy = null, wzGoal = 10; // accueil : étape, raison, objectif
 const specs = new Map(); // clé -> boisson, rempli au rendu
 let installEvt = null;
@@ -96,13 +96,13 @@ function viewSemaine() {
 }
 
 /* ---------- ajouter un verre ---------- */
-function pickBtn(s, label, sub) {
+function pickBtn(s, label, sub, hideFmt) {
   const k = reg(s), n = basket.filter(b => b.k === k).reduce((a, b) => a + b.n, 0), on = isFav(favs, s);
   // « Bière légère · demi 25 cl » : le nom sur une ligne, le format passe dans la ligne du dessous.
   const [nm, fmtPart] = (label || s.n).split(" · ");
   const par = /^(.+?) \((.+)\)$/.exec(nm); // « Digestif (cognac, calvados) » : précisions en dessous
   if (par && !fmtPart) { label = par[1]; sub = par[2] + (sub ? " · " + sub : ""); }
-  if (fmtPart) { label = nm; sub = fmtPart + (s.fam === "biere" && sub && !sub.startsWith(fmtPart) ? " · " + sub.replace(/^\d+([,.]\d+)? cl · /, "") : ""); }
+  if (fmtPart) { const rest = s.fam === "biere" && sub && !sub.startsWith(fmtPart) ? sub.replace(/^\d+([,.]\d+)? cl · /, "") : ""; label = nm; sub = hideFmt ? rest : fmtPart + (rest ? " · " + rest : ""); }
   return `<div class="pick${n ? " in" : ""}"><button class="pa" data-pick="${esc(k)}" tabindex="-1" aria-hidden="true">${icon(family(s))}<span><strong${(label || s.n).length > 17 ? ' class="long"' : ""}>${esc(label || s.n)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button><div class="step"><button data-minus="${esc(k)}" ${n ? "" : "disabled"} aria-label="Un ${esc(s.n)} de moins">−</button><output aria-live="polite" aria-label="${n} ${esc(s.n)}">${n}</output><button data-pick="${esc(k)}" aria-label="Un ${esc(s.n)} de plus">+</button></div><button class="star" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Retirer des favoris" : "Mettre en favori"} : ${esc(s.n)}">${STAR(on)}</button></div>`;
 }
 function allDrinksHTML() {
@@ -110,7 +110,7 @@ function allDrinksHTML() {
   let body;
   if (famTab === "biere") {
     const sizes = Object.entries(BEER_SIZES).map(([k, z]) => `<button class="chip${k === beerSize ? " on" : ""}" data-size="${k}" aria-pressed="${k === beerSize}">${esc(z.label)} <small>(${fmt(z.ml / 10)} cl)</small></button>`).join("");
-    body = `<div class="row nowrap">${sizes}</div>` + Object.entries(BEER_TIERS).map(([k, t]) => pickBtn(beer(k, beerSize), "", `${t.window} · ${t.examples}`)).join("") + PRESETS.filter(p => p.fam === "biere").map(p => pickBtn(p, "", p.s)).join("");
+    body = `<div class="row nowrap">${sizes}</div>` + Object.entries(BEER_TIERS).map(([k, t]) => pickBtn(beer(k, beerSize), "", `${t.window} · ${t.examples}`, true)).join("") + PRESETS.filter(p => p.fam === "biere").map(p => pickBtn(p, "", p.s)).join("");
   } else body = PRESETS.filter(p => p.fam === famTab).map(p => pickBtn(p, "", p.s)).join("");
   return `<div class="fts">${tabs}</div><div class="picks">${body}</div>
   <details class="custom"><summary>Boisson personnalisée</summary><form class="form" id="custom"><label>Nom<input id="cn" maxlength="40" placeholder="Ex. bière de Noël"></label><div class="row"><label>Volume (cl)<input id="cv" type="number" inputmode="decimal" min="1" max="200" step="0.5" required></label><label>Degré (%)<input id="cd" type="number" inputmode="decimal" min="0.5" max="80" step="0.1" required></label></div><button class="btn soft" type="submit">Ajouter à ma sélection</button></form></details>`;
@@ -130,25 +130,31 @@ function viewAjouter() {
     return `<button class="chip${on ? " on" : ""}" data-aday="${key(d)}" aria-pressed="${on}">${esc(lab)}</button>`;
   }).join("");
   const older = addDay < addDays(today, -6);
-  const when = isTodaySel()
+  // « Quand » : une ligne tant qu'on note un verre de maintenant ; déplié d'office pour un autre jour.
+  const open = whenOpen || !isTodaySel() || otherDay;
+  const hourRow = isTodaySel()
     ? `<div class="hour"><input type="time" id="atime" value="${esc(addTime || hm(now.getTime()))}" aria-label="Heure"><button class="chip${!addTime && !addAgo ? " on" : ""}" data-ago="0">Maintenant</button><button class="chip${addAgo === 60 ? " on" : ""}" data-ago="60">−1 h</button><button class="chip${addAgo === 120 ? " on" : ""}" data-ago="120">−2 h</button></div>`
     : `<div class="chips">${MOMENTS.map(m => `<button class="chip${addMoment === m.k ? " on" : ""}" data-mom="${m.k}" aria-pressed="${addMoment === m.k}">${esc(m.label)}</button>`).join("")}</div>
        <label class="inl">ou à une heure précise <input type="time" id="ptime" value="${esc(addTime || "")}"></label>`;
+  const when = open
+    ? `<div class="whenx"><div class="wh"><h3>Quand ?</h3>${isTodaySel() && !otherDay ? `<button class="lk" data-act="closewhen">Fermer</button>` : ""}</div>
+       <div class="chips scroll">${chips}<button class="chip${older || otherDay ? " on" : ""}" data-act="otherday">Autre jour</button></div>
+       ${older || otherDay ? `<label class="inl">Date <input type="date" id="adate" max="${key(today)}" value="${key(addDay)}"></label>` : ""}
+       ${hourRow}</div>`
+    : `<button class="when-line" data-act="openwhen" aria-expanded="false"><span aria-hidden="true">🕐</span><span>Aujourd'hui · ${esc(addTime || hm(now.getTime()))}</span><span class="lk">Modifier</span></button>`;
   const favHTML = favs.length ? `<div class="picks">${favs.map(f => pickBtn(f, "", fmt(f.ml / 10) + " cl · " + fmt(f.deg) + " %")).join("")}</div>`
     : `<p class="note">Touche l'étoile ☆ d'une boisson pour la retrouver ici en un geste.</p>`;
   const nb = basket.reduce((a, b) => a + b.n, 0);
   const need = !isTodaySel() && !addMoment && !addTime;
   const bask = nb ? `<ul class="list card bask">${basket.map((b, i) => `<li>${icon(family(b.s))}<span>${esc(b.s.n)}${b.n > 1 ? " ×" + b.n : ""}<br><span class="note">${esc(verres(units(b.s.ml, b.s.deg) * b.n))} standard</span></span><button class="x" data-unb="${i}" aria-label="Retirer ${esc(b.s.n)}">−</button></li>`).join("")}</ul>` : "";
-  return `<h1>Ajouter un verre</h1>
-  <h3>Quand ?</h3><div class="chips scroll">${chips}<button class="chip${older || otherDay ? " on" : ""}" data-act="otherday">Autre jour</button></div>
-  ${older || otherDay ? `<label class="inl">Date <input type="date" id="adate" max="${key(today)}" value="${key(addDay)}"></label>` : ""}
+  return `<div class="th"><h1>Ajouter un verre</h1><button class="help q" data-act="help" aria-label="Aide">?</button></div>
   ${when}
   <h3>Mes favoris</h3>${favHTML}
   <h3>Toutes les boissons</h3>${allDrinksHTML()}
   ${bask}
-  <div class="ctabar"><button class="btn" data-act="save" ${!nb || need ? "disabled" : ""}>${!nb ? "Touche une boisson" : need ? "Choisis un moment" : `Ajouter ${nb} boisson${nb > 1 ? "s" : ""} · ${esc(addWhenLabel())}`}</button></div>`;
+  ${nb ? `<div class="ctabar"><button class="btn" data-act="save" ${need ? "disabled" : ""}>${need ? "Choisis un moment" : `Ajouter ${nb} boisson${nb > 1 ? "s" : ""} · ${esc(addWhenLabel())}`}</button></div>` : ""}`;
 }
-function resetAdd(day) { addAgo = 0; addDay = sod(day || new Date()); addTime = null; addMoment = null; basket = []; otherDay = false; }
+function resetAdd(day) { whenOpen = false; addAgo = 0; addDay = sod(day || new Date()); addTime = null; addMoment = null; basket = []; otherDay = false; }
 
 /* ---------- mon bilan ---------- */
 function momentsHTML() {
@@ -328,6 +334,7 @@ function render() {
   const cur = r === "bilan" ? "semaine" : r;
   for (const a of document.querySelectorAll("nav.tabbar a")) { if (a.dataset.r === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
   document.body.classList.toggle("wizard", r === "bienvenue");
+  document.body.classList.toggle("add", r === "ajouter");
   banners();
   const v = { semaine: viewSemaine, ajouter: viewAjouter, bilan: viewBilan, historique: viewHistorique, conduite: viewConduite, profil: viewProfil, bienvenue: viewBienvenue }[r];
   $("view").innerHTML = v();
@@ -369,7 +376,7 @@ async function finishWizard(to) { await saveProfile({ onboarded: true, favs }); 
 document.addEventListener("click", async e => {
   const t = e.target.closest("button,a[data-addon],[data-act]"); if (!t) return;
   const ds = t.dataset;
-  if (t.id === "helpbtn") return openSheet("help");
+  if (t.id === "helpbtn" || ds.act === "help") return openSheet("help");
   if (ds.act === "closesheet") return closeSheet();
   // accueil
   if (ds.wfav) { favs = toggleFav(favs, specs.get(ds.wfav)); return rerender(); }
@@ -389,6 +396,8 @@ document.addEventListener("click", async e => {
   if (ds.del) { const d = drinks.find(x => x.id === ds.del); if (!d) return; if (!await safe(() => store.removeDrink(d.id))) return; await reload(); rerender(); return toast("Verre supprimé.", async () => { await safe(() => store.addDrinks([d])); await reload(); render(); }); }
   // ajouter
   if (ds.aday) { addAgo = 0; addDay = parseKey(ds.aday); addTime = null; addMoment = null; otherDay = false; return rerender(); }
+  if (ds.act === "openwhen") { whenOpen = true; return rerender(); }
+  if (ds.act === "closewhen") { whenOpen = false; return rerender(); }
   if (ds.act === "otherday") { otherDay = true; return rerender(); }
   if (ds.ago) { const m = +ds.ago; addAgo = m; if (!m) addTime = null; else { const x = new Date(Date.now() - m * 60000); if (key(x) !== key(new Date())) { addDay = sod(x); addMoment = null; } addTime = hm(x.getTime()); } return rerender(); }
   if (ds.mom) { addMoment = addMoment === ds.mom ? null : ds.mom; addTime = null; return rerender(); }

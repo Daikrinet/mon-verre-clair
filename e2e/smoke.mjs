@@ -18,7 +18,7 @@ await p.click('[data-wfav^="Bière légère"]'); await p.click('[data-wfav^="Vin
 await p.screenshot({ path: out + "/0-accueil3.png", fullPage: true }); await wide("wz3");
 await p.click('[data-wz="save"]'); await p.selectOption("#ps", "h"); await p.fill("#pw", "75");
 await p.screenshot({ path: out + "/0-accueil4.png", fullPage: true }); await wide("wz4");
-await p.click('[data-wz="done"]'); await p.waitForSelector(".ctabar");
+await p.click('[data-wz="done"]'); await p.waitForSelector(".picks");
 console.log("favoris:", await p.locator("h3:has-text('Mes favoris') + .picks .pick").count());
 // aujourd'hui : 2 favoris
 await p.locator("h3:has-text('Mes favoris') + .picks .pa").nth(0).click();
@@ -28,8 +28,8 @@ console.log("cta:", await p.textContent('[data-act="save"]'));
 await p.dblclick('[data-act="save"]'); await p.waitForSelector(".bars");
 console.log("en base:", await count(), "(attendu 2)");
 // jour passé avec moment
-await p.click('nav a.add'); await p.waitForSelector(".ctabar");
-await p.locator("[data-aday]").nth(2).click();
+await p.click('nav a.add'); await p.waitForSelector(".picks");
+await p.click(".when-line"); await p.locator("[data-aday]").nth(2).click();
 await p.click('[data-ft="cocktail"]'); await p.click('[data-pick^="Spritz"]'); await p.click('[data-pick^="Mojito"]');
 console.log("cta sans moment:", await p.textContent('[data-act="save"]'));
 await p.click('[data-mom="apero"]'); await p.click('[data-fav^="Mojito"]');
