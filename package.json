@@ -1,0 +1,14 @@
+{
+  "name": "mon-carnet-alcool",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "TZ=Europe/Paris node --test tests/*.test.js",
+    "e2e": "node e2e/smoke.mjs . /tmp && node e2e/offline.mjs ."
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "playwright-core": "^1.49.1",
+    "serve-handler": "^6.1.8"
+  }
+}

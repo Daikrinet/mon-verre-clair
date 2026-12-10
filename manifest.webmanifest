@@ -1,0 +1,17 @@
+{
+  "name": "Mon Verre Clair",
+  "short_name": "Verre Clair",
+  "description": "Fais le point sur tes verres de la semaine, sans jugement. Tes données restent sur ton téléphone.",
+  "lang": "fr",
+  "start_url": "./#bilan",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ff7a59",
+  "background_color": "#fff1e8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { last7Days, weekStats, comparisonText } from "../js/week.js";
+import { beer, units } from "../js/calc.js";
+
+const NOW = new Date(2026, 11, 10, 12, 0);
+const mk = (date, spec = beer("legere", "demi")) => ({ id: "x" + Math.random(), t: date.getTime(), ...spec, u: units(spec.ml, spec.deg) });
+const days = last7Days(NOW);
+function sampleWeek() { const out = []; [0, 1, 0, 2, 4, 5, 2].forEach((n, i) => { for (let k = 0; k < n; k++) { const d = new Date(days[i]); d.setHours(20, k); out.push(mk(d)); } }); return out; }
+
+test("last7Days : 7 jours, aujourd'hui en dernier", () => { assert.equal(days.length, 7); assert.equal(days[6].getDate(), 10); assert.equal(days[0].getDate(), 4); assert.equal(days[0].getHours(), 0); });
+test("semaine exemple de la maquette", () => {
+  const s = weekStats(sampleWeek(), NOW);
+  assert.equal(s.total, 14); assert.equal(s.daysZero, 2); assert.equal(s.daysOver2, 2); assert.equal(s.exceeds, true);
+  assert.equal(s.kcal, 1400); assert.equal(s.croissants, 6); assert.deepEqual(s.perDay, [0, 1, 0, 2, 4, 5, 2]);
+  assert.equal(s.eurosYear, 2200); // 14 × 3 € × 52 = 2184 → 2200
+});
+test("aucun jour sans alcool suffit à dépasser", () => {
+  const ds = days.map(d => { const x = new Date(d); x.setHours(19); return mk(x); });
+  const s = weekStats(ds, NOW); assert.equal(s.total, 7); assert.equal(s.exceeds, true);
+});
+test("sous les repères", () => { const s = weekStats([mk(new Date(2026, 11, 9, 20))], NOW); assert.equal(s.exceeds, false); assert.equal(s.daysZero, 6); });
+test("hors fenêtre ignoré (avant et futur)", () => { const s = weekStats([mk(new Date(2026, 11, 3, 23, 59)), mk(new Date(2026, 11, 11, 1))], NOW); assert.equal(s.total, 0); });
+test("23 h 59 reste sur son jour", () => assert.deepEqual(weekStats([mk(new Date(2026, 11, 9, 23, 59))], NOW).perDay, [0, 0, 0, 0, 0, 1, 0]));
+test("changement d'heure : 7 jours distincts", () => assert.equal(new Set(last7Days(new Date(2026, 2, 30, 12)).map(d => d.getDate())).size, 7));
+test("textes de comparaison", () => {
+  assert.equal(comparisonText(true), "Tu fais partie des 22 % d'adultes qui dépassent les repères. Près de 8 sur 10 restent en dessous.");
+  assert.equal(comparisonText(true, "h"), "Tu fais partie des 30 % d'hommes qui dépassent les repères. 7 sur 10 restent en dessous.");
+  assert.equal(comparisonText(true, "f"), "Tu fais partie des 15 % de femmes qui dépassent les repères. Plus de 8 sur 10 restent en dessous.");
+  assert.equal(comparisonText(false), "Comme près de 8 adultes sur 10, tu restes sous les repères.");
+  assert.equal(comparisonText(false, "h"), "Comme 7 hommes sur 10, tu restes sous les repères.");
+  assert.equal(comparisonText(false, "f"), "Comme plus de 8 femmes sur 10, tu restes sous les repères.");
+});
+
+import { resultPhrase, dotsOver } from "../js/week.js";
+test("M1 : 0,4 verre n'est pas « aucun verre »", () => {
+  const s = weekStats([mk(new Date(2026, 11, 9, 20), { n: "Pastis", fam: "fort", ml: 15, deg: 33, sucre: 0 })], NOW);
+  assert.equal(s.total, 0); assert.ok(s.totalExact > 0);
+  assert.doesNotMatch(resultPhrase(s), /Aucun verre/);
+  assert.match(resultPhrase(weekStats([], NOW)), /Aucun verre/);
+});
+test("M2 : points colorés selon le sexe", () => { assert.equal(dotsOver(), 2); assert.equal(dotsOver("h"), 3); assert.equal(dotsOver("f"), 2); });
