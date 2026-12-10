@@ -76,6 +76,8 @@ L'installation est recommandée. Sur iPhone, Safari peut effacer les données d'
 > **À chaque modification publiée, incrémente `VERSION` dans `sw.js`.** Sinon, les téléphones gardent l'ancienne version en cache. Le fichier `_headers` empêche la mise en cache du service worker et de la page.
 
 ## Développement
+Pour reprendre le projet (avec ou sans Claude) : lire `CLAUDE.md`, puis le dossier `docs/` (décisions, design, calculs, parcours, déploiement, backlog).
+
 Il n'y a aucune étape de build : les fichiers de la racine sont servis tels quels (HTML, CSS, modules JavaScript natifs).
 
 ```

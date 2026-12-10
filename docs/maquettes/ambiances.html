@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquettes faisons le point</title>
+<meta name="claude:search" content="Trois maquettes d'écrans mobiles pour un bilan express de la consommation d'alcool de la semaine. Chaque ambiance montre l'écran de saisie des verres jour par jour et l'écran de résultat avec équivalents concrets et comparaison douce. Planche de design d'application à comparer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;800&family=Outfit:wght@300;400;600;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, bienveillant, jamais alarmiste
+   IDEA une planche de designer : trois ambiances, chacune en deux écrans de téléphone
+   PICTURE les téléphones eux-mêmes, saisie puis résultat
+   COLOUR planche neutre ; chaque ambiance a sa palette propre
+   TYPE Outfit pour la planche ; Fredoka, Outfit, Baloo 2 dans les maquettes
+   LAYOUT une bande par ambiance, deux téléphones côte à côte, carrousel sur mobile */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#17161a);--ink:light-dark(#1d1b20,#f1eee8);--mute:light-dark(#5d5862,#b3adb8);--line:light-dark(#e1ddd4,#2c2a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.lead{max-width:62ch;color:var(--mute);margin:0}
+.dir{border-top:1px solid var(--line)}
+.dir h2{font-size:26px;line-height:1.1;margin:0 0 4px}
+.dir p{margin:0 0 18px;color:var(--mute);max-width:60ch}
+.row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.row>figure{flex:none;scroll-snap-align:center;margin:0}
+figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:8px}
+.phone{width:300px;height:620px;border-radius:40px;padding:10px;background:#111;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.scr{height:100%;border-radius:31px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-font);display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:13px;font-weight:600}
+.in{padding:8px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ttl{font-size:25px;line-height:1.1;font-weight:700;margin:4px 0 0}
+.sub{font-size:14px;opacity:.8;margin:0}
+.day{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:8px;background:var(--p-card);border-radius:16px;padding:7px 10px}
+.day b{font-size:14px}
+.gl{display:flex;gap:3px;flex-wrap:wrap}
+.gl svg{width:20px;height:22px}
+.zero{font-size:13px;opacity:.65}
+.pm{display:flex;gap:6px}
+.pm span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p-soft);font-weight:700;font-size:17px}
+.cta{margin-top:auto;border-radius:18px;padding:14px;text-align:center;font-weight:700;font-size:17px;background:var(--p-acc);color:var(--p-on)}
+.big{font-size:52px;line-height:1;font-weight:700;color:var(--p-big)}
+.hero{border-radius:24px;padding:16px;background:var(--p-hero);display:flex;align-items:center;gap:12px}
+.hero svg{width:64px;height:76px;flex:none}
+.eq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eq div{background:var(--p-card);border-radius:16px;padding:10px}
+.eq strong{display:block;font-size:20px;line-height:1.15}
+.eq small{font-size:12.5px;opacity:.8}
+.cmp{background:var(--p-card);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.35}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dots i{flex:1;height:10px;border-radius:5px;background:var(--p-soft)}
+.dots i.me{background:var(--p-acc)}
+.rep{font-size:12.5px;opacity:.75;line-height:1.35}
+.ghost{text-align:center;font-size:14px;font-weight:600;opacity:.85}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* Ambiance A : pêche et menthe */
+.A{--p-bg:#fff1e8;--p-ink:#3a2a2a;--p-card:#ffffff;--p-soft:#ffd9c6;--p-acc:#ff7a59;--p-on:#fff;--p-big:#ff7a59;--p-hero:#c9f0df;--p-font:Fredoka,Nunito,sans-serif}
+/* Ambiance B : lagon du soir */
+.B{--p-bg:#0f3b3a;--p-ink:#f4efe6;--p-card:#175150;--p-soft:#24605e;--p-acc:#ffb38a;--p-on:#2a1a12;--p-big:#ffd7a8;--p-hero:#1d5a58;--p-font:Outfit,sans-serif}
+/* Ambiance C : carnet ensoleillé */
+.C{--p-bg:#ffffff;--p-ink:#1f2a44;--p-card:#eef5ff;--p-soft:#ffe58a;--p-acc:#2f7cf6;--p-on:#fff;--p-big:#1f2a44;--p-hero:#ffe58a;--p-font:"Baloo 2",Nunito,sans-serif}
+.C .ttl{font-weight:800}
+.B .phone,.phone{background:#121212}
+@media(max-width:600px){.row{gap:14px;margin-inline:-16px;padding-inline:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="beer" viewBox="0 0 20 22"><rect x="3" y="5" width="11" height="15" rx="2" fill="#f7b733"/><rect x="3" y="3" width="11" height="5" rx="2.5" fill="#fff" stroke="#e8e0d0" stroke-width=".8"/><path d="M14 9h2.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H14" fill="none" stroke="#f7b733" stroke-width="2"/></symbol>
+ <symbol id="wine" viewBox="0 0 20 22"><path d="M5 2h10c0 6-2 9-5 9S5 8 5 2z" fill="#c2405b"/><rect x="9.2" y="10" width="1.6" height="8" fill="#b9a7ad"/><rect x="6" y="18" width="8" height="2" rx="1" fill="#b9a7ad"/></symbol>
+ <symbol id="cock" viewBox="0 0 20 22"><path d="M3 3h14l-7 8z" fill="#4fc1a6"/><rect x="9.2" y="10" width="1.6" height="8" fill="#b9a7ad"/><rect x="6" y="18" width="8" height="2" rx="1" fill="#b9a7ad"/><circle cx="15" cy="3.5" r="2.2" fill="#ff7a59"/></symbol>
+ <symbol id="glassbig" viewBox="0 0 64 76"><path d="M14 6h36l-5 62a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z" fill="#ffffff" opacity=".9"/><path d="M17 30h30l-3 38a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#ffb38a"/><path d="M17 30h30" stroke="#fff" stroke-width="3" opacity=".8"/></symbol>
+</svg>
+
+<header class="band"><div class="wrap">
+ <h1>« Mes X verres de la semaine, faisons le point »</h1>
+ <p class="lead">Trois ambiances pour le bilan express. Chacune montre les deux écrans du parcours : la semaine remplie de mémoire, puis le résultat. Fais défiler les téléphones vers la gauche sur mobile.</p>
+</div></header>
+
+<main id="dirs"></main>
+
+<footer class="band"><div class="wrap"><p class="note">Exemple : 14 verres sur la semaine. Les montants, calories et la comparaison sont des chiffres d'exemple pour la maquette, à recalculer avec des sources réelles.</p></div></footer>
+
+<script>
+{
+const days=[["Lun",[]],["Mar",["wine"]],["Mer",[]],["Jeu",["beer","beer"]],["Ven",["beer","wine","wine","cock"]],["Sam",["beer","beer","cock","cock","wine"]],["Dim",["wine","wine"]]];
+const total=days.reduce((n,d)=>n+d[1].length,0);
+const dirs=[
+ {k:"A",name:"A · Pêche et menthe",desc:"Douce et chaleureuse, comme une appli de bien-être. Formes rondes, couleurs pastel, aucune couleur d'alerte.",time:"9:41",
+  hello:"Coucou ! Ta semaine en un clin d'œil",verdict:"Pas de panique, on regarde ça ensemble."},
+ {k:"B",name:"B · Lagon du soir",desc:"Plus adulte et apaisante, une ambiance de fin de soirée tranquille. Fond profond, touches abricot.",time:"22:14",
+  hello:"Ta semaine, tranquillement",verdict:"Juste un regard honnête, sans jugement."},
+ {k:"C",name:"C · Carnet ensoleillé",desc:"Lumineuse et ludique, façon carnet illustré. Fond blanc, jaune soleil et bleu franc, typo ronde et grasse.",time:"10:02",
+  hello:"Allez, on fait le point !",verdict:"Voilà ce que ça donne, en vrai."}
+];
+const g=t=>`<svg aria-hidden="true"><use href="#${t}"/></svg>`;
+const sb=t=>`<div class="sb"><span>${t}</span><span>●●● 87%</span></div>`;
+const entry=d=>`<div class="in">
+ <p class="sub">${d.hello}</p>
+ <div class="ttl">Mes ${total} verres de la semaine</div>
+ ${days.map(([n,l])=>`<div class="day"><b>${n}</b><div class="gl">${l.length?l.map(g).join(''):'<span class="zero">Aucun verre</span>'}</div><div class="pm"><span>−</span><span>+</span></div></div>`).join('')}
+ <div class="cta">Faisons le point</div></div>`;
+const result=d=>`<div class="in">
+ <div class="hero">${g('glassbig')}<div><div class="big">${total}</div><div style="font-weight:600">verres cette semaine</div></div></div>
+ <p class="sub">${d.verdict}</p>
+ <div class="eq">
+  <div><strong>≈ 2 900 €</strong><small>par an à ce rythme</small></div>
+  <div><strong>≈ 3 burgers</strong><small>de calories par semaine</small></div>
+  <div><strong>4 nuits</strong><small>au sommeil moins réparateur</small></div>
+  <div><strong>2 jours</strong><small>sans alcool, bien joué</small></div>
+ </div>
+ <div class="cmp">Environ 7 adultes sur 10 boivent moins que toi en France.<div class="dots">${Array.from({length:10},(_,i)=>`<i class="${i===7?'me':''}"></i>`).join('')}</div></div>
+ <div class="rep">Repère santé : 10 verres max par semaine, et pas tous les jours.</div>
+ <div class="cta">Suivre mes semaines</div>
+ <div class="ghost">Refaire le point plus tard</div></div>`;
+document.getElementById('dirs').innerHTML=dirs.map(d=>`<section class="band dir"><div class="wrap">
+ <h2>${d.name}</h2><p>${d.desc}</p>
+ <div class="row">
+  <figure><div class="phone ${d.k}"><div class="scr">${sb(d.time)}${entry(d)}</div></div><figcaption>1. Je remplis ma semaine</figcaption></figure>
+  <figure><div class="phone ${d.k}"><div class="scr">${sb(d.time)}${result(d)}</div></div><figcaption>2. Le point</figcaption></figure>
+ </div></div></section>`).join('');
+}
+</script>
+</body>
+</html>
