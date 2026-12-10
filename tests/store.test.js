@@ -77,3 +77,12 @@ test("sanitizeProfile garde les favoris valides et l'accueil fait", () => {
 });
 test("sanitizeProfile accepte « pas de permis »", () => { assert.equal(sanitizeProfile({ p: "n" }).p, "n"); assert.equal(sanitizeProfile({ p: "x" }).p, undefined); });
 test("sanitizeProfile : objectif jusqu'à 50", () => { assert.equal(sanitizeProfile({ g: 25 }).g, 25); assert.equal(sanitizeProfile({ g: 51 }).g, undefined); });
+
+test("défis : profil importé assaini, et un défi déjà verrouillé n'est jamais écrasé", async () => {
+  const s = await openStore(new IDBFactory());
+  await s.setProfile({ defis: { "2026-12-07": 6 } });
+  const f = { app: "mon-carnet-alcool", version: 1, drinks: [], profile: { defis: { "2026-12-07": 1, "2026-11-30": 4, "n'importe quoi": 3, "2026-11-23": -2, "2026-11-16": 500, "2026-11-09": "x" } } };
+  await importData(s, JSON.stringify(f));
+  assert.deepEqual((await s.getProfile()).defis, { "2026-12-07": 6, "2026-11-30": 4 });
+  assert.deepEqual(sanitizeProfile({ defis: [1, 2] }), {});
+});

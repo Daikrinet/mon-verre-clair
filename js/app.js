@@ -2,6 +2,7 @@ import { units, kcal, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, famil
 import { weekStats, comparisonText, resultPhrase, dotsOver } from "./week.js";
 import { openStore, requestPersist, exportData, importData } from "./store.js";
 import { MOMENTS, momentOf, momentLabel, drinkTime, favKey, isFav, toggleFav, initialFavs, momentsInsight, REASONS, suggestedGoal, goalComment } from "./entry.js";
+import { defiKey, canPropose, withDefi, defiPhase, defiPhrase, DEFI_MAX } from "./defi.js";
 import { esc, fmt, plural, int, icon, hm, dayShort, dayLong, key, sod, monday, addDays, bigGlass, dayEnd } from "./ui.js";
 
 {
@@ -11,7 +12,7 @@ let weekStart = monday(new Date());
 let tab = "mois", selDay = sod(new Date()), monthRef = new Date(), beerSize = "demi", undo = null, tt = 0;
 // Écran « Ajouter un verre »
 let addAgo = 0, addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false, whenOpen = false;
-let semTab = "resume";
+let semTab = "resume", defiVal = 6;
 let wz = 0, wzWhy = null, wzGoal = 10; // accueil : étape, raison, objectif
 const specs = new Map(); // clé -> boisson, rempli au rendu
 let installEvt = null;
@@ -87,7 +88,14 @@ function viewSemaine() {
   }).join("");
   const intro = !drinks.length ? `<button class="forgot" data-stab="jours"><span><b>Des verres oubliés ?</b><small>Ajoute-les sur les jours passés</small></span><span aria-hidden="true">›</span></button>` : "";
   const over = dotsOver(profile.s), gl = goal();
-  const resume = `<div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard</div><div class="note">${s.elapsed < 7 ? "Semaine en cours, " + s.elapsed + " jour" + (s.elapsed > 1 ? "s" : "") + " sur 7" : "Semaine complète"}</div></div></div>
+  // « Prêt pour un petit défi ? » : une ligne tant qu'aucun verre n'est noté cette semaine, puis une pastille, puis la comparaison.
+  const defis = profile.defis || {}, guess = defis[defiKey(weekStart)], phase = defiPhase(defis, weekStart, now);
+  const defiTop = isCurrentWeek() && canPropose({ drinks, start: weekStart, defis })
+    ? `<button class="forgot defi" data-act="defi"><span><b>🎯 Prêt pour un petit défi ?</b><small>Devine combien de verres tu vas boire cette semaine</small></span><span aria-hidden="true">›</span></button>`
+    : phase === "running" ? `<p class="lockp">🔒 Défi : tu as prévu ${guess} verre${guess > 1 ? "s" : ""}</p>` : "";
+  const defiRes = phase === "done"
+    ? `<div class="card defires"><b>🎯 Ton petit défi</b><div class="dr"><div><strong>${guess}</strong><small>prévu</small></div><span aria-hidden="true">→</span><div><strong>${s.total}</strong><small>réel</small></div></div><p class="note" style="margin:0">${esc(defiPhrase(guess, s.total))}</p></div>` : "";
+  const resume = `${defiTop}<div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard</div><div class="note">${s.elapsed < 7 ? "Semaine en cours, " + s.elapsed + " jour" + (s.elapsed > 1 ? "s" : "") + " sur 7" : "Semaine complète"}</div></div></div>${defiRes}
   <p class="sub" style="margin-top:10px">${resultPhrase(s, drinks.length > 0)}</p>
   ${gl !== null ? `<p class="goal${s.totalExact > gl ? " over" : ""}">${s.totalExact > gl ? "Au-dessus de" : "Dans"} ton objectif de ${gl} verre${gl > 1 ? "s" : ""} par semaine</p>` : ""}
   <div class="bars card">${bars}</div>
@@ -322,9 +330,16 @@ function viewBienvenue() {
 
 /* ---------- routage et rendu ---------- */
 let sheetKind = null;
-function openSheet(kind) { sheetKind = kind; renderSheet(); $("sheet").hidden = false; }
+function openSheet(kind) { sheetKind = kind; renderSheet(); $("toast").hidden = true; $("sheet").hidden = false; }
 function closeSheet() { $("sheet").hidden = true; sheetKind = null; }
-function renderSheet() { $("sheetin").innerHTML = sheetKind === "ios" ? iosHTML() : helpHTML(); }
+const defiHTML = () => `<h2>Prêt pour un petit défi ?</h2>
+ <p>Combien de verres penses-tu boire cette semaine ? Il n'y a ni bon ni mauvais chiffre. Fie-toi à ton impression.</p>
+ <div class="card goalpick"><div class="step big"><button data-dg="-1" ${defiVal <= 0 ? "disabled" : ""} aria-label="Un verre de moins">−</button><output aria-live="polite">${defiVal}</output><button data-dg="1" ${defiVal >= DEFI_MAX ? "disabled" : ""} aria-label="Un verre de plus">+</button></div>
+ <p class="note" style="text-align:center;margin:8px 0 0">1 verre standard = un demi, 12 cl de vin ou 3 cl d'alcool fort</p></div>
+ <button class="btn" data-act="defiok">Je relève le défi</button>
+ <button class="linkbtn" data-act="closesheet">Plus tard</button>
+ <p class="note" style="text-align:center">Une fois validé, ton chiffre ne change plus. On compare à la fin de la semaine.</p>`;
+function renderSheet() { $("sheetin").innerHTML = sheetKind === "ios" ? iosHTML() : sheetKind === "defi" ? defiHTML() : helpHTML(); }
 
 const ROUTES = ["semaine", "ajouter", "historique", "conduite", "profil", "bienvenue"];
 function route() { const r = location.hash.slice(1); return r === "carnet" ? "historique" : r === "resultat" || r === "bilan" ? "semaine" : ROUTES.includes(r) ? r : "semaine"; }
@@ -377,6 +392,12 @@ document.addEventListener("click", async e => {
   const ds = t.dataset;
   if (t.id === "helpbtn" || ds.act === "help") return openSheet("help");
   if (ds.act === "closesheet") return closeSheet();
+  if (ds.act === "defi") { defiVal = 6; return openSheet("defi"); }
+  if (ds.dg) { defiVal = Math.max(0, Math.min(DEFI_MAX, defiVal + +ds.dg)); return renderSheet(); }
+  if (ds.act === "defiok") {
+    const k = defiKey(monday(new Date())), next = withDefi(profile.defis || {}, k, defiVal);
+    closeSheet(); await saveProfile({ defis: next }); render(); return toast("Défi relevé. On compare à la fin de la semaine.");
+  }
   // accueil
   if (ds.wfav) { favs = toggleFav(favs, specs.get(ds.wfav)); return rerender(); }
   if (ds.why) { wzWhy = ds.why; wzGoal = suggestedGoal(ds.why); return rerender(); }

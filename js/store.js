@@ -1,4 +1,5 @@
 import { units, BEER_TIERS, BEER_SIZES, FAMILIES } from "./calc.js";
+import { validDefiKey, validDefiValue } from "./defi.js";
 // Stockage local : IndexedDB si possible, sinon mémoire. Sauvegarde et restauration par fichier JSON.
 const DB = "carnet", VERSION = 1;
 const req = r => new Promise((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
@@ -61,8 +62,9 @@ export async function importData(store, text) {
   const have = new Set((await store.allDrinks()).map(d => d.id));
   const fresh = j.drinks.filter(d => !have.has(d.id)).map(d => ({ ...d, u: Number.isFinite(d.u) ? d.u : units(d.ml, d.deg) }));
   await store.addDrinks(fresh);
-  const clean = sanitizeProfile(j.profile);
-  if (Object.keys(clean).length) await store.setProfile({ ...(await store.getProfile()), ...clean });
+  const clean = sanitizeProfile(j.profile), cur = await store.getProfile();
+  if (clean.defis) clean.defis = { ...clean.defis, ...(cur.defis || {}) }; // un défi déjà verrouillé n'est jamais écrasé
+  if (Object.keys(clean).length) await store.setProfile({ ...cur, ...clean });
   return { added: fresh.length };
 }
 
@@ -81,6 +83,10 @@ export function sanitizeProfile(p) {
   if (["curiosite", "point", "reduire", "defi"].includes(p.why)) out.why = p.why;
   if (typeof p.onboarded === "boolean") out.onboarded = p.onboarded;
   if (typeof p.since === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.since)) out.since = p.since;
+  if (p.defis && typeof p.defis === "object" && !Array.isArray(p.defis)) {
+    const d = {}; for (const [k, v] of Object.entries(p.defis).slice(0, 400)) if (validDefiKey(k) && validDefiValue(v)) d[k] = v;
+    if (Object.keys(d).length) out.defis = d;
+  }
   if (Array.isArray(p.favs)) out.favs = p.favs.filter(f => f && typeof f.n === "string" && f.n.length <= 40 && num(f.ml, 1, 2000) && num(f.deg, 0.1, 80))
     .slice(0, 30).map(f => ({ n: f.n, fam: FAMILIES.includes(f.fam) ? f.fam : undefined, ml: f.ml, deg: f.deg, sucre: num(f.sucre, 0, 2) ? f.sucre : undefined }));
   return out;

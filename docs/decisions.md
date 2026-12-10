@@ -91,3 +91,13 @@ Toutes prises avec Dada en décembre 2026.
 - Pas de pop-up ni de rappel. Si les retours sont rares après quelques semaines, ajouter une ligne en bas de « Ma semaine ».
 - À vérifier côté Dada : formulaire testé en navigation privée (son adresse ne doit apparaître nulle part), « Collecter les adresses e-mail » désactivé.
 - Le **don** (Weero, PayPal) reste repoussé.
+
+## « Prêt pour un petit défi ? » (10/12)
+- **Idée de Dada** : confronter l'idée qu'on se fait de sa consommation à la réalité. Version retenue : en début de semaine, **avant le premier verre noté**, la personne prévoit son nombre de verres. Le chiffre est **verrouillé**, puis comparé à la réalité en fin de semaine, sans jugement.
+- **Léger, jamais primordial** (demande de Dada) : une simple ligne en haut du Résumé, qui disparaît d'elle-même dès qu'un verre est noté cette semaine. Pas de grande carte, pas de blocage, pas de rappel.
+- **Règles** : proposé seulement sur la semaine en cours, après un premier verre noté dans l'appli (pour ne pas doubler « Des verres oubliés ? »). Compteur de 0 à 99, départ à 6. « Plus tard » ferme sans rien enregistrer.
+- **Verrouillage** : `withDefi` refuse de modifier un chiffre existant, et l'import d'une sauvegarde n'écrase jamais un défi déjà enregistré. On ne peut pas empêcher de tricher (ajouter ou supprimer des verres, effacer les données) : seule l'estimation est verrouillée, sans punition.
+- **Affichage** : en cours de semaine, une pastille « 🔒 Défi : tu as prévu N verres » ; semaine terminée, un encart « Ton petit défi » (prévu → réel) avec une phrase neutre dans les deux sens. Semaine sans verre noté : « 0 verre noté sur cette semaine. ». La comparaison n'apparaît jamais en direct, pour ne pas devenir un deuxième objectif.
+- **Données** : `defis` dans le profil, `{ "AAAA-MM-JJ du lundi": nombre }`, assaini à l'import (`sanitizeProfile`). Distinct de l'objectif : l'objectif est ce que la personne vise, le défi est ce qu'elle prévoit.
+- **Vocabulaire** : « défi » n'a pas de gagnant ni de perdant (« ni bon ni mauvais chiffre »). Différent du défi de janvier, abandonné.
+
