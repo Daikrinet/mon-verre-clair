@@ -1,6 +1,6 @@
 # Mon Verre Clair
 
-**Un miroir, pas un juge.** Mon Verre Clair aide chacun à se rendre compte de ce qu'il boit vraiment, en une minute et sans morale. On note ses verres, ou on remplit sa semaine de mémoire, et l'appli les traduit en choses concrètes : l'argent sur un an, les calories, les jours chargés, les jours sans, et les moments où l'on boit le plus.
+**Un miroir, pas un juge.** Mon Verre Clair aide chacun à se rendre compte de ce qu'il boit vraiment, en une minute et sans morale. On note ses verres, ou on remplit sa semaine de mémoire, et l'appli les traduit en choses concrètes : les calories, les jours chargés, les jours sans, et les moments où l'on boit le plus.
 
 Toutes les données restent sur le téléphone. Il n'y a ni compte, ni serveur, ni publicité, ni statistiques d'usage.
 
