@@ -101,7 +101,7 @@ function allDrinksHTML() {
   const tabs = [["biere", "Bières"], ["vin", "Vins"], ["fort", "Forts"], ["cocktail", "Cocktails"]].map(([f, l]) => `<button class="ft" data-ft="${f}" aria-pressed="${f === famTab}">${icon(f)}<span>${l}</span></button>`).join("");
   let body;
   if (famTab === "biere") {
-    const sizes = Object.entries(BEER_SIZES).map(([k, z]) => `<button class="chip${k === beerSize ? " on" : ""}" data-size="${k}" aria-pressed="${k === beerSize}">${esc(z.label)}</button>`).join("");
+    const sizes = Object.entries(BEER_SIZES).map(([k, z]) => `<button class="chip${k === beerSize ? " on" : ""}" data-size="${k}" aria-pressed="${k === beerSize}">${esc(z.label)} (${fmt(z.ml / 10)} cl)</button>`).join("");
     body = `<div class="row nowrap">${sizes}</div>` + Object.entries(BEER_TIERS).map(([k, t]) => pickBtn(beer(k, beerSize), "", `${t.window} · ${t.examples}`)).join("") + PRESETS.filter(p => p.fam === "biere").map(p => pickBtn(p, "", p.s)).join("");
   } else body = PRESETS.filter(p => p.fam === famTab).map(p => pickBtn(p, "", p.s)).join("");
   return `<div class="fts">${tabs}</div><div class="picks">${body}</div>
@@ -275,7 +275,7 @@ function viewConduite() {
 }
 
 /* ---------- accueil (première visite) ---------- */
-const WZ_PICKS = () => [beer("legere", "demi"), beer("legere", "bouteille"), beer("moyenne", "pinte"), ...["Vin rouge", "Vin rosé", "Vin blanc", "Champagne ou crémant", "Cidre", "Pastis", "Whisky", "Rhum", "Spritz", "Gin tonic", "Mojito"].map(n => PRESETS.find(p => p.n === n)).filter(Boolean)];
+const WZ_PICKS = () => [beer("legere", "demi"), beer("legere", "bouteille"), beer("moyenne", "pinte"), ...["Vin rouge", "Vin rosé", "Vin blanc", "Champagne ou crémant", "Cidre", "Pastis / Ricard", "Whisky", "Rhum", "Spritz", "Gin tonic", "Mojito"].map(n => PRESETS.find(p => p.n === n)).filter(Boolean)];
 function viewBienvenue() {
   const dots = `<div class="wdots" aria-label="Étape ${wz + 1} sur 3">${[0, 1, 2].map(i => `<i class="${i <= wz ? "on" : ""}"></i>`).join("")}</div>`;
   if (wz === 0) {

@@ -19,7 +19,7 @@ export const PRESETS = [
   mkPreset("Kir", "vin", 120, 11.5, 0.3),
   mkPreset("Cidre", "biere", 250, 4.5, 0.2),
   mkPreset("Whisky", "fort", 40, 40, 0),
-  mkPreset("Pastis", "fort", 20, 45, 0),
+  mkPreset("Pastis / Ricard", "fort", 20, 45, 0),
   mkPreset("Rhum", "fort", 40, 40, 0),
   mkPreset("Ti-punch", "fort", 60, 33, 0.5),
   mkPreset("Vodka", "fort", 40, 40, 0),
@@ -52,7 +52,7 @@ export const BILAN_DRINKS = { vin: "Vin rouge", fort: "Whisky", cocktail: "Sprit
 
 const OLD_NAMES = {
   "Bière": "biere", "Pinte de bière": "biere", "Bière forte": "biere", "Cidre": "biere",
-  "Verre de vin": "vin", "Coupe de champagne": "vin", "Apéritif": "fort", "Alcool fort": "fort"
+  "Verre de vin": "vin", "Pastis": "fort", "Coupe de champagne": "vin", "Apéritif": "fort", "Alcool fort": "fort"
 };
 
 export function family(d) {
