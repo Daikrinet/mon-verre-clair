@@ -179,8 +179,14 @@ a.btn{text-decoration:none}
 .pa span{flex:1}
 .pa strong{display:block;font-weight:600;font-size:.95rem;line-height:1.2}
 .pa small{display:block;color:var(--mute);font-size:.78rem;line-height:1.25}
-.pa em{font-style:normal;font-weight:700;color:var(--acc2)}
-.star{border:0;background:none;width:48px;flex:none;display:grid;place-items:center}
+.pa{padding-right:4px}
+.step{display:flex;align-items:center;gap:2px;flex:none}
+.step button{width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);font-size:1.3rem;font-weight:600;line-height:1;display:grid;place-items:center}
+.step button[data-pick]{background:var(--acc);color:#fff}
+.step button:disabled{opacity:.35}
+.step output{min-width:1.6em;text-align:center;font-weight:700;font-size:1.05rem}
+.pick.in .step output{color:var(--acc2)}
+.star{border:0;background:none;width:44px;flex:none;display:grid;place-items:center}
 .star svg{width:24px;height:24px}
 .fts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .ft{border:2px solid transparent;background:var(--card);border-radius:14px;padding:6px 2px;display:grid;justify-items:center;gap:2px;font-size:.8rem;min-height:60px}

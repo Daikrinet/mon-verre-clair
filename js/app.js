@@ -90,7 +90,7 @@ function viewSemaine() {
 /* ---------- ajouter un verre ---------- */
 function pickBtn(s, label, sub) {
   const k = reg(s), n = basket.filter(b => b.k === k).reduce((a, b) => a + b.n, 0), on = isFav(favs, s);
-  return `<div class="pick${n ? " in" : ""}"><button class="pa" data-pick="${esc(k)}">${icon(family(s))}<span><strong>${esc(label || s.n)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${n ? `<em>×${n}</em>` : ""}</button><button class="star" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Retirer des favoris" : "Mettre en favori"} : ${esc(s.n)}">${STAR(on)}</button></div>`;
+  return `<div class="pick${n ? " in" : ""}"><button class="pa" data-pick="${esc(k)}" tabindex="-1" aria-hidden="true">${icon(family(s))}<span><strong>${esc(label || s.n)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button><div class="step"><button data-minus="${esc(k)}" ${n ? "" : "disabled"} aria-label="Un ${esc(s.n)} de moins">−</button><output aria-live="polite" aria-label="${n} ${esc(s.n)}">${n}</output><button data-pick="${esc(k)}" aria-label="Un ${esc(s.n)} de plus">+</button></div><button class="star" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Retirer des favoris" : "Mettre en favori"} : ${esc(s.n)}">${STAR(on)}</button></div>`;
 }
 function allDrinksHTML() {
   const tabs = [["biere", "Bières"], ["vin", "Vins"], ["fort", "Forts"], ["cocktail", "Cocktails"]].map(([f, l]) => `<button class="ft" data-ft="${f}" aria-pressed="${f === famTab}">${icon(f)}<span>${l}</span></button>`).join("");
@@ -369,6 +369,7 @@ document.addEventListener("click", async e => {
   if (ds.ft) { famTab = ds.ft; return rerender(); }
   if (ds.size) { beerSize = ds.size; return rerender(); }
   if (ds.pick) { const s = specs.get(ds.pick); if (!s) return; const b = basket.find(x => x.k === ds.pick); if (b) b.n++; else basket.push({ k: ds.pick, s, n: 1 }); return rerender(); }
+  if (ds.minus) { const i = basket.findIndex(x => x.k === ds.minus); if (i >= 0 && --basket[i].n <= 0) basket.splice(i, 1); return rerender(); }
   if (ds.unb) { const b = basket[+ds.unb]; if (b && --b.n <= 0) basket.splice(+ds.unb, 1); return rerender(); }
   if (ds.fav) { const s = specs.get(ds.fav); if (!s) return; const was = isFav(favs, s); await setFavs(toggleFav(favs, s)); rerender(); return toast(was ? s.n + " retiré des favoris." : s.n + " ajouté aux favoris."); }
   if (ds.act === "save") return saveBasket(t);
