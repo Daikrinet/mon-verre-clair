@@ -41,6 +41,13 @@ p{margin:0 0 8px}
 .banner{background:var(--mint);border-radius:16px;padding:10px 14px;margin:8px 0;font-size:.92rem;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .banner button{border:0;background:#fff;border-radius:99px;padding:8px 12px;min-height:44px;min-width:44px;font-weight:600;flex:none}
 .banner.warn{background:var(--soft)}
+.banner button[data-act=install]{background:var(--acc);color:#fff}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:700}
+.arrow{text-align:center;font-size:2rem;color:var(--acc2);margin:6px 0 0;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.arrow{animation:none}}
 /* Bilan */
 .habit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
 .days{display:grid;gap:8px;margin:8px 0 14px}

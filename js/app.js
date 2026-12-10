@@ -8,6 +8,10 @@ import { esc, fmt, plural, int, icon, hm, dayShort, dayLong, key, sod, monday, a
 const $ = id => document.getElementById(id);
 let store, drinks = [], profile = {}, bilan = null, sheetDay = 0;
 let tab = "jour", selDay = sod(new Date()), monthRef = new Date(), beerSize = "demi", undo = null, tt = 0;
+let installEvt = null;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const SHARE = `<svg viewBox="0 0 24 24" width="20" height="20" aria-label="Partager" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="#2f7cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H5v10h14V10h-2" fill="none" stroke="#2f7cf6" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const ADDHOME = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="#3a2a2a" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#3a2a2a" stroke-width="2" stroke-linecap="round"/></svg>`;
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const habit = () => profile.beer || { tier: "legere", size: "demi" };
 const habitDrink = () => beer(habit().tier, habit().size, habit().deg);
@@ -34,7 +38,12 @@ function banners() {
   const out = [];
   if (writeFailed) out.push(`<div class="banner warn"><span>Ton téléphone a refusé d'enregistrer. Libère de l'espace, puis sauvegarde ton carnet.</span></div>`);
   else if (store && !store.persistent) out.push(`<div class="banner warn"><span>Tes données ne seront pas gardées sur ce navigateur (navigation privée ?).</span></div>`);
-  else if (!standalone() && !profile.hideInstall && location.hash !== "#profil") out.push(`<div class="banner"><span>Installe l'appli sur ton écran d'accueil pour garder ton carnet.</span><button data-act="howinstall">Comment ?</button><button data-act="hideinstall" aria-label="Masquer">✕</button></div>`);
+  else if (!standalone() && !profile.hideInstall && location.hash !== "#profil") {
+    const close = `<button data-act="hideinstall" aria-label="Masquer">✕</button>`;
+    if (installEvt) out.push(`<div class="banner"><span><b>Installe Mon Verre Clair</b> sur ton téléphone : gratuit, sans compte, et ton carnet est protégé.</span><button data-act="install">Installer</button>${close}</div>`);
+    else if (isIOS()) out.push(`<div class="banner"><span><b>Installe l'appli</b> : touche ${SHARE} puis « Sur l'écran d'accueil ».</span><button data-act="iosinstall">Voir</button>${close}</div>`);
+    else out.push(`<div class="banner"><span>Installe l'appli sur ton écran d'accueil pour garder ton carnet.</span><button data-act="howinstall">Comment ?</button>${close}</div>`);
+  }
   $("banners").innerHTML = out.join("");
 }
 
@@ -211,7 +220,7 @@ function viewProfil() {
    <div class="row"><button class="btn soft" data-act="export">Sauvegarder mon carnet</button><button class="btn soft" data-act="import">Restaurer</button></div>
    <input type="file" id="importfile" accept="application/json,.json" hidden>
    <h3>Installer l'appli</h3>
-   ${standalone() ? "<p>L'appli est installée. Tes données sont protégées.</p>" : `<p><b>iPhone (Safari)</b> : bouton Partager, puis « Sur l'écran d'accueil ».</p><p><b>Android (Chrome)</b> : menu ⋮, puis « Installer l'appli » ou « Ajouter à l'écran d'accueil ».</p><p class="note">Sur iPhone, Safari peut effacer les données d'un site non installé après 7 jours sans visite. Une fois installée, l'appli est protégée.</p>`}
+   ${standalone() ? "<p>L'appli est installée. Tes données sont protégées.</p>" : installEvt ? `<button class="btn" data-act="install">Installer l'appli</button>` : isIOS() ? iosSteps() : `<p><b>iPhone (Safari)</b> : bouton Partager, puis « Sur l'écran d'accueil ».</p><p><b>Android (Chrome)</b> : menu ⋮, puis « Installer l'appli » ou « Ajouter à l'écran d'accueil ».</p><p class="note">Sur iPhone, Safari peut effacer les données d'un site non installé après 7 jours sans visite. Une fois installée, l'appli est protégée.</p>`}
   </div>
   <div class="card"><h2>Les repères</h2><p>Santé publique France recommande, si tu bois de l'alcool : au maximum <b>10 verres standard par semaine</b>, <b>2 par jour</b>, et des <b>jours sans alcool</b>.</p><p>Pour diminuer : boire lentement, alterner avec de l'eau, manger en buvant, se fixer des jours sans.</p></div>
   <div class="card"><details><summary>Comment l'appli calcule</summary><ul class="note">
@@ -223,6 +232,13 @@ function viewProfil() {
   </ul></details></div>`;
 }
 
+const iosSteps = () => `<ol class="steps">
+  <li><span class="num">1</span><span>En bas de Safari, touche le bouton <b>Partager</b> ${SHARE}</span></li>
+  <li><span class="num">2</span><span>Fais défiler et choisis <b>« Sur l'écran d'accueil »</b> ${ADDHOME}</span></li>
+  <li><span class="num">3</span><span>Touche <b>Ajouter</b>. L'icône Verre Clair apparaît sur ton écran.</span></li>
+ </ol>`;
+const iosHTML = () => `<h2>Installer sur iPhone</h2><p class="sub">Safari ne propose pas de bouton direct, mais c'est l'affaire de trois gestes.</p>${iosSteps()}
+ <button class="btn" data-act="closesheet">J'ai compris</button><p class="arrow" aria-hidden="true">↓</p>`;
 const helpHTML = () => `<h2>Besoin d'en parler ?</h2><p><b>Alcool Info Service</b> : appel anonyme et gratuit, de 8 h à 23 h, 7 jours sur 7.</p>
  <p style="font-size:1.6rem;font-weight:700"><a href="tel:0980980930" style="color:var(--acc2)">0 980 980 930</a></p>
  <p>Ou sur <a href="https://www.alcool-info-service.fr" target="_blank" rel="noopener">alcool-info-service.fr</a> (chat et forum).</p>
@@ -233,7 +249,7 @@ const helpHTML = () => `<h2>Besoin d'en parler ?</h2><p><b>Alcool Info Service</
 let sheetKind = null;
 function openSheet(kind) { sheetKind = kind; renderSheet(); $("sheet").hidden = false; }
 function closeSheet() { $("sheet").hidden = true; sheetKind = null; render(); }
-function renderSheet() { $("sheetin").innerHTML = sheetKind === "day" ? sheetDayHTML() : sheetKind === "habit" ? habitHTML() : helpHTML(); }
+function renderSheet() { $("sheetin").innerHTML = sheetKind === "day" ? sheetDayHTML() : sheetKind === "habit" ? habitHTML() : sheetKind === "ios" ? iosHTML() : helpHTML(); }
 
 function route() { const r = location.hash.slice(1); return ["bilan", "resultat", "carnet", "profil"].includes(r) ? r : "bilan"; }
 function render() {
@@ -294,6 +310,12 @@ document.addEventListener("click", async e => {
   if (ds.act === "export") { return download(await exportData(store)); }
   if (ds.act === "import") return $("importfile").click();
   if (ds.act === "howinstall") { location.hash = "#profil"; setTimeout(() => $("install")?.scrollIntoView(), 50); return; }
+  if (ds.act === "install" && installEvt) {
+    const ev = installEvt; installEvt = null;
+    try { await ev.prompt(); const c = await ev.userChoice; if (c && c.outcome === "accepted") toast("C'est installé ! Retrouve Verre Clair sur ton écran d'accueil."); } catch (e) {}
+    return render();
+  }
+  if (ds.act === "iosinstall") return openSheet("ios");
   if (ds.act === "hideinstall") { await saveProfile({ hideInstall: true }); return banners(); }
 });
 $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) closeSheet(); });
@@ -323,6 +345,10 @@ document.addEventListener("submit", async e => {
     $("saved").textContent = "Profil enregistré.";
   }
 });
+
+/* ---------- installation ---------- */
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (store) render(); });
+addEventListener("appinstalled", () => { installEvt = null; if (store) render(); });
 
 /* ---------- démarrage ---------- */
 (async () => {
