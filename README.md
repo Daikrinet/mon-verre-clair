@@ -14,7 +14,7 @@ Toutes les données restent sur le téléphone. Il n'y a ni compte, ni serveur, 
 ## Ce que fait l'appli
 
 ### Première visite
-Un accueil en 3 écrans, chacun facile à passer : ses boissons habituelles (qui deviennent des favoris), puis sexe, poids et permis pour l'estimation d'alcoolémie.
+Un accueil en 4 écrans, chacun facile à passer, avec une pointe d'humour : à quoi sert l'appli et ce qui t'amène (curiosité, faire le point, lever le pied, relever un défi), ton objectif de verres par semaine (suggéré selon ta raison), tes boissons habituelles (qui deviennent des favoris), puis sexe, poids et permis pour l'estimation d'alcoolémie.
 
 ### Ma semaine (écran d'accueil)
 - La semaine du lundi au dimanche : un graphique par jour, l'argent sur un an à ce rythme, les calories, les jours sans alcool.

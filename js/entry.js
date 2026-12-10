@@ -61,3 +61,19 @@ export function momentsInsight(drinks, now, days = 28, min = 15) {
     text: `${pct} % de tes verres sont pris ${BY[top].phrase}, surtout le ${day}.`
   };
 }
+
+// Accueil : pourquoi on est là, et l'objectif suggéré qui va avec.
+export const REASONS = [
+  { k: "curiosite", label: "Par curiosité", sub: "Juste pour voir. Promis, ça reste entre nous.", goal: 10 },
+  { k: "point", label: "Faire le point", sub: "Savoir où j'en suis, chiffres à l'appui.", goal: 10 },
+  { k: "reduire", label: "Lever le pied", sub: "Boire un peu moins, sans tout chambouler.", goal: 7 },
+  { k: "defi", label: "Relever un défi", sub: "Mois sans alcool, pari entre potes…", goal: 0 }
+];
+export const suggestedGoal = k => REASONS.find(r => r.k === k)?.goal ?? 10;
+export function goalComment(g) {
+  if (g >= 10) return "Le repère santé officiel. Solide comme base.";
+  if (g >= 7) return "Un bel équilibre : tu gardes l'apéro, tu laisses tomber le superflu.";
+  if (g >= 3) return "Ambitieux. Ton foie t'envoie déjà des cœurs.";
+  if (g >= 1) return "Presque rien. Chaque verre va devenir un vrai choix.";
+  return "Zéro. Le grand défi ! On sera là pour compter… les jours sans.";
+}

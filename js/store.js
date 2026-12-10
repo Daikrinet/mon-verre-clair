@@ -79,6 +79,7 @@ export function sanitizeProfile(p) {
   if (p.beer && typeof p.beer === "object") { const b = { tier: BEER_TIERS[p.beer.tier] ? p.beer.tier : "legere", size: BEER_SIZES[p.beer.size] ? p.beer.size : "demi" }; if (num(p.beer.deg, 0.5, 20)) b.deg = p.beer.deg; out.beer = b; }
   if (typeof p.big === "boolean") out.big = p.big;
   if (typeof p.hideInstall === "boolean") out.hideInstall = p.hideInstall;
+  if (["curiosite", "point", "reduire", "defi"].includes(p.why)) out.why = p.why;
   if (typeof p.onboarded === "boolean") out.onboarded = p.onboarded;
   if (typeof p.since === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.since)) out.since = p.since;
   if (Array.isArray(p.favs)) out.favs = p.favs.filter(f => f && typeof f.n === "string" && f.n.length <= 40 && num(f.ml, 1, 2000) && num(f.deg, 0.1, 80))

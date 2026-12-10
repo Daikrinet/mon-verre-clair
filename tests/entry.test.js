@@ -65,3 +65,15 @@ test("momentsInsight : moment principal, part et jour le plus fréquent", () => 
   assert.equal(r.text, "80 % de tes verres sont pris à l'apéro, surtout le vendredi.");
   assert.equal(r.shares.length, 5);
 });
+
+import { REASONS, suggestedGoal, goalComment } from "../js/entry.js";
+test("raisons d'utiliser l'appli et objectif suggéré", () => {
+  assert.deepEqual(REASONS.map(r => r.k), ["curiosite", "point", "reduire", "defi"]);
+  assert.equal(suggestedGoal("curiosite"), 10); assert.equal(suggestedGoal("point"), 10);
+  assert.equal(suggestedGoal("reduire"), 7); assert.equal(suggestedGoal("defi"), 0);
+  assert.equal(suggestedGoal(undefined), 10);
+});
+test("petit mot selon l'objectif, de 0 à 10", () => {
+  for (let g = 0; g <= 10; g++) assert.ok(goalComment(g).length > 5, "objectif " + g);
+  assert.notEqual(goalComment(0), goalComment(10));
+});

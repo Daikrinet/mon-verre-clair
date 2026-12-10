@@ -8,13 +8,16 @@ const p = await ctx.newPage(); const errs = [];
 p.on("console", m => { if (m.type() === "error") errs.push(m.text()); }); p.on("pageerror", e => errs.push(String(e)));
 const wide = async n => { const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 0) errs.push(n + " overflow " + w); };
 const count = () => p.evaluate(() => new Promise(ok => { const r = indexedDB.open("carnet"); r.onsuccess = () => { const q = r.result.transaction("drinks").objectStore("drinks").count(); q.onsuccess = () => ok(q.result); }; }));
-await p.goto("http://localhost:4568/"); await p.waitForSelector(".wpicks");
+await p.goto("http://localhost:4568/"); await p.waitForSelector(".reasons");
 console.log("accueil:", p.url().split("#")[1]);
+await p.click('[data-why="reduire"]'); await p.screenshot({ path: out + "/0-accueil1.png", fullPage: true }); await wide("wz1");
+await p.click('[data-wz="save"]'); await p.waitForSelector(".goalpick"); console.log("objectif suggéré:", await p.textContent(".goalpick output"), "(attendu 7)");
+await p.click('[data-wg="-1"]'); await p.screenshot({ path: out + "/0-accueil2.png", fullPage: true }); await p.click('[data-wz="save"]');
+await p.waitForSelector(".wpicks");
 await p.click('[data-wfav^="Bière légère"]'); await p.click('[data-wfav^="Vin rouge"]'); await p.click('[data-wfav^="Spritz"]');
-await p.screenshot({ path: out + "/0-accueil1.png", fullPage: true }); await wide("wz1");
-await p.click('[data-wz="next"]'); await p.selectOption("#ps", "h"); await p.fill("#pw", "75");
-await p.screenshot({ path: out + "/0-accueil2.png", fullPage: true });
-await p.click('[data-wz="prof"]'); await p.screenshot({ path: out + "/0-accueil3.png", fullPage: true });
+await p.screenshot({ path: out + "/0-accueil3.png", fullPage: true }); await wide("wz3");
+await p.click('[data-wz="save"]'); await p.selectOption("#ps", "h"); await p.fill("#pw", "75");
+await p.screenshot({ path: out + "/0-accueil4.png", fullPage: true }); await wide("wz4");
 await p.click('[data-wz="done"]'); await p.waitForSelector(".ctabar");
 console.log("favoris:", await p.locator("h3:has-text('Mes favoris') + .picks .pick").count());
 // aujourd'hui : 2 favoris
@@ -45,7 +48,7 @@ await p.reload(); await p.waitForSelector("#drive"); console.log("après reload,
 await p.click('a[data-r="historique"]'); for (const t of ["semaine", "jour", "mois"]) { await p.click(`[data-tab="${t}"]`); await wide("hist-" + t); }
 await p.click('a[data-r="profil"]'); await p.waitForSelector("#prof"); await wide("profil");
 await p.selectOption("#pp", "n"); await p.click('#prof button[type="submit"]'); await p.waitForTimeout(200);
-await p.reload(); await p.waitForSelector("#prof"); console.log("permis gardé:", await p.inputValue("#pp"), "(attendu n)");
+await p.reload(); await p.waitForSelector("#prof"); console.log("permis gardé:", await p.inputValue("#pp"), "(attendu n) | objectif:", await p.inputValue("#pg"), "(attendu 6) | poids:", await p.inputValue("#pw"));
 await p.click("#helpbtn"); await p.waitForSelector("#sheet:not([hidden])"); await p.keyboard.press("Escape");
 await p.click('a[data-r="semaine"]'); await p.waitForSelector(".bars"); await p.click('[data-wk="-1"]'); await wide("semaine-1");
 const before = await p.locator(".dsec .x").count(); await p.click('a[data-r="semaine"]'); await p.click('[data-wk="1"]').catch(() => {});

@@ -1,7 +1,7 @@
 import { units, kcal, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, FAMILIES, FAMILY_LABEL, family, bac, H, DEFAULT_PRICES } from "./calc.js";
 import { weekStats, comparisonText, resultPhrase, dotsOver } from "./week.js";
 import { openStore, requestPersist, exportData, importData } from "./store.js";
-import { MOMENTS, momentOf, momentLabel, drinkTime, favKey, isFav, toggleFav, initialFavs, momentsInsight } from "./entry.js";
+import { MOMENTS, momentOf, momentLabel, drinkTime, favKey, isFav, toggleFav, initialFavs, momentsInsight, REASONS, suggestedGoal, goalComment } from "./entry.js";
 import { esc, fmt, plural, int, icon, hm, dayShort, dayLong, key, sod, monday, addDays, bigGlass, dayEnd } from "./ui.js";
 
 {
@@ -11,7 +11,7 @@ let weekStart = monday(new Date());
 let tab = "mois", selDay = sod(new Date()), monthRef = new Date(), beerSize = "demi", undo = null, tt = 0;
 // Écran « Ajouter un verre »
 let addAgo = 0, addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false;
-let wz = 0; // étape de l'accueil
+let wz = 0, wzWhy = null, wzGoal = 10; // accueil : étape, raison, objectif
 const specs = new Map(); // clé -> boisson, rempli au rendu
 let installEvt = null;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -285,24 +285,32 @@ function viewConduite() {
 /* ---------- accueil (première visite) ---------- */
 const WZ_PICKS = () => [beer("legere", "demi"), beer("legere", "bouteille"), beer("moyenne", "pinte"), ...["Vin rouge", "Vin rosé", "Vin blanc", "Champagne ou crémant", "Cidre", "Pastis / Ricard", "Whisky", "Rhum", "Spritz", "Gin tonic", "Mojito"].map(n => PRESETS.find(p => p.n === n)).filter(Boolean)];
 function viewBienvenue() {
-  const dots = `<div class="wdots" aria-label="Étape ${wz + 1} sur 3">${[0, 1, 2].map(i => `<i class="${i <= wz ? "on" : ""}"></i>`).join("")}</div>`;
-  if (wz === 0) {
+  const dots = `<div class="wdots" aria-label="Étape ${wz + 1} sur 4">${[0, 1, 2, 3].map(i => `<i class="${i <= wz ? "on" : ""}"></i>`).join("")}</div>`;
+  const nav = (cont = "Continuer") => `<div class="wnext"><button class="btn ghost" data-wz="next">Passer</button><button class="btn" data-wz="save">${cont}</button></div>`;
+  if (wz === 0) return `${dots}<h1>Salut ! Ici, on compte les verres, pas les reproches.</h1>
+    <p class="sub">Mon Verre Clair t'aide à voir ce que tu bois vraiment, en verres, en euros et en calories. Pas de sermon, pas de compte à créer, et tout reste sur ton téléphone. Même nous, on ne voit rien.</p>
+    <h2 style="margin-top:14px">Qu'est-ce qui t'amène ?</h2>
+    <div class="reasons">${REASONS.map(r => `<button class="wp rs${wzWhy === r.k ? " on" : ""}" data-why="${r.k}" aria-pressed="${wzWhy === r.k}"><span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></span></button>`).join("")}</div>
+    ${nav()}`;
+  if (wz === 1) return `${dots}<h1>Ton objectif</h1><p class="sub">Combien de verres au maximum par semaine ? Tu pourras le changer quand tu veux dans ton profil.</p>
+    <div class="card goalpick"><div class="step big"><button data-wg="-1" ${wzGoal <= 0 ? "disabled" : ""} aria-label="Un verre de moins">−</button><output aria-live="polite">${wzGoal}</output><button data-wg="1" ${wzGoal >= 10 ? "disabled" : ""} aria-label="Un verre de plus">+</button></div>
+    <p class="gl2">verre${wzGoal > 1 ? "s" : ""} max par semaine</p><p class="gcom">${esc(goalComment(wzGoal))}</p></div>
+    <p class="note">Repère santé : au maximum 10 verres par semaine, 2 par jour, et des jours sans alcool.</p>
+    ${nav()}`;
+  if (wz === 2) {
     specs.clear();
-    return `${dots}<h1>Bienvenue sur Mon Verre Clair</h1><p class="sub">Pour y voir clair sur tes verres, sans jugement. Tout reste sur ton téléphone.</p>
-    <h2 style="margin-top:14px">Tu bois quoi, d'habitude ?</h2><p class="note">Coche tes boissons courantes : elles seront en favoris, accessibles en un geste.</p>
+    return `${dots}<h1>Tu bois quoi, d'habitude ?</h1><p class="sub">Coche tes classiques : ils seront en favoris, accessibles en un geste. Aucun jugement, même pour le pastis en plein hiver.</p>
     <div class="wpicks">${WZ_PICKS().map(s => { const k = reg(s), on = isFav(favs, s); return `<button class="wp${on ? " on" : ""}" data-wfav="${esc(k)}" aria-pressed="${on}">${icon(family(s))}<span>${esc(s.n)}</span></button>`; }).join("")}</div>
     <p class="note">D'autres boissons t'attendent dans « Ajouter un verre ».</p>
-    <div class="wnext"><button class="btn ghost" data-wz="skip">Passer</button><button class="btn" data-wz="next">Continuer</button></div>`;
+    ${nav()}`;
   }
-  if (wz === 1) return `${dots}<h1>Pour estimer ton alcoolémie</h1><p class="sub">Facultatif. Ça sert uniquement à l'onglet Conduite et à la comparaison, et ça ne quitte pas ton téléphone.</p>
+  return `${dots}<h1>Dernière petite question</h1><p class="sub">Facultatif. Ça sert à estimer ton alcoolémie dans l'onglet Conduite, et ça ne quitte pas ton téléphone.</p>
     <form class="card form" id="wprof">
      <label>Sexe<select id="ps"><option value="">Je préfère ne pas dire</option><option value="h">Homme</option><option value="f">Femme</option></select></label>
      <label>Poids (kg)<input id="pw" type="number" inputmode="numeric" min="30" max="250" value="${esc(profile.w ?? "")}"></label>
      <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="n">Pas de permis</option></select></label>
     </form>
-    <div class="wnext"><button class="btn ghost" data-wz="next">Passer</button><button class="btn" data-wz="prof">Continuer</button></div>`;
-  return `${dots}<h1>C'est prêt !</h1><p class="sub">Le bouton <b class="pl">+</b> en bas sert à noter un verre. Pour commencer, fais le point de ta semaine, de mémoire : moins d'une minute.</p>
-    <div class="card"><p><b>Un conseil :</b> note tes verres au moment où tu les bois. L'heure sert à l'estimation pour la conduite, et à repérer tes moments.</p></div>
+    <div class="card"><p style="margin:0"><b>C'est prêt !</b> Le bouton <b class="pl">+</b> en bas sert à noter un verre. Note-le au moment où tu le bois : l'heure sert à la conduite et à repérer tes moments.</p></div>
     <button class="btn" data-wz="done">Faire le point de ma semaine</button><button class="btn ghost" data-wz="home">Voir l'appli</button>`;
 }
 
@@ -322,7 +330,7 @@ function render() {
   banners();
   const v = { semaine: viewSemaine, ajouter: viewAjouter, bilan: viewBilan, historique: viewHistorique, conduite: viewConduite, profil: viewProfil, bienvenue: viewBienvenue }[r];
   $("view").innerHTML = v();
-  if (r === "profil" || (r === "bienvenue" && wz === 1)) { $("ps").value = profile.s || ""; $("pp").value = profile.p || "0"; }
+  if (r === "profil" || (r === "bienvenue" && wz === 3)) { $("ps").value = profile.s || ""; $("pp").value = profile.p || "0"; }
 }
 // Re-rendu sans perdre la position de défilement (écran Ajouter).
 function rerender() { const y = scrollY; render(); scrollTo(0, y); }
@@ -364,11 +372,15 @@ document.addEventListener("click", async e => {
   if (ds.act === "closesheet") return closeSheet();
   // accueil
   if (ds.wfav) { favs = toggleFav(favs, specs.get(ds.wfav)); return rerender(); }
-  if (ds.wz === "next") { wz = Math.min(2, wz + 1); render(); return scrollTo(0, 0); }
-  if (ds.wz === "prof") { readProfile("wprof"); await saveProfile({}); wz = 2; render(); return scrollTo(0, 0); }
-  if (ds.wz === "skip") return finishWizard("#semaine");
-  if (ds.wz === "done") return finishWizard("#ajouter");
-  if (ds.wz === "home") return finishWizard("#semaine");
+  if (ds.why) { wzWhy = ds.why; wzGoal = suggestedGoal(ds.why); return rerender(); }
+  if (ds.wg) { wzGoal = Math.max(0, Math.min(10, wzGoal + +ds.wg)); return rerender(); }
+  if (ds.wz === "next") { wz = Math.min(3, wz + 1); render(); return scrollTo(0, 0); }
+  if (ds.wz === "save") {
+    if (wz === 0 && wzWhy) await saveProfile({ why: wzWhy });
+    if (wz === 1) await saveProfile({ g: wzGoal });
+    wz = Math.min(3, wz + 1); render(); return scrollTo(0, 0);
+  }
+  if (ds.wz === "done" || ds.wz === "home") { if ($("wprof")) readProfile(); return finishWizard(ds.wz === "done" ? "#ajouter" : "#semaine"); }
   // ma semaine
   if (ds.wk) { const w = addDays(weekStart, 7 * +ds.wk); if (w <= monday(new Date())) weekStart = w; return render(); }
   if (ds.jump) return $("j-" + ds.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
