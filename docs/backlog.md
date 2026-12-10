@@ -1,7 +1,8 @@
 # Backlog
 
 ## En cours
-- Rien en cours.
+- **Ma semaine sans verre noté** : alléger la carte « Fais le point, de mémoire » (maquette `docs/maquettes/ma-semaine-vide.html`, en attente de Dada).
+- **Don** (Weero, PayPal) : plus tard, avec les liens de Dada (maquette `docs/maquettes/aide-et-don.html`).
 
 ## À vérifier
 - Test sur un vrai iPhone et un vrai Android (installation, hors-ligne, mise à jour).

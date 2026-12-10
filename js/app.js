@@ -100,7 +100,8 @@ function viewSemaine() {
   <div class="card">${esc(comparisonText(s.exceeds, profile.s))}<div class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i >= 10 - over ? "o" : ""}"></i>`).join("")}</div>
   <p class="note" style="margin:8px 0 0">Source : Baromètre de Santé publique France 2024.</p></div>
   ${momentsHTML()}
-  <p class="note">Repère santé : 10 verres max par semaine, pas plus de 2 par jour, et des jours sans.</p>`;
+  <p class="note">Repère santé : 10 verres max par semaine, pas plus de 2 par jour, et des jours sans.</p>
+  <p class="quiet">Besoin d'en parler ? <button data-act="help">Alcool Info Service</button></p>`;
   const jours = `${list}<p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
   return `<h1>Ma semaine</h1>${wnav()}
   <div class="seg" role="group" aria-label="Affichage"><button data-stab="resume" aria-pressed="${semTab === "resume"}">Résumé</button><button data-stab="jours" aria-pressed="${semTab === "jours"}">Jour par jour</button></div>
@@ -160,7 +161,7 @@ function viewAjouter() {
   const need = !isTodaySel() && !addMoment && !addTime;
   const tot = basket.reduce((a, b) => a + units(b.s.ml, b.s.deg) * b.n, 0);
   const bask = nb ? `<h3>Ma sélection · ${esc(verres(tot))} standard</h3><ul class="list card bask">${basket.map((b, i) => `<li>${icon(family(b.s))}<span>${esc(b.s.n)}${b.n > 1 ? " ×" + b.n : ""}<br><span class="note">${esc(verres(units(b.s.ml, b.s.deg) * b.n))} standard</span></span><button class="x" data-unb="${i}" aria-label="Retirer ${esc(b.s.n)}">−</button></li>`).join("")}</ul>` : "";
-  return `<div class="th"><h1>Ajouter un verre</h1><button class="help q" data-act="help" aria-label="Aide">?</button></div>
+  return `<h1>Ajouter un verre</h1>
   ${when}
   <h3>Mes favoris</h3>${favHTML}
   <h3>Toutes les boissons</h3>${allDrinksHTML()}
@@ -237,6 +238,7 @@ function viewProfil() {
    <button class="btn" type="submit">Enregistrer</button>
    <p class="note" id="saved">Le poids et le sexe servent uniquement à l'estimation d'alcoolémie ; le sexe sert aussi à la comparaison. Sans sexe indiqué, l'estimation est calculée de la façon la plus prudente.</p>
   </form>
+  <div class="card"><h2>Besoin d'en parler ?</h2><p><b>Alcool Info Service</b> : appel anonyme et gratuit, de 8 h à 23 h, 7 jours sur 7.</p><a class="btn soft" href="tel:0980980930">0 980 980 930</a><p class="note" style="margin:8px 0 0">Aussi sur <a href="https://www.alcool-info-service.fr" target="_blank" rel="noopener">alcool-info-service.fr</a> (chat et forum).</p></div>
   <div class="card"><h2>Confort</h2><button class="chip" data-act="big" aria-pressed="${!!p.big}">${p.big ? "Texte normal" : "Texte plus grand"}</button></div>
   <div class="card" id="install"><h2>Mes données</h2>
    <p>Tout reste sur ce téléphone : aucun compte, aucun serveur. Pense à sauvegarder tes données de temps en temps, et avant de changer de téléphone.</p>

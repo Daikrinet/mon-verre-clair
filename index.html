@@ -205,8 +205,8 @@ a.btn{text-decoration:none}
 .seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
 .eq .w{grid-column:1/-1}
 body.add header{display:none}
-.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.help.q{min-width:44px;padding:0;font-size:1.1rem}
+.quiet{text-align:center;color:var(--mute);font-size:.9rem;margin:14px 0 4px}
+.quiet button{border:0;background:none;font:inherit;color:var(--acc2);text-decoration:underline;padding:8px 2px;min-height:44px}
 .when-line{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 4px;padding:10px 14px;min-height:44px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:500;text-align:left}
 .when-line .lk,.whenx .lk{margin-left:auto;color:var(--acc2);font-weight:600}
 .whenx{background:var(--card);border-radius:16px;padding:10px 14px 12px;margin:6px 0 4px}
@@ -272,7 +272,7 @@ body.wizard nav.tabbar{display:none}
 </svg>
 
 <div class="app">
- <header><span class="brand">Mon Verre Clair<small id="tagline">Ta conso d'alcool, sans jugement</small></span><button class="help" id="helpbtn">Aide</button></header>
+ <header><span class="brand">Mon Verre Clair<small id="tagline">Ta conso d'alcool, sans jugement</small></span></header>
  <div id="banners"></div>
  <main id="view" aria-live="polite"></main>
 </div>

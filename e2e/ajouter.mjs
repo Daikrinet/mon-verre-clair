@@ -12,7 +12,6 @@ await p.goto("http://localhost:4572/#historique"); await p.goto("http://localhos
 
 ok(!(await vis("header .brand")), "pas de bandeau « Mon Verre Clair » sur cet écran");
 ok((await p.locator("h1").count()) === 1 && (await vis("h1")), "un seul titre");
-ok(await vis('[data-act="help"]'), "bouton « ? » d'aide sur la ligne du titre");
 const line = (await p.locator(".when-line").textContent().catch(() => "")) || "";
 ok(/Aujourd'hui · \d\d:\d\d/.test(line), "« Quand » tient sur une ligne : " + line.trim());
 ok(!(await vis("[data-aday]")) && !(await vis("#atime")), "jours et heure repliés");

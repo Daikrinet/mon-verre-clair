@@ -49,7 +49,7 @@ await p.click('a[data-r="historique"]'); for (const t of ["semaine", "jour", "mo
 await p.click('a[data-r="profil"]'); await p.waitForSelector("#prof"); await wide("profil");
 await p.selectOption("#pp", "n"); await p.click('#prof button[type="submit"]'); await p.waitForTimeout(200);
 await p.reload(); await p.waitForSelector("#prof"); console.log("permis gardé:", await p.inputValue("#pp"), "(attendu n) | objectif:", await p.inputValue("#pg"), "(attendu 6) | poids:", await p.inputValue("#pw"));
-await p.click("#helpbtn"); await p.waitForSelector("#sheet:not([hidden])"); await p.keyboard.press("Escape");
+await p.click('a[data-r="semaine"]'); await p.waitForSelector(".seg"); await p.click('#view [data-act="help"]'); await p.waitForSelector("#sheet:not([hidden])"); await p.keyboard.press("Escape");
 await p.click('a[data-r="semaine"]'); await p.waitForSelector(".bars"); await p.click('[data-wk="-1"]'); await wide("semaine-1");
 const before = await p.locator(".dsec .x").count(); await p.click('a[data-r="semaine"]'); await p.click('[data-wk="1"]').catch(() => {});
 await p.setViewportSize({ width: 320, height: 700 }); for (const r of ["semaine", "ajouter", "historique", "conduite", "profil"]) { await p.goto("http://localhost:4568/#" + r); await p.waitForTimeout(300); await wide("320-" + r); }

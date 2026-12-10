@@ -10,7 +10,7 @@ La marque `profile.onboarded` empêche de le revoir ; posée automatiquement pou
 
 ## Ma semaine (accueil, `#semaine`)
 Titre « Ma semaine », navigation entre semaines, puis deux vues (Résumé ouvert par défaut ; l'ancien `#bilan` y mène aussi).
-- **Résumé** : gros chiffre en verres standard, phrase douce, objectif si différent de 10, barres par jour (un tap ouvre Jour par jour), croissants et kcal, jours à plus de 2 verres, jours sans, comparaison SPF avec 10 pastilles, « Tes moments », repère santé.
+- **Résumé** : gros chiffre en verres standard, phrase douce, objectif si différent de 10, barres par jour (un tap ouvre Jour par jour), croissants et kcal, jours à plus de 2 verres, jours sans, comparaison SPF avec 10 pastilles, « Tes moments », repère santé, lien « Besoin d'en parler ? » vers la ligne d'écoute.
 - **Jour par jour** : détail de chaque jour (heure ou moment, suppression avec Annuler, « + Ajouter » sur un jour). Jours avant la première utilisation : « Pas encore suivi ».
 
 ## Ajouter un verre (bouton +, `#ajouter`)

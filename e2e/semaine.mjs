@@ -16,6 +16,11 @@ ok((await vis(".hero")) && (await vis(".bars")) && (await vis(".eq")), "Résumé
 ok(!/€|euro/i.test(await txt()), "aucun coût dans le Résumé");
 ok(!(await vis('a[href="#bilan"]')), "plus de lien « Voir mon bilan »");
 ok(!(await vis(".dsec")), "Résumé : pas de liste jour par jour");
+ok(!(await vis("#helpbtn")), "plus de bouton « Aide » dans le bandeau");
+ok(await vis('#view [data-act="help"]'), "lien « Besoin d'en parler ? » en bas du Résumé");
+await p.click('#view [data-act="help"]'); await p.waitForSelector("#sheet:not([hidden])");
+ok(/0 980 980 930/.test(await p.textContent("#sheetin")), "le lien ouvre la fenêtre d'aide avec le numéro");
+await p.click('[data-act="closesheet"]');
 await p.screenshot({ path: out + "/semaine-1-resume.png" });
 await p.click('[data-stab="jours"]');
 ok((await vis(".dsec")) && (await vis('[data-addon]')) && !(await vis(".hero")), "Jour par jour : liste et « + Ajouter »");
@@ -28,6 +33,9 @@ ok((await p.locator("h1").allTextContents()).join() === "Ma semaine", "l'ancien 
 ok(await p.locator('nav.tabbar a[aria-current="page"]').getAttribute("data-r") === "semaine", "onglet Ma semaine allumé");
 await p.goto("http://localhost:4575/#profil"); await p.waitForSelector("#prof");
 ok(!/Prix|€/.test(await txt()), "plus de prix dans le profil");
+ok(/Besoin d'en parler/.test(await txt()) && (await p.locator('#view a[href="tel:0980980930"]').count()) === 1, "le profil porte la carte d'aide avec le numéro");
+await p.goto("http://localhost:4575/#ajouter"); await p.waitForSelector(".picks");
+ok(!(await vis('[data-act="help"]')) && !(await vis("#helpbtn")), "plus de « ? » sur Ajouter un verre");
 await p.setViewportSize({ width: 320, height: 700 }); await p.goto("http://localhost:4575/#semaine"); await p.waitForSelector(".seg");
 ok((await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "pas de débordement à 320 px");
 console.log(fails.length ? "ÉCHECS : " + fails.length : "tout est bon");

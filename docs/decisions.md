@@ -67,3 +67,8 @@ Toutes prises avec Dada en décembre 2026.
 - L'ancien `#bilan` redirige vers « Ma semaine ». Plus de lien « Voir mon bilan de la semaine ».
 - **Le coût (€) disparaît** : jugé « bien trop approximatif », et « l'objectif c'est la santé avant tout » (Dada). Retirés : le € par an, les prix moyens du profil, le mot « euros » dans l'accueil et la description du site. Les anciennes sauvegardes restent lisibles (le champ `prices` est ignoré à l'import).
 - **Mode défi de janvier abandonné** (Dada) : maquette supprimée, plus de carte d'invitation prévue. L'option « Relever un défi » de l'accueil reste (objectif suggéré 0).
+
+## Bouton « Aide » retiré du bandeau (10/12)
+- « Aide » ouvrait la ligne d'écoute Alcool Info Service, pas une aide sur l'appli. Il encombrait le haut de chaque écran (Dada).
+- Retiré du bandeau et de l'écran « Ajouter ». L'accès reste : lien discret « Besoin d'en parler ? » en bas du Résumé de Ma semaine, et carte dans le Profil avec le numéro. La fenêtre d'aide est inchangée.
+- **Don (Weero, PayPal)** : repoussé, à revoir plus tard (maquette `docs/maquettes/aide-et-don.html`).
