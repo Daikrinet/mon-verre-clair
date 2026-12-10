@@ -31,3 +31,8 @@ test("bac : 1 verre, 70 kg, homme, à l'instant ≈ 0,2 g/L", () => {
   const now = Date.now(); const r = bac([{ t: now, u: 1 }], { s: "h", w: 70 }, now);
   assert.equal(Math.round(r.c * 100) / 100, 0.2);
 });
+test("bac sans sexe renseigné : calcul prudent (coefficient femme 0,6)", () => {
+  const now = Date.now(), d = [{ t: now, u: 1 }];
+  assert.equal(bac(d, { w: 70 }, now).c, bac(d, { s: "f", w: 70 }, now).c);
+  assert.equal(bac(d, { s: "" }, now), null);
+});

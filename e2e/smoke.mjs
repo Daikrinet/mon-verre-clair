@@ -42,5 +42,13 @@ await p.screenshot({ path: out + "/5-historique.png", fullPage: true }); await w
 await p.click('a[data-r="conduite"]'); await p.waitForSelector("#drive");
 await p.screenshot({ path: out + "/6-conduite.png", fullPage: true }); await wide("conduite");
 await p.reload(); await p.waitForSelector("#drive"); console.log("après reload, route:", p.url().split("#")[1]);
+await p.click('a[data-r="historique"]'); for (const t of ["semaine", "jour", "mois"]) { await p.click(`[data-tab="${t}"]`); await wide("hist-" + t); }
+await p.click('a[data-r="profil"]'); await p.waitForSelector("#prof"); await wide("profil");
+await p.selectOption("#pp", "n"); await p.click('#prof button[type="submit"]'); await p.waitForTimeout(200);
+await p.reload(); await p.waitForSelector("#prof"); console.log("permis gardé:", await p.inputValue("#pp"), "(attendu n)");
+await p.click("#helpbtn"); await p.waitForSelector("#sheet:not([hidden])"); await p.keyboard.press("Escape");
+await p.click('a[data-r="semaine"]'); await p.waitForSelector(".bars"); await p.click('[data-wk="-1"]'); await wide("semaine-1");
+const before = await p.locator(".dsec .x").count(); await p.click('a[data-r="semaine"]'); await p.click('[data-wk="1"]').catch(() => {});
+await p.setViewportSize({ width: 320, height: 700 }); for (const r of ["semaine", "ajouter", "bilan", "historique", "conduite", "profil"]) { await p.goto("http://localhost:4568/#" + r); await p.waitForTimeout(300); await wide("320-" + r); }
 console.log("erreurs:", JSON.stringify(errs));
 await b.close(); srv.close();

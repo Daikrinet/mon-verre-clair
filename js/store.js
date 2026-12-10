@@ -73,7 +73,7 @@ export function sanitizeProfile(p) {
   const num = (v, lo, hi) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
   if (p.s === "h" || p.s === "f" || p.s === "") out.s = p.s;
   if (num(p.w, 30, 250)) out.w = p.w;
-  if (p.p === "0" || p.p === "1") out.p = p.p;
+  if (p.p === "0" || p.p === "1" || p.p === "n") out.p = p.p;
   if (num(p.g, 0, 10)) out.g = p.g;
   if (p.prices && typeof p.prices === "object") { const pr = {}; for (const f of FAMILIES) if (num(p.prices[f], 0, 50)) pr[f] = p.prices[f]; if (Object.keys(pr).length) out.prices = pr; }
   if (p.beer && typeof p.beer === "object") { const b = { tier: BEER_TIERS[p.beer.tier] ? p.beer.tier : "legere", size: BEER_SIZES[p.beer.size] ? p.beer.size : "demi" }; if (num(p.beer.deg, 0.5, 20)) b.deg = p.beer.deg; out.beer = b; }

@@ -75,3 +75,4 @@ test("sanitizeProfile garde les favoris valides et l'accueil fait", () => {
   assert.equal(p.favs.length, 1); assert.equal(p.favs[0].n, "Vin rouge");
   assert.deepEqual(sanitizeProfile({ favs: "x" }).favs, undefined);
 });
+test("sanitizeProfile accepte « pas de permis »", () => { assert.equal(sanitizeProfile({ p: "n" }).p, "n"); assert.equal(sanitizeProfile({ p: "x" }).p, undefined); });

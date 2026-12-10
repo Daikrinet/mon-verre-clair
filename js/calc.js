@@ -80,8 +80,9 @@ export function price(d, prices) {
 
 // Repris de la V1 : Widmark, élimination linéaire prudente.
 export function bac(drinks, profile, now) {
-  if (!profile || !profile.s || !profile.w) return null;
-  const r = profile.s === "f" ? 0.6 : 0.7, beta = 0.10;
+  // Sexe non renseigné : coefficient 0,6, le plus prudent (alcoolémie estimée plus haute).
+  if (!profile || !profile.w) return null;
+  const r = profile.s === "h" ? 0.7 : 0.6, beta = 0.10;
   const ds = drinks.filter(x => x.t > now - DAY && x.t <= now).sort((a, b) => a.t - b.t);
   let c = 0, last = null;
   for (const d of ds) { if (last !== null) c = Math.max(0, c - beta * (d.t - last) / H); c += d.u * 10 / (profile.w * r); last = d.t; }

@@ -58,8 +58,8 @@ On peut aussi créer une boisson personnalisée (volume et degré).
 
 ## Confidentialité
 - Les verres et le profil sont stockés **uniquement dans le téléphone**, dans le stockage du navigateur (IndexedDB). Rien n'est envoyé nulle part.
-- Le sexe et le poids sont facultatifs. Ils ne servent qu'à l'estimation d'alcoolémie et à la comparaison.
-- **Sauvegarder mon carnet** crée un fichier que l'on garde soi-même. **Restaurer** le réimporte, par exemple sur un nouveau téléphone. Les fichiers importés sont vérifiés et nettoyés.
+- Le sexe et le poids sont facultatifs. Le poids sert à l'estimation d'alcoolémie (sans sexe indiqué, elle est calculée de la façon la plus prudente) ; le sexe sert aussi à la comparaison.
+- **Sauvegarder mes données** crée un fichier que l'on garde soi-même. **Restaurer** le réimporte, par exemple sur un nouveau téléphone. Les fichiers importés sont vérifiés et nettoyés.
 
 ## Installer sur son téléphone
 L'appli est une appli web installable (PWA). Elle fonctionne aussi hors connexion.

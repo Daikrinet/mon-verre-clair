@@ -10,7 +10,7 @@ let store, drinks = [], profile = {}, favs = [];
 let weekStart = monday(new Date());
 let tab = "mois", selDay = sod(new Date()), monthRef = new Date(), beerSize = "demi", undo = null, tt = 0;
 // Écran « Ajouter un verre »
-let addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false;
+let addAgo = 0, addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false;
 let wz = 0; // étape de l'accueil
 const specs = new Map(); // clé -> boisson, rempli au rendu
 let installEvt = null;
@@ -44,13 +44,13 @@ async function setFavs(f) { favs = f; await saveProfile({ favs: f }); }
 /* ---------- bandeaux ---------- */
 function banners() {
   const out = [];
-  if (writeFailed) out.push(`<div class="banner warn"><span>Ton téléphone a refusé d'enregistrer. Libère de l'espace, puis sauvegarde ton carnet.</span></div>`);
+  if (writeFailed) out.push(`<div class="banner warn"><span>Ton téléphone a refusé d'enregistrer. Libère de l'espace, puis sauvegarde tes données.</span></div>`);
   else if (store && !store.persistent) out.push(`<div class="banner warn"><span>Tes données ne seront pas gardées sur ce navigateur (navigation privée ?).</span></div>`);
   else if (!standalone() && !profile.hideInstall && ["semaine", "historique"].includes(route())) {
     const close = `<button data-act="hideinstall" aria-label="Masquer">✕</button>`;
-    if (installEvt) out.push(`<div class="banner"><span><b>Installe Mon Verre Clair</b> sur ton téléphone : gratuit, sans compte, et ton carnet est protégé.</span><button data-act="install">Installer</button>${close}</div>`);
+    if (installEvt) out.push(`<div class="banner"><span><b>Installe Mon Verre Clair</b> sur ton téléphone : gratuit, sans compte, et tes données sont protégées.</span><button data-act="install">Installer</button>${close}</div>`);
     else if (isIOS()) out.push(`<div class="banner"><span><b>Installe l'appli</b> : touche ${SHARE} puis « Sur l'écran d'accueil ».</span><button data-act="iosinstall">Voir</button>${close}</div>`);
-    else out.push(`<div class="banner"><span>Installe l'appli sur ton écran d'accueil pour garder ton carnet.</span><button data-act="howinstall">Comment ?</button>${close}</div>`);
+    else out.push(`<div class="banner"><span>Installe l'appli sur ton écran d'accueil pour garder tes données.</span><button data-act="howinstall">Comment ?</button>${close}</div>`);
   }
   $("banners").innerHTML = out.join("");
 }
@@ -123,7 +123,7 @@ function viewAjouter() {
   }).join("");
   const older = addDay < addDays(today, -6);
   const when = isTodaySel()
-    ? `<div class="hour"><input type="time" id="atime" value="${esc(addTime || hm(now.getTime()))}" aria-label="Heure"><button class="chip${!addTime ? " on" : ""}" data-ago="0">Maintenant</button><button class="chip" data-ago="60">−1 h</button><button class="chip" data-ago="120">−2 h</button></div>`
+    ? `<div class="hour"><input type="time" id="atime" value="${esc(addTime || hm(now.getTime()))}" aria-label="Heure"><button class="chip${!addTime && !addAgo ? " on" : ""}" data-ago="0">Maintenant</button><button class="chip${addAgo === 60 ? " on" : ""}" data-ago="60">−1 h</button><button class="chip${addAgo === 120 ? " on" : ""}" data-ago="120">−2 h</button></div>`
     : `<div class="chips">${MOMENTS.map(m => `<button class="chip${addMoment === m.k ? " on" : ""}" data-mom="${m.k}" aria-pressed="${addMoment === m.k}">${esc(m.label)}</button>`).join("")}</div>
        <label class="inl">ou à une heure précise <input type="time" id="ptime" value="${esc(addTime || "")}"></label>`;
   const favHTML = favs.length ? `<div class="picks">${favs.map(f => pickBtn(f, "", fmt(f.ml / 10) + " cl · " + fmt(f.deg) + " %")).join("")}</div>`
@@ -140,7 +140,7 @@ function viewAjouter() {
   ${bask}
   <div class="ctabar"><button class="btn" data-act="save" ${!nb || need ? "disabled" : ""}>${!nb ? "Touche une boisson" : need ? "Choisis un moment" : `Ajouter ${nb} verre${nb > 1 ? "s" : ""} · ${esc(addWhenLabel())}`}</button></div>`;
 }
-function resetAdd(day) { addDay = sod(day || new Date()); addTime = null; addMoment = null; basket = []; otherDay = false; }
+function resetAdd(day) { addAgo = 0; addDay = sod(day || new Date()); addTime = null; addMoment = null; basket = []; otherDay = false; }
 
 /* ---------- mon bilan ---------- */
 function momentsHTML() {
@@ -181,7 +181,7 @@ function panelHTML() {
     return `<div class="mnav"><button class="round" data-nav="-1" aria-label="Jour précédent">‹</button><strong>${isToday ? "Aujourd'hui" : esc(dayLong(selDay))}</strong><button class="round" data-nav="1" aria-label="Jour suivant" ${isToday ? "disabled" : ""}>›</button></div>
     <div class="stats"><div><b>${fmt(tot)}</b>verre${tot >= 2 ? "s" : ""} standard</div><div><b>${int(kc)}</b>kcal</div><div><b>${fmt(tot * 10)} g</b>d'alcool pur</div></div>
     ${tot > 2 ? '<p class="stop">Plus de 2 verres ce jour-là.</p>' : tot === 0 ? '<p style="color:var(--mint2);font-weight:600">Jour sans alcool.</p>' : ""}
-    <ul class="list">${list.map(x => `<li>${icon(family(x))}<span>${esc(x.n)}<br><span class="note">${esc(whenLabel(x))} · ${fmt(x.ml / 10)} cl · ${fmt(x.deg)} % · ${int(kcal(x))} kcal</span></span><span class="u">${fmt(x.u)}</span><button class="x" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)} (${esc(whenLabel(x))})">✕</button></li>`).join("") || '<li class="note">Aucun verre noté.</li>'}</ul>`;
+    <ul class="list">${list.map(x => `<li>${icon(family(x))}<span>${esc(x.n)}<br><span class="note">${esc(whenLabel(x))} · ${fmt(x.ml / 10)} cl · ${fmt(x.deg)} % · ${int(kcal(x))} kcal</span></span><span class="u">${fmt(x.u)}</span><button class="x" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)} (${esc(whenLabel(x))})">✕</button></li>`).join("")}</ul>`;
   }
   if (tab === "semaine") {
     const rows = [0, 1, 2, 3].map(k => { const m = addDays(monday(now), -7 * k); const ds = [...Array(7)].map((_, i) => addDays(m, i)).filter(d => d <= now); const us = ds.map(sumDay); return { m, t: us.reduce((s, x) => s + x, 0), kc: ds.reduce((s, d) => s + kcalDay(d), 0), sans: us.filter(x => x === 0).length, heavy: us.filter(x => x > 2).length }; });
@@ -205,7 +205,7 @@ function panelHTML() {
 
 function driveHTML() {
   const r = bac(drinks, profile, Date.now());
-  if (!r) return '<p>Renseigne ton sexe et ton poids dans « Profil » pour obtenir une estimation.</p>';
+  if (!r) return '<p>Renseigne ton poids dans « Profil » pour obtenir une estimation.</p>';
   const S = profile.p === "1" ? 0.2 : 0.5, c = r.c, toS = c > S ? (c - S) / r.beta : 0, to0 = c / r.beta;
   const hh = h => { const m = Math.ceil(h * 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"); };
   const at = h => hm(Date.now() + h * H);
@@ -221,20 +221,20 @@ function viewProfil() {
   const p = profile, pr = { ...DEFAULT_PRICES, ...(p.prices || {}) };
   return `<h1>Mon profil</h1>
   <form class="card form" id="prof">
-   <label>Sexe<select id="ps"><option value="">Choisir</option><option value="h">Homme</option><option value="f">Femme</option></select></label>
+   <label>Sexe<select id="ps"><option value="">Je préfère ne pas dire</option><option value="h">Homme</option><option value="f">Femme</option></select></label>
    <label>Poids (kg)<input id="pw" type="number" inputmode="numeric" min="30" max="250" value="${esc(p.w ?? "")}"></label>
-   <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option></select></label>
+   <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="n">Pas de permis</option></select></label>
    <label>Objectif (verres par semaine)<input id="pg" type="number" inputmode="numeric" min="0" max="10" value="${esc(p.g ?? 10)}"></label>
    <h3>Prix moyens payés</h3>
    <div class="grid2">${FAMILIES.map(f => `<label>${esc(FAMILY_LABEL[f])} (€)<input id="pr-${f}" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="${esc(pr[f])}"></label>`).join("")}</div>
    <p class="note">Pour un demi, un verre de vin de 12,5 cl, 4 cl d'alcool fort, un cocktail de 18 cl.</p>
    <button class="btn" type="submit">Enregistrer</button>
-   <p class="note" id="saved">Sexe et poids servent uniquement à l'estimation d'alcoolémie et à la comparaison.</p>
+   <p class="note" id="saved">Le poids et le sexe servent uniquement à l'estimation d'alcoolémie ; le sexe sert aussi à la comparaison. Sans sexe indiqué, l'estimation est calculée de la façon la plus prudente.</p>
   </form>
   <div class="card"><h2>Confort</h2><button class="chip" data-act="big" aria-pressed="${!!p.big}">${p.big ? "Texte normal" : "Texte plus grand"}</button></div>
   <div class="card" id="install"><h2>Mes données</h2>
-   <p>Tout reste sur ce téléphone : aucun compte, aucun serveur. Pense à sauvegarder ton carnet de temps en temps, et avant de changer de téléphone.</p>
-   <div class="row"><button class="btn soft" data-act="export">Sauvegarder mon carnet</button><button class="btn soft" data-act="import">Restaurer</button></div>
+   <p>Tout reste sur ce téléphone : aucun compte, aucun serveur. Pense à sauvegarder tes données de temps en temps, et avant de changer de téléphone.</p>
+   <div class="row"><button class="btn soft" data-act="export">Sauvegarder mes données</button><button class="btn soft" data-act="import">Restaurer</button></div>
    <input type="file" id="importfile" accept="application/json,.json" hidden>
    <h3>Installer l'appli</h3>
    ${standalone() ? "<p>L'appli est installée. Tes données sont protégées.</p>" : installEvt ? `<button class="btn" data-act="install">Installer l'appli</button>` : isIOS() ? iosSteps() : `<p><b>iPhone (Safari)</b> : bouton Partager, puis « Sur l'écran d'accueil ».</p><p><b>Android (Chrome)</b> : menu ⋮, puis « Installer l'appli » ou « Ajouter à l'écran d'accueil ».</p><p class="note">Sur iPhone, Safari peut effacer les données d'un site non installé après 7 jours sans visite. Une fois installée, l'appli est protégée.</p>`}
@@ -290,7 +290,7 @@ function viewBienvenue() {
     <form class="card form" id="wprof">
      <label>Sexe<select id="ps"><option value="">Je préfère ne pas dire</option><option value="h">Homme</option><option value="f">Femme</option></select></label>
      <label>Poids (kg)<input id="pw" type="number" inputmode="numeric" min="30" max="250" value="${esc(profile.w ?? "")}"></label>
-     <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="0">Pas de permis</option></select></label>
+     <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="n">Pas de permis</option></select></label>
     </form>
     <div class="wnext"><button class="btn ghost" data-wz="next">Passer</button><button class="btn" data-wz="prof">Continuer</button></div>`;
   return `${dots}<h1>C'est prêt !</h1><p class="sub">Le bouton <b class="pl">+</b> en bas sert à noter un verre. Pour commencer, fais le point de ta semaine, de mémoire : moins d'une minute.</p>
@@ -367,9 +367,9 @@ document.addEventListener("click", async e => {
   if (ds.addon) { e.preventDefault(); resetAdd(parseKey(ds.addon)); keepAdd = true; if (location.hash === "#ajouter") { keepAdd = false; render(); } else location.hash = "#ajouter"; return; }
   if (ds.del) { const d = drinks.find(x => x.id === ds.del); if (!d) return; if (!await safe(() => store.removeDrink(d.id))) return; await reload(); rerender(); return toast("Verre supprimé.", async () => { await safe(() => store.addDrinks([d])); await reload(); render(); }); }
   // ajouter
-  if (ds.aday) { addDay = parseKey(ds.aday); addTime = null; addMoment = null; otherDay = false; return rerender(); }
+  if (ds.aday) { addAgo = 0; addDay = parseKey(ds.aday); addTime = null; addMoment = null; otherDay = false; return rerender(); }
   if (ds.act === "otherday") { otherDay = true; return rerender(); }
-  if (ds.ago) { const m = +ds.ago; if (!m) addTime = null; else { const x = new Date(Date.now() - m * 60000); if (key(x) !== key(new Date())) { addDay = sod(x); addMoment = null; } addTime = hm(x.getTime()); } return rerender(); }
+  if (ds.ago) { const m = +ds.ago; addAgo = m; if (!m) addTime = null; else { const x = new Date(Date.now() - m * 60000); if (key(x) !== key(new Date())) { addDay = sod(x); addMoment = null; } addTime = hm(x.getTime()); } return rerender(); }
   if (ds.mom) { addMoment = addMoment === ds.mom ? null : ds.mom; addTime = null; return rerender(); }
   if (ds.ft) { famTab = ds.ft; return rerender(); }
   if (ds.size) { beerSize = ds.size; return rerender(); }
@@ -401,11 +401,11 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden)
 
 document.addEventListener("change", async e => {
   const id = e.target.id;
-  if (id === "atime" || id === "ptime") { const v = e.target.value; addTime = v || null; if (id === "ptime" && v) addMoment = null; return rerender(); }
+  if (id === "atime" || id === "ptime") { const v = e.target.value; addAgo = -1; addTime = v || null; if (id === "ptime" && v) addMoment = null; return rerender(); }
   if (id === "adate") { const v = e.target.value; if (!v) return; const d = parseKey(v); if (d > new Date()) return rerender(); addDay = d; addTime = null; addMoment = null; return rerender(); }
   if (id === "importfile") {
     const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-    try { const r = await importData(store, await f.text()); profile = await store.getProfile(); favs = initialFavs(profile); applyBig(); await reload(); render(); toast(r.added ? plural(r.added, "verre") + " restauré" + (r.added > 1 ? "s" : "") + "." : "Rien de nouveau : ton carnet était déjà à jour."); }
+    try { const r = await importData(store, await f.text()); profile = await store.getProfile(); favs = initialFavs(profile); applyBig(); await reload(); render(); toast(r.added ? plural(r.added, "verre") + " restauré" + (r.added > 1 ? "s" : "") + "." : "Rien de nouveau : tes données étaient déjà à jour."); }
     catch (err) { toast("Ce fichier n'est pas une sauvegarde de Mon Verre Clair. Rien n'a été modifié."); }
   }
 });

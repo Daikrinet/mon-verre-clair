@@ -1,5 +1,5 @@
 // Cache de l'appli pour le hors-ligne. Incrémenter VERSION à chaque mise en ligne.
-const VERSION = "carnet-v7";
+const VERSION = "carnet-v8";
 const FILES = ["./", "index.html", "manifest.webmanifest", "fonts/fredoka-latin.woff2",
   "js/app.js", "js/calc.js", "js/week.js", "js/store.js", "js/entry.js", "js/ui.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
