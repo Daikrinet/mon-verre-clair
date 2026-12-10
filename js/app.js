@@ -146,7 +146,8 @@ function viewAjouter() {
     : `<p class="note">Touche l'étoile ☆ d'une boisson pour la retrouver ici en un geste.</p>`;
   const nb = basket.reduce((a, b) => a + b.n, 0);
   const need = !isTodaySel() && !addMoment && !addTime;
-  const bask = nb ? `<ul class="list card bask">${basket.map((b, i) => `<li>${icon(family(b.s))}<span>${esc(b.s.n)}${b.n > 1 ? " ×" + b.n : ""}<br><span class="note">${esc(verres(units(b.s.ml, b.s.deg) * b.n))} standard</span></span><button class="x" data-unb="${i}" aria-label="Retirer ${esc(b.s.n)}">−</button></li>`).join("")}</ul>` : "";
+  const tot = basket.reduce((a, b) => a + units(b.s.ml, b.s.deg) * b.n, 0);
+  const bask = nb ? `<h3>Ma sélection · ${esc(verres(tot))} standard</h3><ul class="list card bask">${basket.map((b, i) => `<li>${icon(family(b.s))}<span>${esc(b.s.n)}${b.n > 1 ? " ×" + b.n : ""}<br><span class="note">${esc(verres(units(b.s.ml, b.s.deg) * b.n))} standard</span></span><button class="x" data-unb="${i}" aria-label="Retirer ${esc(b.s.n)}">−</button></li>`).join("")}</ul>` : "";
   return `<div class="th"><h1>Ajouter un verre</h1><button class="help q" data-act="help" aria-label="Aide">?</button></div>
   ${when}
   <h3>Mes favoris</h3>${favHTML}

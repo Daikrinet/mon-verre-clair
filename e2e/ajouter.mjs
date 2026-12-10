@@ -35,6 +35,13 @@ const cta = await p.textContent('.ctabar [data-act="save"]');
 ok(/Ajouter 2 boissons · .+, repas du soir/.test(cta), "barre sous la liste après un choix : " + cta.trim());
 const bar = await p.locator(".ctabar").boundingBox(), nav = await p.locator("nav.tabbar").boundingBox();
 ok(bar.y + bar.height <= nav.y + 1, "la barre ne recouvre pas le menu du bas");
+// Le récap couvre toutes les familles (bière + vin) et porte un titre, pour ne pas ressembler à une boisson personnalisée.
+await p.click('[data-ft="vin"]'); await p.locator(".picks .pa").first().click();
+const head = (await p.locator("h3:has-text('Ma sélection')").textContent().catch(() => "")) || "";
+ok(/Ma sélection · \d+(,\d+)? verres? standard/.test(head), "titre du récap : " + head.trim());
+ok((await p.locator(".bask li").count()) === 2, "le récap garde bière et vin ensemble");
+const order = await p.evaluate(() => { const h = [...document.querySelectorAll("#view > *")]; const i = h.findIndex(e => e.matches("details.custom") || e.querySelector?.("details.custom")), j = h.findIndex(e => /Ma sélection/.test(e.textContent) && e.tagName === "H3"); return i < j; });
+ok(order, "le titre sépare « Boisson personnalisée » du récap");
 await p.screenshot({ path: out + "/ajouter-2-passe.png" });
 await p.setViewportSize({ width: 320, height: 700 });
 ok((await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "pas de débordement à 320 px");

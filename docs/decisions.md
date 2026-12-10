@@ -58,4 +58,5 @@ Toutes prises avec Dada en décembre 2026.
 - **« Quand » replié** en une ligne (« Aujourd'hui · 16:09 · Modifier »), déplié d'un tap ; déplié d'office pour un autre jour.
 - Le format de bière n'est plus répété sous le nom (les puces demi / 33 cl / pinte sont juste au-dessus). La barre de validation n'apparaît qu'après un premier choix.
 - Écartés : ajout en un tap avec « Annuler » (casse « Ajouter N boissons »), fusion des formats dans la ligne (cache le choix qui change le calcul). Inchangés : compteur − n +, étoile, bouton + central.
+- Le récap « Ma sélection · N verres standard » garde son titre : il couvre toutes les familles (vin + bière), les lignes ne montrent que l'onglet affiché.
 - À regarder à l'usage : si les mêmes verres reviennent presque toujours, pousser les favoris plutôt qu'alléger encore l'écran.
