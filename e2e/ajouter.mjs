@@ -18,6 +18,11 @@ ok(!(await vis("[data-aday]")) && !(await vis("#atime")), "jours et heure repli�
 ok((await p.locator(".ctabar").count()) === 0, "pas de barre « Touche une boisson » avant un choix");
 const sub = await p.locator(".picks .pa small").first().textContent();
 ok(!/^demi/.test(sub), "le format n'est pas répété sous le nom : « " + sub + " »");
+const hintH = async () => p.locator(".note", { hasText: "☆" }).first().evaluate(e => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight));
+ok((await hintH()) < 1.5, "texte d'aide des favoris sur une seule ligne à 390 px");
+await p.setViewportSize({ width: 320, height: 760 });
+ok((await hintH()) < 1.5, "texte d'aide des favoris sur une seule ligne à 320 px");
+await p.setViewportSize({ width: 390, height: 844 });
 await p.screenshot({ path: out + "/ajouter-1-replie.png" });
 
 await p.click(".when-line");

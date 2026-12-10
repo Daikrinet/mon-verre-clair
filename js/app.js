@@ -156,7 +156,7 @@ function viewAjouter() {
        ${hourRow}</div>`
     : `<button class="when-line" data-act="openwhen" aria-expanded="false"><span aria-hidden="true">🕐</span><span>Aujourd'hui · ${esc(addTime || hm(now.getTime()))}</span><span class="lk">Modifier</span></button>`;
   const favHTML = favs.length ? `<div class="picks">${favs.map(f => pickBtn(f, "", fmt(f.ml / 10) + " cl · " + fmt(f.deg) + " %")).join("")}</div>`
-    : `<p class="note">Touche l'étoile ☆ d'une boisson pour la retrouver ici en un geste.</p>`;
+    : `<p class="note">Touche ☆ pour retrouver une boisson ici.</p>`;
   const nb = basket.reduce((a, b) => a + b.n, 0);
   const need = !isTodaySel() && !addMoment && !addTime;
   const tot = basket.reduce((a, b) => a + units(b.s.ml, b.s.deg) * b.n, 0);

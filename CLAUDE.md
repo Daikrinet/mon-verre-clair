@@ -34,7 +34,7 @@ Appli web installable (PWA) qui aide chacun à se rendre compte de sa consommati
   - `entry.js` saisie : moments, heure, favoris, « Tes moments », raisons et objectif de l'accueil
   - `store.js` IndexedDB (repli mémoire), export/import, nettoyage du profil importé
   - `ui.js` petites briques d'affichage ; `app.js` écrans, navigation, actions
-- `sw.js` : cache hors-ligne. **Incrémenter `VERSION` à chaque mise en ligne** (actuellement `carnet-v18`).
+- `sw.js` : cache hors-ligne. **Incrémenter `VERSION` à chaque mise en ligne** (actuellement `carnet-v19`).
 - Clés internes à ne pas changer (compatibilité des données) : base IndexedDB `carnet`, champ `app: "mon-carnet-alcool"` des sauvegardes.
 - Toute donnée importée passe par `sanitizeProfile` / `validDrink` ; tout texte affiché passe par `esc()`.
 

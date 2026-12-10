@@ -5,9 +5,9 @@
 Toutes les données restent sur le téléphone. Il n'y a ni compte, ni serveur, ni publicité, ni statistiques d'usage.
 
 <p>
-  <img src="docs/captures/1-ma-semaine.png" width="180" alt="Écran « Ma semaine »">
+  <img src="docs/captures/1-ma-semaine.png" width="180" alt="Ma semaine, vue « Résumé »">
   <img src="docs/captures/2-ajouter.png" width="180" alt="Écran « Ajouter un verre »">
-  <img src="docs/captures/3-mon-bilan.png" width="180" alt="Écran « Mon bilan de la semaine »">
+  <img src="docs/captures/3-jour-par-jour.png" width="180" alt="Ma semaine, vue « Jour par jour »">
   <img src="docs/captures/4-historique.png" width="180" alt="Historique du mois">
 </p>
 
