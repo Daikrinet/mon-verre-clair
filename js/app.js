@@ -83,7 +83,7 @@ function viewSemaine() {
     const ds = inDay(d), u = ds.reduce((a, x) => a + x.u, 0), isT = key(d) === today;
     const title = (isT ? "Aujourd'hui · " : "") + (isT ? dayLong(d).split(" ").slice(0, 2).join(" ") : cap(dayLong(d).split(" ").slice(0, 2).join(" ")));
     return `<section class="dsec" id="j-${key(d)}"><div class="dh"><b>${esc(title)}</b><span>${ds.length ? esc(verres(u)) : ""}</span><button class="chip sm" data-addon="${key(d)}" aria-label="Ajouter un verre ${esc(dayLong(d))}">+ Ajouter</button></div>
-    ${ds.length ? `<ul class="list card">${ds.map(drinkRow).join("")}</ul>` : d < since ? '<p class="note" style="margin:0">Pas encore suivi : ajoute tes verres de mémoire si tu t\'en souviens.</p>' : isT ? '<p class="note" style="margin:0">Rien de noté pour l\'instant.</p>' : '<p class="zerod">Jour sans alcool</p>'}</section>`;
+    ${ds.length ? `<ul class="list card">${ds.map(drinkRow).join("")}</ul>` : d < since ? '<p class="note" style="margin:0">Pas encore suivi, à ajouter de mémoire</p>' : isT ? '<p class="note" style="margin:0">Rien de noté pour l\'instant.</p>' : '<p class="zerod">Jour sans alcool</p>'}</section>`;
   }).join("");
   const intro = !drinks.length ? `<button class="forgot" data-stab="jours"><span><b>Des verres oubliés ?</b><small>Ajoute-les sur les jours passés</small></span><span aria-hidden="true">›</span></button>` : "";
   const over = dotsOver(profile.s), gl = goal();
@@ -95,14 +95,14 @@ function viewSemaine() {
   <div class="eq">
    <div class="w"><strong>≈ ${s.croissants} croissant${s.croissants > 1 ? "s" : ""}</strong><small>${int(s.kcal)} kcal cette semaine</small></div>
    <div><strong>${s.daysOver2 ? s.daysOver2 + " jour" + (s.daysOver2 > 1 ? "s" : "") : "Aucun jour"}</strong><small>à plus de 2 verres</small></div>
-   <div><strong>${s.daysZero ? s.daysZero + " jour" + (s.daysZero > 1 ? "s" : "") : "Pas encore"}</strong><small>${s.daysZero ? "sans alcool, bien joué" : "de jour sans alcool cette semaine"}</small></div>
+   <div><strong>${s.daysZero ? s.daysZero + " jour" + (s.daysZero > 1 ? "s" : "") : "Pas encore"}</strong><small>${s.daysZero ? "sans alcool" : "de jour sans alcool cette semaine"}</small></div>
   </div>
   <div class="card">${esc(comparisonText(s.exceeds, profile.s))}<div class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i >= 10 - over ? "o" : ""}"></i>`).join("")}</div>
   <p class="note" style="margin:8px 0 0">Source : Baromètre de Santé publique France 2024.</p></div>
   ${momentsHTML()}
   <p class="note">Repère santé : 10 verres max par semaine, pas plus de 2 par jour, et des jours sans.</p>
   <p class="quiet">Besoin d'en parler ? <button data-act="help">Alcool Info Service</button></p>`;
-  const jours = `${!drinks.length ? '<p class="note" style="margin:0 0 4px">Tu peux ajouter des verres sur n\'importe quel jour, même passé.</p>' : ""}${list}<p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
+  const jours = `${!drinks.length ? '<p class="note" style="margin:0 0 4px">Ajoute des verres sur n\'importe quel jour.</p>' : ""}${list}<p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
   return `<h1>Ma semaine</h1>${wnav()}
   <div class="seg" role="group" aria-label="Affichage"><button data-stab="resume" aria-pressed="${semTab === "resume"}">Résumé</button><button data-stab="jours" aria-pressed="${semTab === "jours"}">Jour par jour</button></div>
   ${semTab === "jours" ? jours : resume}`;
@@ -214,7 +214,13 @@ function panelHTML() {
 
 function driveHTML() {
   const r = bac(drinks, profile, Date.now());
-  if (!r) return '<p>Renseigne ton poids dans « Profil » pour obtenir une estimation.</p>';
+  if (!r) {
+    const n = drinks.filter(x => x.t > Date.now() - 864e5 && x.t <= Date.now()).length;
+    return `<p><b>Je ne peux pas estimer ton taux pour l'instant.</b></p>
+    <p>${n ? `Tu as noté ${esc(plural(n, "verre"))} ces dernières 24 h, mais il` : "Il"} me faut ton poids pour calculer. Renseigne-le dans ton profil (le sexe et le permis affinent l'estimation).</p>
+    <p class="stop">Dans le doute, ne conduis pas.</p>
+    <a class="btn" href="#profil">Compléter mon profil</a>`;
+  }
   const S = profile.p === "1" ? 0.2 : 0.5, c = r.c, toS = c > S ? (c - S) / r.beta : 0, to0 = c / r.beta;
   const hh = h => { const m = Math.ceil(h * 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"); };
   const at = h => hm(Date.now() + h * H);

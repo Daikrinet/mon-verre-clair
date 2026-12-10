@@ -19,8 +19,13 @@ ok(/Rien de noté pour l'instant/.test(await view()) && !/Chapeau/.test(await vi
 await p.screenshot({ path: out + "/vide-1.png" });
 await p.click(".forgot");
 ok(await vis('[data-stab="jours"][aria-pressed="true"]'), "un tap ouvre Jour par jour");
-ok(/n'importe quel jour, même passé/.test(await view()), "phrase d'aide en haut de Jour par jour");
+ok(/n'importe quel jour/.test(await view()), "phrase d'aide en haut de Jour par jour");
 ok(await vis("[data-addon]"), "« + Ajouter » sur les jours");
+const lines = () => p.locator(".dsec .note").evaluateAll(es => es.map(e => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+ok(Math.max(...await lines()) < 1.5, "« Pas encore suivi… » tient sur une ligne à 390 px");
+await p.setViewportSize({ width: 320, height: 700 });
+ok(Math.max(...await lines()) < 1.5, "« Pas encore suivi… » tient sur une ligne à 320 px");
+await p.setViewportSize({ width: 390, height: 844 });
 await p.screenshot({ path: out + "/vide-2.png" });
 await p.locator("[data-addon]").nth(1).click(); await p.waitForSelector(".picks");
 await p.locator(".picks .pa").first().click(); await p.click('[data-mom="apero"]'); await p.click('[data-act="save"]'); await p.waitForSelector(".seg");

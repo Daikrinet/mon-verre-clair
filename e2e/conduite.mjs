@@ -1,0 +1,27 @@
+// Conduite : sans poids dans le profil, dire clairement ce qui manque (et ne jamais laisser croire que c'est « bon »).
+import { chromium } from "playwright-core";
+import http from "node:http"; import handler from "serve-handler";
+const root = process.argv[2] || ".", out = process.argv[3] || "/tmp";
+const srv = http.createServer((q, r) => handler(q, r, { public: root })).listen(4580);
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "fr-FR", timezoneId: "Europe/Paris" })).newPage();
+const fails = []; const ok = (c, m) => { console.log((c ? "ok  " : "KO  ") + m); if (!c) fails.push(m); };
+const drive = () => p.evaluate(() => document.getElementById("drive").innerText);
+await p.goto("http://localhost:4580/#historique"); await p.goto("http://localhost:4580/#ajouter"); await p.waitForSelector(".picks");
+await p.locator(".picks .pa").nth(1).click(); await p.click('[data-act="save"]'); await p.waitForSelector(".seg");
+await p.goto("http://localhost:4580/#conduite"); await p.waitForSelector("#drive");
+let t = await drive();
+ok(/pas.*estimer/i.test(t) && /poids/i.test(t), "dit qu'il manque le poids : « " + t.split("\n")[0] + " »");
+ok(/1 verre/.test(t), "mentionne le verre noté");
+ok(/ne conduis pas/i.test(t), "ne laisse pas croire que c'est bon : « dans le doute, ne conduis pas »");
+ok((await p.locator('#drive a[href="#profil"]').count()) === 1, "bouton vers le profil");
+ok(!/g\/L/.test(t), "pas de taux affiché sans poids");
+await p.screenshot({ path: out + "/conduite-1-sans-poids.png" });
+await p.click('#drive a[href="#profil"]'); await p.waitForSelector("#prof");
+await p.fill("#pw", "75"); await p.click('#prof button[type="submit"]'); await p.waitForTimeout(300);
+await p.goto("http://localhost:4580/#conduite"); await p.waitForSelector("#drive");
+t = await drive();
+ok(/g\/L/.test(t) && !/Compléter/.test(t), "avec le poids : le taux estimé s'affiche");
+await p.screenshot({ path: out + "/conduite-2-avec-poids.png" });
+console.log(fails.length ? "ÉCHECS : " + fails.length : "tout est bon");
+await b.close(); srv.close(); process.exit(fails.length ? 1 : 0);

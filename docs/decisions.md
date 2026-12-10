@@ -76,3 +76,8 @@ Toutes prises avec Dada en décembre 2026.
 ## Ma semaine quand rien n'est noté (10/12)
 - La grande carte verte « Fais le point, de mémoire » et son gros bouton sont supprimés (doublon du + du menu). À la place : une ligne **blanche** (le mint prêtait à confusion avec le premier bloc, Dada) « Des verres oubliés ? · Ajoute-les sur les jours passés », qui ouvre Jour par jour ; une phrase d'aide en haut de Jour par jour. La ligne disparaît dès qu'un verre est noté.
 - Tant qu'aucun verre n'a jamais été noté, la phrase du Résumé est « Rien de noté pour l'instant. » : « Chapeau ! » serait faux (rien n'a été saisi). « Chapeau » reste pour une semaine sans verre quand l'appli est déjà utilisée.
+
+## Retouches de texte (10/12)
+- « sans alcool, bien joué » devient « sans alcool » : pas de jugement, même positif (Dada). Reste à décider si « Chapeau ! » et « Belle semaine, tu restes dans les repères. » doivent suivre.
+- Jour par jour : « Pas encore suivi, à ajouter de mémoire » tient sur une ligne (320 et 390 px).
+- Conduite sans poids dans le profil : message explicite (« Je ne peux pas estimer ton taux pour l'instant… il me faut ton poids ») avec « Dans le doute, ne conduis pas » et un bouton « Compléter mon profil ». Le poids est la seule donnée obligatoire ; sexe et permis affinent.
