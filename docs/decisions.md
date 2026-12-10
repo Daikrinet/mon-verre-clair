@@ -78,6 +78,6 @@ Toutes prises avec Dada en décembre 2026.
 - Tant qu'aucun verre n'a jamais été noté, la phrase du Résumé est « Rien de noté pour l'instant. » : « Chapeau ! » serait faux (rien n'a été saisi). « Chapeau » reste pour une semaine sans verre quand l'appli est déjà utilisée.
 
 ## Retouches de texte (10/12)
-- « sans alcool, bien joué » devient « sans alcool » : pas de jugement, même positif (Dada). Reste à décider si « Chapeau ! » et « Belle semaine, tu restes dans les repères. » doivent suivre.
+- « sans alcool, bien joué » devient « sans alcool » : pas de jugement, même positif (Dada). Idem pour « Chapeau ! » et « Belle semaine » : remplacés par « Aucun verre cette semaine. » et « Cette semaine, tu restes dans les repères. »
 - Jour par jour : « Pas encore suivi, à ajouter de mémoire » tient sur une ligne (320 et 390 px).
 - Conduite sans poids dans le profil : message explicite (« Je ne peux pas estimer ton taux pour l'instant… il me faut ton poids ») avec « Dans le doute, ne conduis pas » et un bouton « Compléter mon profil ». Le poids est la seule donnée obligatoire ; sexe et permis affinent.

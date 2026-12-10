@@ -62,11 +62,11 @@ export function comparisonText(exceeds, sex) {
   return TXT[exceeds ? "over" : "under"][k];
 }
 
-// tracked : l'appli a déjà au moins un verre noté ; sinon « Chapeau » sonnerait faux (rien n'a encore été saisi).
+// tracked : l'appli a déjà au moins un verre noté ; sinon « Aucun verre » sonnerait faux (rien n'a encore été saisi).
 export function resultPhrase(s, tracked = true) {
   if (s.totalExact === 0 && !tracked) return "Rien de noté pour l'instant.";
-  if (s.totalExact === 0) return "Aucun verre cette semaine. Chapeau !";
-  return s.exceeds ? "Pas de panique, on regarde ça ensemble." : "Belle semaine, tu restes dans les repères.";
+  if (s.totalExact === 0) return "Aucun verre cette semaine.";
+  return s.exceeds ? "Pas de panique, on regarde ça ensemble." : "Cette semaine, tu restes dans les repères.";
 }
 // Nombre de points sur 10 qui représentent les personnes au-dessus des repères (SPF 2024 : 22 %, H 30 %, F 15 %).
 export const dotsOver = sex => sex === "h" ? 3 : 2;
