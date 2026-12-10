@@ -1,5 +1,5 @@
 import { units, kcal, price, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, FAMILIES, FAMILY_LABEL, family, bac, H, DAY, DEFAULT_PRICES } from "./calc.js";
-import { weekStats, comparisonText, resultPhrase, dotsOver } from "./week.js";
+import { weekStats, comparisonText, resultPhrase, dotsOver, defaultWeekStart } from "./week.js";
 import { openStore, requestPersist, exportData, importData } from "./store.js";
 import { createBilan } from "./bilan.js";
 import { esc, fmt, plural, int, icon, hm, dayShort, dayLong, key, sod, monday, addDays, glassSVG, bigGlass, dayEnd } from "./ui.js";
@@ -7,6 +7,8 @@ import { esc, fmt, plural, int, icon, hm, dayShort, dayLong, key, sod, monday, a
 {
 const $ = id => document.getElementById(id);
 let store, drinks = [], profile = {}, bilan = null, sheetDay = 0;
+let weekStart = null, builtFor = "";
+const pending = new Map(); // verres ajoutés dans le bilan mais pas encore enregistrés, par jour
 let tab = "jour", selDay = sod(new Date()), monthRef = new Date(), beerSize = "demi", undo = null, tt = 0;
 let installEvt = null;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -48,25 +50,35 @@ function banners() {
 }
 
 /* ---------- bilan ---------- */
-// Reconstruit le bilan à partir du carnet actuel en gardant les verres ajoutés dans le bilan (par date).
+// Reconstruit le bilan à partir du carnet ; les ajouts non enregistrés sont gardés par jour (même en changeant de semaine).
 function freshBilan() {
-  const now = new Date(), old = bilan;
-  bilan = createBilan(drinks, now);
-  if (old) { const byDay = new Map(old.days.map(d => [key(d.date), d.added])); bilan.days.forEach(d => { const a = byDay.get(key(d.date)); if (a) d.added.push(...a); }); }
+  const now = new Date();
+  if (!weekStart) weekStart = defaultWeekStart(now);
+  bilan = createBilan(drinks, weekStart, now);
+  bilan.days.forEach(d => { const k = key(d.date); if (!pending.has(k)) pending.set(k, []); d.added = pending.get(k); });
+  builtFor = key(weekStart) + "|" + key(now);
 }
-function ensureBilan() { if (!bilan || key(bilan.days[6].date) !== key(new Date())) freshBilan(); }
+function ensureBilan() { const now = new Date(); if (!bilan || builtFor !== key(weekStart || defaultWeekStart(now)) + "|" + key(now)) freshBilan(); }
+const weekLabel = () => { const a = bilan.days[0].date, b = bilan.days[6].date, o = { day: "numeric", month: "long" }; return "Semaine du " + a.toLocaleDateString("fr-FR", a.getMonth() === b.getMonth() ? { day: "numeric" } : o) + " au " + b.toLocaleDateString("fr-FR", o); };
+const isCurrentWeek = () => key(weekStart) === key(monday(new Date()));
 function viewBilan() {
   const now = new Date();
   ensureBilan();
-  const s = weekStats(bilan.allDrinks(now), now, profile.prices);
+  const s = weekStats(bilan.allDrinks(now), weekStart, now, profile.prices);
   const h = habit();
   return `<h1>Mes ${s.total} verre${s.total > 1 ? "s" : ""} de la semaine</h1>
+  <div class="wnav"><button class="round" data-wk="-1" aria-label="Semaine précédente">‹</button><strong>${esc(weekLabel())}</strong><button class="round" data-wk="1" aria-label="Semaine suivante" ${isCurrentWeek() ? "disabled" : ""}>›</button></div>
   <p class="sub">Faisons le point, sans jugement. Tape sur un jour et ajoute tes verres de mémoire.</p>
   <div class="habit"><span>Ma bière habituelle : <b>${esc(BEER_TIERS[h.tier].label.toLowerCase())}, ${esc(BEER_SIZES[h.size].label)}</b></span><button class="chip" data-act="habit">Changer</button></div>
   <div class="days">${bilan.days.map((d, i) => {
-    const lab = i === 6 ? "Auj." : i === 5 ? "Hier" : dayShort(d.date);
+    const name = d.date.toLocaleDateString("fr-FR", { weekday: "long" });
+    const title = name[0].toUpperCase() + name.slice(1) + " " + d.date.getDate();
+    if (d.future) return `<div class="day future"><b>${esc(title)}</b><span class="zero">à venir</span></div>`;
     const g = d.locked.map(x => `<span class="lk">${icon(family(x))}</span>`).join("") + d.added.map(x => icon(x.fam)).join("");
-    return `<button class="day" data-day="${i}" aria-label="${esc(dayLong(d.date))} : ${bilan.count(i)} verre(s), ajouter"><b>${esc(lab)}<small>${d.date.getDate()}</small></b><span class="gl">${g || '<span class="zero">Aucun verre</span>'}</span><span class="plus" aria-hidden="true">+</span></button>`;
+    const n = bilan.count(i);
+    return `<button class="day${d.isToday ? " today" : ""}" data-day="${i}" aria-label="${esc(dayLong(d.date))} : ${n} verre${n > 1 ? "s" : ""}, ajouter">
+      <span class="dl"><b>${esc(title)}${d.isToday ? ' <span class="tag">Aujourd\'hui</span>' : ""}</b><span class="gl">${g || '<span class="zero">Aucun verre</span>'}</span></span>
+      <span class="plus" aria-hidden="true">+</span></button>`;
   }).join("")}</div>
   <button class="btn" data-act="result">Faisons le point</button>
   <p class="note" style="margin-top:10px">Les verres déjà notés dans ton carnet apparaissent en plus clair.</p>`;
@@ -77,7 +89,7 @@ function sheetDayHTML() {
   const fams = FAMILIES.map(f => { const sp = specOf(f); return `<button class="fam" data-add="${f}">${icon(f)}<span>${esc(f === "biere" ? "Bière" : sp.n)}</span></button>`; }).join("");
   const added = d.added.map((x, k) => `<li>${icon(x.fam)}<span>${esc(x.n)}</span><span class="u">${fmt(units(x.ml, x.deg))}</span><button class="x" data-rm="${k}" aria-label="Retirer ${esc(x.n)}">✕</button></li>`).join("");
   const locked = d.locked.map(x => `<li>${icon(family(x))}<span>${esc(x.n)} <span class="note">${hm(x.t)}</span></span><span class="u">${fmt(x.u)}</span></li>`).join("");
-  return `<div class="snav"><button class="round" data-sd="-1" ${sheetDay === 0 ? "disabled" : ""} aria-label="Jour précédent">‹</button><strong>${esc(dayLong(d.date))}</strong><button class="round" data-sd="1" ${sheetDay === 6 ? "disabled" : ""} aria-label="Jour suivant">›</button></div>
+  return `<div class="snav"><button class="round" data-sd="-1" ${sheetDay === 0 ? "disabled" : ""} aria-label="Jour précédent">‹</button><strong>${esc(dayLong(d.date))}</strong><button class="round" data-sd="1" ${sheetDay === 6 || bilan.days[sheetDay + 1].future ? "disabled" : ""} aria-label="Jour suivant">›</button></div>
   <div class="fams">${fams}</div>
   <details><summary>Autre boisson</summary>${otherList("addspec")}</details>
   <h3>${bilan.count(sheetDay)} verre${bilan.count(sheetDay) > 1 ? "s" : ""} ce jour-là</h3>
@@ -110,9 +122,9 @@ function habitHTML() {
 function viewResult() {
   const now = new Date();
   ensureBilan();
-  const s = weekStats(bilan.allDrinks(now), now, profile.prices);
+  const s = weekStats(bilan.allDrinks(now), weekStart, now, profile.prices);
   const phrase = resultPhrase(s), over = dotsOver(profile.s);
-  return `<div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard sur 7 jours</div></div></div>
+  return `<div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard</div><div class="note">${esc(weekLabel())}${s.elapsed < 7 ? " · semaine en cours, " + s.elapsed + " jour" + (s.elapsed > 1 ? "s" : "") + " sur 7" : ""}</div></div></div>
   <p class="sub" style="margin-top:10px">${phrase}</p>
   <div class="eq">
    <div><strong>≈ ${int(s.eurosYear)} €</strong><small>par an à ce rythme</small></div>
@@ -284,7 +296,7 @@ document.addEventListener("click", async e => {
   if (ds.tier) { await saveProfile({ beer: { ...habit(), tier: ds.tier, deg: undefined } }); return renderSheet(); }
   if (ds.hsize) { await saveProfile({ beer: { ...habit(), size: ds.hsize } }); return renderSheet(); }
   if (ds.day) { sheetDay = +ds.day; return openSheet("day"); }
-  if (ds.sd) { sheetDay = Math.max(0, Math.min(6, sheetDay + +ds.sd)); return renderSheet(); }
+  if (ds.sd) { const n = sheetDay + +ds.sd; if (n >= 0 && n <= 6 && !bilan.days[n].future) sheetDay = n; return renderSheet(); }
   if (ds.add) { bilan.add(sheetDay, specOf(ds.add)); return renderSheet(); }
   if (ds.addspec) { bilan.add(sheetDay, specFrom(ds.addspec)); return renderSheet(); }
   if (ds.rm) { bilan.days[sheetDay].added.splice(+ds.rm, 1); return renderSheet(); }
@@ -293,13 +305,14 @@ document.addEventListener("click", async e => {
   if (ds.act === "follow") {
     if (!bilan) return;
     t.disabled = true;
-    const nd = bilan.newDrinks(new Date()); bilan = null;
+    const nd = bilan.newDrinks(new Date()); bilan.days.forEach(d => d.added.length = 0); bilan = null;
     if (nd.length) { if (!await safe(() => store.addDrinks(nd))) { t.disabled = false; return; } requestPersist(); }
     await reload(); selDay = sod(new Date()); location.hash = "#carnet";
     if (nd.length) toast(plural(nd.length, "verre") + " ajouté" + (nd.length > 1 ? "s" : "") + " à ton carnet.");
     return;
   }
-  if (ds.act === "later") { bilan = null; location.hash = "#bilan"; render(); return; }
+  if (ds.act === "later") { location.hash = "#bilan"; render(); return; }
+  if (ds.wk) { const w = new Date(weekStart); w.setDate(w.getDate() + 7 * +ds.wk); if (w <= monday(new Date())) weekStart = w; bilan = null; return render(); }
   if (ds.note) return addToCarnet(specFrom(ds.note));
   if (ds.del) { const d = drinks.find(x => x.id === ds.del); if (!d) return; if (!await safe(() => store.removeDrink(d.id))) return; await reload(); render(); return toast("Verre supprimé.", async () => { await safe(() => store.addDrinks([d])); await reload(); render(); }); }
   if (ds.tab) { tab = ds.tab; return render(); }

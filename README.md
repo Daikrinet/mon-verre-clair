@@ -14,7 +14,7 @@ Toutes les données restent sur le téléphone. Il n'y a ni compte, ni serveur, 
 ## Ce que fait l'appli
 
 ### Faire le point (écran d'accueil)
-- On remplit les **7 derniers jours de mémoire**, en moins d'une minute, avec 4 gros boutons : bière, vin, alcool fort, cocktail. Un bouton « Autre boisson » donne accès à toute la liste.
+- On remplit **sa semaine (du lundi au dimanche) de mémoire**, en moins d'une minute, avec 4 gros boutons : bière, vin, alcool fort, cocktail. Un bouton « Autre boisson » donne accès à toute la liste.
 - **Ma bière habituelle** : comme le degré des bières varie beaucoup, on choisit une fois son palier et son format.
 - L'écran de résultat montre :
   - le total en verres standards ;

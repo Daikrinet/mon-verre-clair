@@ -1,18 +1,25 @@
-// Statistiques sur les 7 derniers jours (aujourd'hui inclus) et messages de comparaison.
+// Statistiques d'une semaine calendaire (lundi au dimanche) et messages de comparaison.
 import { kcal as kcalOf, price, units } from "./calc.js";
 
 const EPS = 1e-9;
 const r1 = x => Math.round(x * 10) / 10;
 
-export function last7Days(now) {
-  const out = [];
-  for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); out.push(d); }
-  return out;
+export function weekDays(start) {
+  return Array.from({ length: 7 }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+}
+const mondayOf = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+// Semaine proposée par défaut : la semaine en cours, sauf le lundi où l'on fait le point de la semaine écoulée.
+export function defaultWeekStart(now) {
+  const m = mondayOf(now);
+  return now.getDay() === 1 ? new Date(m.getFullYear(), m.getMonth(), m.getDate() - 7) : m;
 }
 
-export function weekStats(drinks, now, prices) {
-  const days = last7Days(now);
-  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+export function weekStats(drinks, start, now, prices) {
+  const days = weekDays(start);
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  const weekEnd = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 7).getTime();
+  const end = Math.min(tomorrow, weekEnd);
+  const elapsed = days.filter(d => d.getTime() < end).length;
   const raw = [0, 0, 0, 0, 0, 0, 0];
   let kcal = 0, euros = 0;
   for (const d of drinks) {
@@ -21,15 +28,16 @@ export function weekStats(drinks, now, prices) {
     raw[i] += Number.isFinite(d.u) ? d.u : units(d.ml, d.deg);
     kcal += kcalOf(d); euros += price(d, prices);
   }
+  const past = raw.slice(0, elapsed);
   const sum = raw.reduce((a, b) => a + b, 0);
-  const daysOver2 = raw.filter(x => x > 2 + EPS).length;
-  const daysZero = raw.filter(x => x < EPS).length;
+  const daysOver2 = past.filter(x => x > 2 + EPS).length;
+  const daysZero = past.filter(x => x < EPS).length;
   return {
-    total: Math.round(sum), totalExact: r1(sum), perDay: raw.map(r1),
+    total: Math.round(sum), totalExact: r1(sum), perDay: raw.map(r1), elapsed,
     kcal: Math.round(kcal), croissants: Math.round(kcal / 250),
-    eurosYear: Math.round(euros * 52 / 100) * 100,
+    eurosYear: elapsed ? Math.round(euros / elapsed * 365 / 100) * 100 : 0,
     daysOver2, daysZero,
-    exceeds: sum > 10 + EPS || daysOver2 > 0 || daysZero === 0
+    exceeds: sum > 10 + EPS || daysOver2 > 0 || (elapsed === 7 && daysZero === 0)
   };
 }
 
