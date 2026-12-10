@@ -276,7 +276,7 @@ function viewBienvenue() {
   if (wz === 0) {
     specs.clear();
     return `${dots}<h1>Bienvenue sur Mon Verre Clair</h1><p class="sub">Pour y voir clair sur tes verres, sans jugement. Tout reste sur ton téléphone.</p>
-    <h2 style="margin-top:14px">Tu bois quoi, d'habitude ?</h2><p class="note">Coche tes boissons courantes : elles seront en favoris, à un geste.</p>
+    <h2 style="margin-top:14px">Tu bois quoi, d'habitude ?</h2><p class="note">Coche tes boissons courantes : elles seront en favoris, accessibles en un geste.</p>
     <div class="wpicks">${WZ_PICKS().map(s => { const k = reg(s), on = isFav(favs, s); return `<button class="wp${on ? " on" : ""}" data-wfav="${esc(k)}" aria-pressed="${on}">${icon(family(s))}<span>${esc(s.n)}</span></button>`; }).join("")}</div>
     <p class="note">D'autres boissons t'attendent dans « Ajouter un verre ».</p>
     <div class="wnext"><button class="btn ghost" data-wz="skip">Passer</button><button class="btn" data-wz="next">Continuer</button></div>`;
