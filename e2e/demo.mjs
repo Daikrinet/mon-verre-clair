@@ -28,6 +28,6 @@ await shot("#semaine", "1-ma-semaine.png", ".bars");
 await shot("#ajouter", "2-ajouter.png", ".picks", async () => { await p.click(".when-line"); await p.locator("[data-aday]").nth(2).click(); await p.click('[data-mom="apero"]'); await p.locator(".pa").nth(1).click(); await p.locator(".pa").nth(1).click(); });
 await shot("#semaine", "3-jour-par-jour.png", ".seg", async () => { await p.click('[data-wk="-1"]'); await p.click('[data-stab="jours"]'); });
 await shot("#historique", "4-historique.png", "#panel");
-await shot("#bienvenue", "0-accueil.png", ".wpicks");
+await shot("#bienvenue", "0-accueil.png", ".wintro");
 await shot("#conduite", "5-conduite.png", "#drive");
 console.log(JSON.stringify(errs)); await b.close(); srv.close();

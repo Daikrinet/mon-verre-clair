@@ -1,11 +1,12 @@
 # Écrans et parcours
 
-## Première visite : accueil en 4 écrans (`#bienvenue`)
-Chaque écran a « Passer ».
-1. « Salut ! Ici, on compte tes verres d'alcool, pas les reproches. » + **Qu'est-ce qui t'amène ?** (Par curiosité · Faire le point · Lever le pied · Relever un défi) → `profile.why`.
-2. **Ton objectif** avec − n + (0 à 50), suggéré selon la raison, petit mot qui change selon le chiffre → `profile.g`.
-3. **Tu bois quoi, d'habitude ?** → favoris.
-4. **Dernière petite question** (sexe, poids, permis, facultatifs) puis « Faire le point de ma semaine » ou « Voir l'appli ».
+## Première visite : accueil en présentation + 4 questions (`#bienvenue`)
+La présentation a « Passer » (qui mène droit à l'appli) et « C'est parti » ; chaque question a aussi « Passer ». Quatre petits points comptent les questions.
+0. **Présentation** : « Salut ! Ici, on compte tes verres d'alcool, pas les reproches. », puis « On a quelques questions pour préparer au mieux ton expérience. Une minute, et tout est facultatif. » Plus de question « Qu'est-ce qui t'amène ? ».
+1. **Ton objectif** avec − n + (0 à 50), à 10 au départ pour tout le monde, petit mot qui change selon le chiffre → `profile.g`.
+2. **Tu bois quoi, d'habitude ?** → favoris.
+3. **Un peu sur toi** (sexe, poids, permis, facultatifs).
+4. **Prêt pour un petit défi ?** Oui / Non. « Oui » : « Essaye d'estimer ta consommation d'ici dimanche. » (sur une seule ligne) et un compteur ; « Terminer » enregistre et verrouille le chiffre (`profile.defis`) puis mène à « Ma semaine ». Sans réponse ou « Non » : rien n'est enregistré. Le texte « C'est prêt ! » sur le bouton + est sur cet écran.
 La marque `profile.onboarded` empêche de le revoir ; posée automatiquement pour les utilisateurs qui avaient déjà des données.
 
 ## Ma semaine (accueil, `#semaine`)

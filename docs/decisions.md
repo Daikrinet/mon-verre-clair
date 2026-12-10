@@ -31,7 +31,7 @@ Toutes prises avec Dada en décembre 2026.
 - **« Tes moments »** dans le bilan, seulement à partir de 15 verres sur 4 semaines (en dessous, une tendance n'en est pas une).
 
 ## Accueil de première visite
-- 4 écrans, chacun avec « Passer » : à quoi sert l'appli + **ce qui t'amène** (curiosité, faire le point, lever le pied, relever un défi) ; **objectif** suggéré selon la raison (10, 10, 7, 0) ; boissons habituelles → favoris ; profil (sexe, poids, permis, facultatifs).
+- 4 écrans, chacun avec « Passer » : à quoi sert l'appli + ce qui t'amène (curiosité, faire le point, lever le pied, relever un défi) ; objectif suggéré selon la raison (10, 10, 7, 0) ; boissons habituelles → favoris ; profil. **Remplacé le 10/12**, voir « Accueil avec le petit défi » plus bas.
 - Ton **drôle et bienveillant** (demande de Dada).
 
 ## Relecture (10/12)
@@ -66,7 +66,7 @@ Toutes prises avec Dada en décembre 2026.
 - **Un seul écran « Ma semaine », deux vues** (choix B de Dada, maquette `docs/maquettes/ma-semaine.html`) : **Résumé** (gros chiffre, phrase, objectif, barres par jour, équivalences, comparaison, « Tes moments ») et **Jour par jour** (liste, « + Ajouter », suppression). Ouvre toujours sur Résumé ; un tap sur une barre ouvre Jour par jour à ce jour.
 - L'ancien `#bilan` redirige vers « Ma semaine ». Plus de lien « Voir mon bilan de la semaine ».
 - **Le coût (€) disparaît** : jugé « bien trop approximatif », et « l'objectif c'est la santé avant tout » (Dada). Retirés : le € par an, les prix moyens du profil, le mot « euros » dans l'accueil et la description du site. Les anciennes sauvegardes restent lisibles (le champ `prices` est ignoré à l'import).
-- **Mode défi de janvier abandonné** (Dada) : maquette supprimée, plus de carte d'invitation prévue. L'option « Relever un défi » de l'accueil reste (objectif suggéré 0).
+- **Mode défi de janvier abandonné** (Dada) : maquette supprimée, plus de carte d'invitation prévue. L'option « Relever un défi » de l'accueil a été retirée le 10/12 avec la question « Qu'est-ce qui t'amène ? ».
 
 ## Bouton « Aide » retiré du bandeau (10/12)
 - « Aide » ouvrait la ligne d'écoute Alcool Info Service, pas une aide sur l'appli. Il encombrait le haut de chaque écran (Dada).
@@ -100,4 +100,14 @@ Toutes prises avec Dada en décembre 2026.
 - **Affichage** : en cours de semaine, une pastille « 🔒 Défi : tu as prévu N verres » ; semaine terminée, un encart « Ton petit défi » (prévu → réel) avec une phrase neutre dans les deux sens. Semaine sans verre noté : « 0 verre noté sur cette semaine. ». La comparaison n'apparaît jamais en direct, pour ne pas devenir un deuxième objectif.
 - **Données** : `defis` dans le profil, `{ "AAAA-MM-JJ du lundi": nombre }`, assaini à l'import (`sanitizeProfile`). Distinct de l'objectif : l'objectif est ce que la personne vise, le défi est ce qu'elle prévoit.
 - **Vocabulaire** : « défi » n'a pas de gagnant ni de perdant (« ni bon ni mauvais chiffre »). Différent du défi de janvier, abandonné.
+
+## Accueil avec le petit défi (10/12)
+- **Maquette** : `docs/maquettes/accueil-defi.html`, validée par Dada.
+- **« Qu'est-ce qui t'amène ? » supprimée** : elle ne servait qu'à préremplir l'objectif (10, 10, 7, 0) et `profile.why` n'était lu nulle part. C'était aussi une question de diagnostic (« Lever le pied ») posée avant d'avoir gagné la confiance, et « Relever un défi » se confondait avec le petit défi. Le champ `why` des anciennes sauvegardes est simplement ignoré à l'import.
+- **Présentation** : annonce « On a quelques questions pour préparer au mieux ton expérience. » ; « Passer » sur cet écran mène droit à « Ma semaine ». L'objectif démarre à 10 pour tout le monde (repère santé).
+- **Profil** : le titre « Dernière petite question » devient « Un peu sur toi », puisqu'il n'est plus le dernier écran.
+- **Le défi se propose à la fin**, en question Oui / Non (idée de Dada) : plus léger, facultatif, sans écran de plus. Phrase de Dada : « Essaye d'estimer ta consommation d'ici dimanche. », reprise aussi dans la fenêtre de « Ma semaine ». Elle doit tenir sur une seule ligne : la police s'adapte à la largeur (environ 12,8 px à 320 px, 16 px à 390 px), et elle passe à la ligne seulement en mode « texte plus grand ».
+- **Un seul bouton « Terminer »** remplace « Faire le point de ma semaine » et « Voir l'appli ». Il mène à « Ma semaine » et, si « Oui » est choisi, enregistre et verrouille le chiffre. Sans réponse ou avec « Non », rien n'est enregistré.
+- **Effet d'ancrage connu** : l'écran Objectif a déjà montré le repère de 10 verres. Accepté : c'est un jeu, pas une étude.
+- **Objectif à 0** : « Zéro. Le grand défi ! » devient « Zéro. On sera là pour compter… les jours sans. », pour ne pas le confondre avec le petit défi.
 

@@ -1,7 +1,7 @@
 import { units, kcal, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, family, bac, H } from "./calc.js";
 import { weekStats, comparisonText, resultPhrase, dotsOver } from "./week.js";
 import { openStore, requestPersist, exportData, importData } from "./store.js";
-import { MOMENTS, momentOf, momentLabel, drinkTime, favKey, isFav, toggleFav, initialFavs, momentsInsight, REASONS, suggestedGoal, goalComment } from "./entry.js";
+import { MOMENTS, momentOf, momentLabel, drinkTime, favKey, isFav, toggleFav, initialFavs, momentsInsight, goalComment } from "./entry.js";
 import { defiKey, canPropose, withDefi, defiPhase, defiPhrase, DEFI_MAX } from "./defi.js";
 import { esc, fmt, plural, int, icon, hm, dayShort, dayLong, key, sod, monday, addDays, bigGlass, dayEnd } from "./ui.js";
 
@@ -13,7 +13,7 @@ let tab = "mois", selDay = sod(new Date()), monthRef = new Date(), beerSize = "d
 // Écran « Ajouter un verre »
 let addAgo = 0, addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false, whenOpen = false;
 let semTab = "resume", defiVal = 6;
-let wz = 0, wzWhy = null, wzGoal = 10; // accueil : étape, raison, objectif
+let wz = 0, wzGoal = 10, defiAns = null; // accueil : étape (0 présentation, 1 objectif, 2 favoris, 3 profil, 4 défi), objectif, réponse au défi
 const specs = new Map(); // clé -> boisson, rempli au rendu
 let installEvt = null;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -299,13 +299,12 @@ function viewConduite() {
 /* ---------- accueil (première visite) ---------- */
 const WZ_PICKS = () => [beer("legere", "demi"), beer("legere", "bouteille"), beer("moyenne", "pinte"), ...["Vin rouge", "Vin rosé", "Vin blanc", "Champagne ou crémant", "Cidre", "Pastis / Ricard", "Whisky", "Rhum", "Spritz", "Gin tonic", "Mojito"].map(n => PRESETS.find(p => p.n === n)).filter(Boolean)];
 function viewBienvenue() {
-  const dots = `<div class="wdots" aria-label="Étape ${wz + 1} sur 4">${[0, 1, 2, 3].map(i => `<i class="${i <= wz ? "on" : ""}"></i>`).join("")}</div>`;
+  const dots = wz ? `<div class="wdots" aria-label="Étape ${wz} sur 4">${[1, 2, 3, 4].map(i => `<i class="${i <= wz ? "on" : ""}"></i>`).join("")}</div>` : "";
   const nav = (cont = "Continuer") => `<div class="wnext"><button class="btn ghost" data-wz="next">Passer</button><button class="btn" data-wz="save">${cont}</button></div>`;
-  if (wz === 0) return `${dots}<h1>Salut ! Ici, on compte tes verres d'alcool, pas les reproches.</h1>
+  if (wz === 0) return `<div class="wintro"><h1>Salut ! Ici, on compte tes verres d'alcool, pas les reproches.</h1>
     <p class="sub">Mon Verre Clair t'aide à voir combien d'alcool tu bois vraiment, en verres et en calories. Pas de sermon, pas de compte à créer, et tout reste sur ton téléphone. Même nous, on ne voit rien.</p>
-    <h2 style="margin-top:14px">Qu'est-ce qui t'amène ?</h2>
-    <div class="reasons">${REASONS.map(r => `<button class="wp rs${wzWhy === r.k ? " on" : ""}" data-why="${r.k}" aria-pressed="${wzWhy === r.k}"><span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></span></button>`).join("")}</div>
-    ${nav()}`;
+    <div class="card intro2"><b>On a quelques questions pour préparer au mieux ton expérience.</b><span>Une minute, et tout est facultatif.</span></div>
+    <div class="wnext"><button class="btn ghost" data-wz="skipall">Passer</button><button class="btn" data-wz="next">C'est parti</button></div></div>`;
   if (wz === 1) return `${dots}<h1>Ton objectif</h1><p class="sub">Combien de verres au maximum par semaine ? Tu pourras le changer quand tu veux dans ton profil.</p>
     <div class="card goalpick"><div class="step big"><button data-wg="-1" ${wzGoal <= 0 ? "disabled" : ""} aria-label="Un verre de moins">−</button><output aria-live="polite">${wzGoal}</output><button data-wg="1" ${wzGoal >= 50 ? "disabled" : ""} aria-label="Un verre de plus">+</button></div>
     <p class="gl2">verre${wzGoal > 1 ? "s" : ""} max par semaine</p><p class="gcom">${esc(goalComment(wzGoal))}</p></div>
@@ -318,14 +317,23 @@ function viewBienvenue() {
     <p class="note">D'autres boissons t'attendent dans « Ajouter un verre ».</p>
     ${nav()}`;
   }
-  return `${dots}<h1>Dernière petite question</h1><p class="sub">Facultatif. Ça sert à estimer ton alcoolémie dans l'onglet Conduite, et ça ne quitte pas ton téléphone.</p>
+  if (wz === 3) return `${dots}<h1>Un peu sur toi</h1><p class="sub">Facultatif. Ça sert à estimer ton alcoolémie dans l'onglet Conduite, et ça ne quitte pas ton téléphone.</p>
     <form class="card form" id="wprof">
      <label>Sexe<select id="ps"><option value="">Je préfère ne pas dire</option><option value="h">Homme</option><option value="f">Femme</option></select></label>
      <label>Poids (kg)<input id="pw" type="number" inputmode="numeric" min="30" max="250" value="${esc(profile.w ?? "")}"></label>
      <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="n">Pas de permis</option></select></label>
     </form>
+    ${nav()}`;
+  const yn = (v, l) => `<button data-dq="${v}" aria-pressed="${defiAns === (v === "1")}">${l}</button>`;
+  return `${dots}<h1>Prêt pour un petit défi ?</h1>
+    ${defiAns ? "" : '<p class="sub">Tu prévois ta semaine, et on compare avec la réalité à la fin.</p>'}
+    <div class="yn" role="group" aria-label="Relever le défi">${yn("1", "Oui")}${yn("0", "Non")}</div>
+    ${defiAns ? `<p class="oneline"><b>Essaye d'estimer ta consommation d'ici dimanche.</b></p><div class="card wdefi"><p class="note" style="margin:0">Il n'y a ni bon ni mauvais chiffre. Fie-toi à ton impression.</p>
+     <div class="step big"><button data-dg="-1" ${defiVal <= 0 ? "disabled" : ""} aria-label="Un verre de moins">−</button><output aria-live="polite">${defiVal}</output><button data-dg="1" ${defiVal >= DEFI_MAX ? "disabled" : ""} aria-label="Un verre de plus">+</button></div>
+     <p class="note" style="text-align:center;margin:0">1 verre standard = un demi, 12 cl de vin ou 3 cl d'alcool fort</p>
+     <p class="note" style="text-align:center;margin:6px 0 0">En touchant « Terminer », ton chiffre est verrouillé et ne change plus.</p></div>` : ""}
     <div class="card"><p style="margin:0"><b>C'est prêt !</b> Le bouton <b class="pl">+</b> en bas sert à noter un verre. Note-le au moment où tu le bois : l'heure sert à la conduite et à repérer tes moments.</p></div>
-    <button class="btn" data-wz="done">Faire le point de ma semaine</button><button class="btn ghost" data-wz="home">Voir l'appli</button>`;
+    <button class="btn" data-wz="finish">Terminer</button>`;
 }
 
 /* ---------- routage et rendu ---------- */
@@ -333,7 +341,7 @@ let sheetKind = null;
 function openSheet(kind) { sheetKind = kind; renderSheet(); $("toast").hidden = true; $("sheet").hidden = false; }
 function closeSheet() { $("sheet").hidden = true; sheetKind = null; }
 const defiHTML = () => `<h2>Prêt pour un petit défi ?</h2>
- <p>Combien de verres penses-tu boire cette semaine ? Il n'y a ni bon ni mauvais chiffre. Fie-toi à ton impression.</p>
+ <p class="oneline"><b>Essaye d'estimer ta consommation d'ici dimanche.</b></p><p class="note" style="margin:4px 0 0">Il n'y a ni bon ni mauvais chiffre. Fie-toi à ton impression.</p>
  <div class="card goalpick"><div class="step big"><button data-dg="-1" ${defiVal <= 0 ? "disabled" : ""} aria-label="Un verre de moins">−</button><output aria-live="polite">${defiVal}</output><button data-dg="1" ${defiVal >= DEFI_MAX ? "disabled" : ""} aria-label="Un verre de plus">+</button></div>
  <p class="note" style="text-align:center;margin:8px 0 0">1 verre standard = un demi, 12 cl de vin ou 3 cl d'alcool fort</p></div>
  <button class="btn" data-act="defiok">Je relève le défi</button>
@@ -393,22 +401,26 @@ document.addEventListener("click", async e => {
   if (t.id === "helpbtn" || ds.act === "help") return openSheet("help");
   if (ds.act === "closesheet") return closeSheet();
   if (ds.act === "defi") { defiVal = 6; return openSheet("defi"); }
-  if (ds.dg) { defiVal = Math.max(0, Math.min(DEFI_MAX, defiVal + +ds.dg)); return renderSheet(); }
+  if (ds.dg) { defiVal = Math.max(0, Math.min(DEFI_MAX, defiVal + +ds.dg)); return sheetKind === "defi" ? renderSheet() : rerender(); }
   if (ds.act === "defiok") {
     const k = defiKey(monday(new Date())), next = withDefi(profile.defis || {}, k, defiVal);
     closeSheet(); await saveProfile({ defis: next }); render(); return toast("Défi relevé. On compare à la fin de la semaine.");
   }
   // accueil
   if (ds.wfav) { favs = toggleFav(favs, specs.get(ds.wfav)); return rerender(); }
-  if (ds.why) { wzWhy = ds.why; wzGoal = suggestedGoal(ds.why); return rerender(); }
+  if (ds.dq) { defiAns = ds.dq === "1"; return rerender(); }
   if (ds.wg) { wzGoal = Math.max(0, Math.min(50, wzGoal + +ds.wg)); return rerender(); }
-  if (ds.wz === "next") { wz = Math.min(3, wz + 1); render(); return scrollTo(0, 0); }
+  if (ds.wz === "next") { wz = Math.min(4, wz + 1); render(); return scrollTo(0, 0); }
+  if (ds.wz === "skipall") return finishWizard("#semaine");
   if (ds.wz === "save") {
-    if (wz === 0 && wzWhy) await saveProfile({ why: wzWhy });
     if (wz === 1) await saveProfile({ g: wzGoal });
-    wz = Math.min(3, wz + 1); render(); return scrollTo(0, 0);
+    if (wz === 3 && $("wprof")) readProfile();
+    wz = Math.min(4, wz + 1); render(); return scrollTo(0, 0);
   }
-  if (ds.wz === "done" || ds.wz === "home") { if ($("wprof")) readProfile(); return finishWizard(ds.wz === "done" ? "#ajouter" : "#semaine"); }
+  if (ds.wz === "finish") {
+    if (defiAns) await saveProfile({ defis: withDefi(profile.defis || {}, defiKey(monday(new Date())), defiVal) });
+    return finishWizard("#semaine");
+  }
   // ma semaine
   if (ds.wk) { const w = addDays(weekStart, 7 * +ds.wk); if (w <= monday(new Date())) weekStart = w; return render(); }
   if (ds.stab) { semTab = ds.stab; return rerender(); }

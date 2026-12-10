@@ -66,16 +66,14 @@ test("momentsInsight : moment principal, part et jour le plus fréquent", () => 
   assert.equal(r.shares.length, 5);
 });
 
-import { REASONS, suggestedGoal, goalComment } from "../js/entry.js";
-test("raisons d'utiliser l'appli et objectif suggéré", () => {
-  assert.deepEqual(REASONS.map(r => r.k), ["curiosite", "point", "reduire", "defi"]);
-  assert.equal(suggestedGoal("curiosite"), 10); assert.equal(suggestedGoal("point"), 10);
-  assert.equal(suggestedGoal("reduire"), 7); assert.equal(suggestedGoal("defi"), 0);
-  assert.equal(suggestedGoal(undefined), 10);
-});
+import { goalComment } from "../js/entry.js";
 test("petit mot selon l'objectif, de 0 à 10", () => {
   for (let g = 0; g <= 10; g++) assert.ok(goalComment(g).length > 5, "objectif " + g);
   assert.notEqual(goalComment(0), goalComment(10));
+});
+test("objectif à 0 : pas de « défi », pour ne pas le confondre avec le petit défi", () => {
+  assert.equal(goalComment(0), "Zéro. On sera là pour compter… les jours sans.");
+  for (let g = 0; g <= 60; g++) assert.doesNotMatch(goalComment(g), /défi/i, "objectif " + g);
 });
 test("objectif au-delà de 10 : info neutre, pas de blocage", () => {
   assert.equal(goalComment(15), "Le repère santé est de 10 verres par semaine. Ici, c'est toi qui fixes le cap.");
