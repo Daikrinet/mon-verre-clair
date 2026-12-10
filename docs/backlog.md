@@ -12,7 +12,7 @@
 3. Plus tard : associations de prévention, santé étudiante, médecine du travail ; page de présentation optimisée pour la recherche ; Product Hunt, presse locale. Toujours dans le respect de la loi Évin.
 
 ## Idée retenue : « Devine ton chiffre » (10/12)
-- Version de Dada (10/12) : en début de semaine, **avant le premier verre noté**, la personne prévoit combien de verres elle va boire. L'estimation est verrouillée. En fin de semaine, l'appli compare prévision et réalité, sans jugement. (Ma première idée, estimer ce qu'on a déjà bu avec le chiffre masqué, est abandonnée.)
+- Version de Dada (10/12), présentée comme un petit défi léger (« Prêt pour un petit défi ? »), pas comme une étape : en début de semaine, **avant le premier verre noté**, la personne prévoit combien de verres elle va boire. L'estimation est verrouillée. En fin de semaine, l'appli compare prévision et réalité, sans jugement. (Ma première idée, estimer ce qu'on a déjà bu avec le chiffre masqué, est abandonnée.)
 - Maquette : `docs/maquettes/devine-ton-chiffre.html`, à valider par Dada avant tout code. Points ouverts : quand proposer la carte, différence avec l'objectif, révélation en fin de semaine seulement, semaine sans verre noté.
 - Images WhatsApp avec QR code : trois accroches testées (voir la conversation), non commitées dans le dépôt.
 
