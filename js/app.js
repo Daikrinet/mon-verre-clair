@@ -241,8 +241,7 @@ function viewProfil() {
    <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="n">Pas de permis</option></select></label>
    <label>Objectif (verres par semaine)<input id="pg" type="number" inputmode="numeric" min="0" max="50" value="${esc(p.g ?? 10)}"></label>
    <p class="note" style="margin-top:-4px">Pour info, le repère santé est de 10 verres par semaine.</p>
-   <button class="btn" type="submit">Enregistrer</button>
-   <p class="note" id="saved">Le poids et le sexe servent uniquement à l'estimation d'alcoolémie ; le sexe sert aussi à la comparaison. Sans sexe indiqué, l'estimation est calculée de la façon la plus prudente.</p>
+   <p class="note" id="saved">Tes changements sont enregistrés automatiquement. Le poids et le sexe servent uniquement à l'estimation d'alcoolémie ; le sexe sert aussi à la comparaison. Sans sexe indiqué, l'estimation est calculée de la façon la plus prudente.</p>
   </form>
   <div class="card"><h2>Besoin d'en parler ?</h2><p><b>Alcool Info Service</b> : appel anonyme et gratuit, de 8 h à 23 h, 7 jours sur 7.</p><a class="btn soft" href="tel:0980980930">0 980 980 930</a><p class="note" style="margin:8px 0 0">Aussi sur <a href="https://www.alcool-info-service.fr" target="_blank" rel="noopener">alcool-info-service.fr</a> (chat et forum).</p></div>
   <div class="card"><h2>Confort</h2><button class="chip" data-act="big" aria-pressed="${!!p.big}">${p.big ? "Texte normal" : "Texte plus grand"}</button></div>
@@ -432,7 +431,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden)
 document.addEventListener("change", async e => {
   const id = e.target.id;
   if (id === "atime" || id === "ptime") { const v = e.target.value; addAgo = -1; addTime = v || null; if (id === "ptime" && v) addMoment = null; return rerender(); }
-  if (["ps", "pw", "pp", "pg"].includes(id) && e.target.closest("#prof")) { readProfile(); await saveProfile({}); const m = $("saved"); if (m) m.textContent = "Profil enregistré."; return toast("Profil enregistré."); }
+  if (["ps", "pw", "pp", "pg"].includes(id) && e.target.closest("#prof")) { readProfile(); await saveProfile({}); return toast("Profil enregistré."); }
   if (id === "adate") { const v = e.target.value; if (!v) return; const d = parseKey(v); if (d > new Date()) return rerender(); addDay = d; addTime = null; addMoment = null; return rerender(); }
   if (id === "importfile") {
     const f = e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -458,7 +457,7 @@ document.addEventListener("submit", async e => {
     const b = basket.find(x => x.k === k); if (b) b.n++; else basket.push({ k, s, n: 1 });
     return rerender();
   }
-  if (e.target.id === "prof") { readProfile(); await saveProfile({}); $("saved").textContent = "Profil enregistré."; }
+  if (e.target.id === "prof") { readProfile(); await saveProfile({}); toast("Profil enregistré."); }
 });
 
 /* ---------- installation ---------- */

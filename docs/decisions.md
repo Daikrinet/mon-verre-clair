@@ -84,4 +84,4 @@ Toutes prises avec Dada en décembre 2026.
 
 ## Profil enregistré tout de suite (10/12)
 - Dada a changé son sexe de Homme à Femme et la comparaison de Ma semaine disait toujours « hommes » : le profil ne s'enregistrait qu'avec le bouton « Enregistrer », que rien n'obligeait à toucher.
-- Sexe, poids, permis et objectif sont maintenant enregistrés dès qu'on les change (toast « Profil enregistré. »). Le bouton « Enregistrer » reste.
+- Sexe, poids, permis et objectif sont enregistrés dès qu'on les change (toast « Profil enregistré. »). **Le bouton « Enregistrer » est supprimé** (Dada) ; une phrase le dit au bas du formulaire.

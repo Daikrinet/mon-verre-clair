@@ -18,7 +18,7 @@ ok((await p.locator('#drive a[href="#profil"]').count()) === 1, "bouton vers le 
 ok(!/g\/L/.test(t), "pas de taux affiché sans poids");
 await p.screenshot({ path: out + "/conduite-1-sans-poids.png" });
 await p.click('#drive a[href="#profil"]'); await p.waitForSelector("#prof");
-await p.fill("#pw", "75"); await p.click('#prof button[type="submit"]'); await p.waitForTimeout(300);
+await p.fill("#pw", "75"); await p.press("#pw", "Tab"); await p.waitForTimeout(300);
 await p.goto("http://localhost:4580/#conduite"); await p.waitForSelector("#drive");
 t = await drive();
 ok(/g\/L/.test(t) && !/Compléter/.test(t), "avec le poids : le taux estimé s'affiche");

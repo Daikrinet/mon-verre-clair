@@ -10,7 +10,10 @@ const cmp = async () => (await p.locator("#view .card", { hasText: "repères" })
 await p.goto("http://localhost:4582/#historique"); await p.waitForSelector("#panel");
 await p.goto("http://localhost:4582/#ajouter"); await p.waitForSelector(".picks"); await p.locator(".picks .pa").nth(1).click(); await p.click('[data-act="save"]'); await p.waitForSelector(".seg");
 const go = async r => { await p.click(`a[data-r="${r}"]`); await p.waitForSelector({ profil: "#prof", conduite: "#drive" }[r] || ".seg"); };
-await go("profil"); await p.selectOption("#ps", "h"); await go("semaine");
+await go("profil");
+ok((await p.locator("#prof button[type=submit]").count()) === 0 && !/Enregistrer/.test(await p.locator("#prof").innerText()), "plus de bouton « Enregistrer »");
+ok(/enregistrés automatiquement/.test(await p.locator("#prof").innerText()), "le formulaire dit que tout est enregistré automatiquement");
+await p.selectOption("#ps", "h"); await go("semaine");
 ok(/hommes/.test(await cmp()), "Homme (sans toucher « Enregistrer ») : « " + await cmp() + " »");
 await go("profil"); await p.selectOption("#ps", "f"); await go("semaine");
 ok(/femmes/.test(await cmp()), "Homme → Femme (sans « Enregistrer ») : « " + await cmp() + " »");

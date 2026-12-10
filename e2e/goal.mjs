@@ -10,5 +10,5 @@ await p.screenshot({ path: "/tmp/goal14.png" });
 await p.click('[data-wz="save"]'); await p.click('[data-wz="next"]'); await p.click('[data-wz="home"]'); await p.waitForSelector(".bars");
 console.log("titre:", await p.textContent(".goal"));
 await p.goto("http://localhost:4573/#profil"); await p.waitForSelector("#pg"); console.log("profil objectif:", await p.inputValue("#pg"));
-await p.fill("#pg", "30"); await p.click('#prof button[type="submit"]'); await p.waitForTimeout(400); await p.reload(); await p.waitForSelector("#pg"); console.log("après 30:", await p.inputValue("#pg"));
+await p.fill("#pg", "30"); await p.press("#pg", "Tab"); await p.waitForTimeout(400); await p.reload(); await p.waitForSelector("#pg"); console.log("après 30:", await p.inputValue("#pg"));
 console.log(JSON.stringify(errs)); await b.close(); srv.close();
