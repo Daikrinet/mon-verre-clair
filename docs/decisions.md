@@ -48,3 +48,6 @@ Toutes prises avec Dada en décembre 2026.
 ## Promotion
 - **Pas de bouton de partage** (refus de Dada).
 - Validé : prévenir l'entourage (Dada s'en charge) et un mode **défi de janvier** prêt avant le 1er janvier (voir `backlog.md`).
+
+## Premier test utilisateur (10/12)
+- La personne n'a pas compris tout de suite que l'appli parlait d'alcool : le nom évite exprès le mot. Ajout d'une accroche sous le nom (« Ta conso d'alcool, sans jugement »), du mot « alcool » dès la première phrase de l'accueil, dans le titre de la page et les descriptions.

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mon Verre Clair</title>
+<title>Mon Verre Clair · Ta conso d'alcool, sans jugement</title>
 <meta name="claude:search" content="Appli mobile pour faire le point sur ses verres d'alcool de la semaine, sans jugement. Écran Ma semaine, bouton + pour ajouter un verre (jour, heure ou moment, favoris), bilan avec argent, calories, comparaison aux repères et moments où l'on boit. Historique, estimation d'alcoolémie, style pêche et menthe.">
-<meta name="description" content="Fais le point sur tes verres de la semaine, sans jugement. Tes données restent sur ton téléphone.">
+<meta name="description" content="Suis ta consommation d'alcool, verre par verre, sans jugement : verres standard, euros, calories, repères santé. Gratuit, sans compte, tes données restent sur ton téléphone.">
 <meta name="theme-color" content="#ff7a59">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -24,7 +24,8 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .app{max-width:520px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(env(safe-area-inset-bottom,0px) + 96px)}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.brand{font-weight:600;font-size:1.05rem}
+.brand{font-weight:600;font-size:1.05rem;line-height:1.15;display:grid}
+.brand small{font-weight:400;font-size:.8rem;color:var(--mute)}
 .help{border:0;background:var(--mint);border-radius:99px;padding:8px 16px;font-weight:600;min-height:44px}
 h1{font-size:1.75rem;line-height:1.1;margin:4px 0 6px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:1.25rem;margin:0 0 8px;font-weight:600}
@@ -257,7 +258,7 @@ body.wizard nav.tabbar{display:none}
 </svg>
 
 <div class="app">
- <header><span class="brand">Mon Verre Clair</span><button class="help" id="helpbtn">Aide</button></header>
+ <header><span class="brand">Mon Verre Clair<small id="tagline">Ta conso d'alcool, sans jugement</small></span><button class="help" id="helpbtn">Aide</button></header>
  <div id="banners"></div>
  <main id="view" aria-live="polite"></main>
 </div>

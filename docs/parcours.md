@@ -2,7 +2,7 @@
 
 ## Première visite : accueil en 4 écrans (`#bienvenue`)
 Chaque écran a « Passer ».
-1. « Salut ! Ici, on compte les verres, pas les reproches. » + **Qu'est-ce qui t'amène ?** (Par curiosité · Faire le point · Lever le pied · Relever un défi) → `profile.why`.
+1. « Salut ! Ici, on compte tes verres d'alcool, pas les reproches. » + **Qu'est-ce qui t'amène ?** (Par curiosité · Faire le point · Lever le pied · Relever un défi) → `profile.why`.
 2. **Ton objectif** avec − n + (0 à 50), suggéré selon la raison, petit mot qui change selon le chiffre → `profile.g`.
 3. **Tu bois quoi, d'habitude ?** → favoris.
 4. **Dernière petite question** (sexe, poids, permis, facultatifs) puis « Faire le point de ma semaine » ou « Voir l'appli ».

@@ -28,6 +28,6 @@ Choisie par Dada « sans hésitation » parmi trois ambiances.
 - Pastilles de jours, barres de la semaine (menthe ≤ 2 verres, corail au-dessus, pointillés pour les jours à venir).
 
 ## Ton des textes
-- Tutoiement, phrases courtes, chaleureuses. Humour léger qui décomplexe (« Ici, on compte les verres, pas les reproches »).
+- Tutoiement, phrases courtes, chaleureuses. Humour léger qui décomplexe (« Ici, on compte tes verres d'alcool, pas les reproches »).
 - Jamais de leçon. Les écarts « arrivent » ; on met en avant ce qui est réussi.
 - Loi Évin : pas de visuel qui rend l'alcool attirant.
