@@ -6,9 +6,17 @@ Appli web installable (PWA) qui aide chacun à se rendre compte de sa consommati
 
 ## Travailler avec le porteur du projet
 - L'appeler **Dada**. Répondre **en français**, de façon concise, précise et claire. Dada aime être **challengé** : donner un avis franc, recommander une option.
-- **Montrer le rendu (captures ou aperçu) et obtenir l'accord de Dada avant chaque push** : un push sur `main` publie le site en production.
+
+## Méthode de travail (à suivre à chaque demande)
+1. **Reformuler la demande et donner un avis franc** (risques, alternative plus simple).
+2. **Pour tout changement visible : maquette d'abord**, à valider par Dada **avant d'écrire le code**.
+   - Format : une page HTML avec des téléphones côte à côte, dans le style Pêche et menthe (modèles : `docs/maquettes/reorganisation.html`, `docs/maquettes/defi-janvier.html`), publiée comme artifact ou envoyée en captures d'écran.
+   - Ajouter sous la maquette « ce qui change » et les points à trancher, avec une recommandation.
+3. Construire en TDD (test qui échoue, puis code), lancer `npm test` et les e2e.
+4. **Montrer le rendu réel** (captures à 390 px, vérification à 360 et 320 px) et **attendre l'accord explicite de Dada (« go ») avant chaque push** : un push sur `main` publie le site en production.
+5. Après le push : vérifier que le déploiement Cloudflare a réussi, puis le dire à Dada.
+6. Noter toute nouvelle décision dans `docs/decisions.md` et mettre à jour `docs/backlog.md`.
 - **Plan validé par Dada avant toute action sur Cloudflare.**
-- Proposer une maquette avant toute nouvelle fonctionnalité visible.
 
 ## Principes produit (non négociables)
 - **Miroir, pas juge.** Jamais moralisateur ni culpabilisant. Humour bienveillant pour décomplexer, jamais moqueur envers les buveurs. Pas de blocage « pour ton bien » (ex. : l'objectif n'est pas plafonné à 10, voir `docs/decisions.md`).
