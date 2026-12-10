@@ -432,6 +432,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden)
 document.addEventListener("change", async e => {
   const id = e.target.id;
   if (id === "atime" || id === "ptime") { const v = e.target.value; addAgo = -1; addTime = v || null; if (id === "ptime" && v) addMoment = null; return rerender(); }
+  if (["ps", "pw", "pp", "pg"].includes(id) && e.target.closest("#prof")) { readProfile(); await saveProfile({}); const m = $("saved"); if (m) m.textContent = "Profil enregistré."; return toast("Profil enregistré."); }
   if (id === "adate") { const v = e.target.value; if (!v) return; const d = parseKey(v); if (d > new Date()) return rerender(); addDay = d; addTime = null; addMoment = null; return rerender(); }
   if (id === "importfile") {
     const f = e.target.files[0]; e.target.value = ""; if (!f) return;

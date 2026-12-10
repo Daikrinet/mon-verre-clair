@@ -81,3 +81,7 @@ Toutes prises avec Dada en décembre 2026.
 - « sans alcool, bien joué » devient « sans alcool » : pas de jugement, même positif (Dada). Idem pour « Chapeau ! » et « Belle semaine » : remplacés par « Aucun verre cette semaine. » et « Cette semaine, tu restes dans les repères. »
 - Jour par jour : « Pas encore suivi, à ajouter de mémoire » tient sur une ligne (320 et 390 px).
 - Conduite sans poids dans le profil : message explicite (« Je ne peux pas estimer ton taux pour l'instant… il me faut ton poids ») avec « Dans le doute, ne conduis pas » et un bouton « Compléter mon profil ». Le poids est la seule donnée obligatoire ; sexe et permis affinent.
+
+## Profil enregistré tout de suite (10/12)
+- Dada a changé son sexe de Homme à Femme et la comparaison de Ma semaine disait toujours « hommes » : le profil ne s'enregistrait qu'avec le bouton « Enregistrer », que rien n'obligeait à toucher.
+- Sexe, poids, permis et objectif sont maintenant enregistrés dès qu'on les change (toast « Profil enregistré. »). Le bouton « Enregistrer » reste.
