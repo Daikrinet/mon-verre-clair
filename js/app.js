@@ -90,7 +90,12 @@ function viewSemaine() {
 /* ---------- ajouter un verre ---------- */
 function pickBtn(s, label, sub) {
   const k = reg(s), n = basket.filter(b => b.k === k).reduce((a, b) => a + b.n, 0), on = isFav(favs, s);
-  return `<div class="pick${n ? " in" : ""}"><button class="pa" data-pick="${esc(k)}" tabindex="-1" aria-hidden="true">${icon(family(s))}<span><strong>${esc(label || s.n)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button><div class="step"><button data-minus="${esc(k)}" ${n ? "" : "disabled"} aria-label="Un ${esc(s.n)} de moins">−</button><output aria-live="polite" aria-label="${n} ${esc(s.n)}">${n}</output><button data-pick="${esc(k)}" aria-label="Un ${esc(s.n)} de plus">+</button></div><button class="star" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Retirer des favoris" : "Mettre en favori"} : ${esc(s.n)}">${STAR(on)}</button></div>`;
+  // « Bière légère · demi 25 cl » : le nom sur une ligne, le format passe dans la ligne du dessous.
+  const [nm, fmtPart] = (label || s.n).split(" · ");
+  const par = /^(.+?) \((.+)\)$/.exec(nm); // « Digestif (cognac, calvados) » : précisions en dessous
+  if (par && !fmtPart) { label = par[1]; sub = par[2] + (sub ? " · " + sub : ""); }
+  if (fmtPart) { label = nm; sub = fmtPart + (s.fam === "biere" && sub && !sub.startsWith(fmtPart) ? " · " + sub.replace(/^\d+([,.]\d+)? cl · /, "") : ""); }
+  return `<div class="pick${n ? " in" : ""}"><button class="pa" data-pick="${esc(k)}" tabindex="-1" aria-hidden="true">${icon(family(s))}<span><strong${(label || s.n).length > 17 ? ' class="long"' : ""}>${esc(label || s.n)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button><div class="step"><button data-minus="${esc(k)}" ${n ? "" : "disabled"} aria-label="Un ${esc(s.n)} de moins">−</button><output aria-live="polite" aria-label="${n} ${esc(s.n)}">${n}</output><button data-pick="${esc(k)}" aria-label="Un ${esc(s.n)} de plus">+</button></div><button class="star" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${on ? "Retirer des favoris" : "Mettre en favori"} : ${esc(s.n)}">${STAR(on)}</button></div>`;
 }
 function allDrinksHTML() {
   const tabs = [["biere", "Bières"], ["vin", "Vins"], ["fort", "Forts"], ["cocktail", "Cocktails"]].map(([f, l]) => `<button class="ft" data-ft="${f}" aria-pressed="${f === famTab}">${icon(f)}<span>${l}</span></button>`).join("");

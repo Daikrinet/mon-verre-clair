@@ -174,14 +174,15 @@ a.btn{text-decoration:none}
 .picks{display:grid;gap:6px}
 .pick{display:flex;align-items:stretch;background:var(--card);border-radius:16px;border:2px solid transparent}
 .pick.in{border-color:var(--acc)}
-.pa{flex:1;border:0;background:none;display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;min-height:54px}
-.pa svg{width:26px;height:28px;flex:none}
+.pa{flex:1;border:0;background:none;display:flex;gap:8px;align-items:center;text-align:left;padding:8px 10px;min-height:54px}
+.pa svg{width:24px;height:26px;flex:none}
 .pa span{flex:1}
-.pa strong{display:block;font-weight:600;font-size:.95rem;line-height:1.2}
-.pa small{display:block;color:var(--mute);font-size:.78rem;line-height:1.25}
+.pa strong{display:block;font-weight:600;font-size:clamp(.8rem,3.7vw,.95rem);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa strong.long{font-size:clamp(.74rem,3.3vw,.9rem)}
+.pa small{display:block;color:var(--mute);font-size:.76rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pa{padding-right:4px}
 .step{display:flex;align-items:center;gap:2px;flex:none}
-.step button{width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);font-size:1.3rem;font-weight:600;line-height:1;display:grid;place-items:center}
+.step button{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:1.3rem;font-weight:600;line-height:1;display:grid;place-items:center}
 .step button[data-pick]{background:var(--acc);color:#fff}
 .step button:disabled{opacity:.35}
 .step output{min-width:1.6em;text-align:center;font-weight:700;font-size:1.05rem}
