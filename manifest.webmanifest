@@ -1,7 +1,7 @@
 {
   "name": "Mon Verre Clair",
   "short_name": "Verre Clair",
-  "description": "Fais le point sur tes verres de la semaine, sans jugement. Tes données restent sur ton téléphone.",
+  "description": "Suis ta consommation d'alcool, verre par verre, sans jugement. Gratuit, sans compte, tes données restent sur ton téléphone.",
   "lang": "fr",
   "start_url": "./#bilan",
   "scope": "./",

@@ -85,7 +85,7 @@ function viewSemaine() {
     return `<section class="dsec" id="j-${key(d)}"><div class="dh"><b>${esc(title)}</b><span>${ds.length ? esc(verres(u)) : ""}</span><button class="chip sm" data-addon="${key(d)}" aria-label="Ajouter un verre ${esc(dayLong(d))}">+ Ajouter</button></div>
     ${ds.length ? `<ul class="list card">${ds.map(drinkRow).join("")}</ul>` : d < since ? '<p class="note" style="margin:0">Pas encore suivi : ajoute tes verres de mémoire si tu t\'en souviens.</p>' : isT ? '<p class="note" style="margin:0">Rien de noté pour l\'instant.</p>' : '<p class="zerod">Jour sans alcool</p>'}</section>`;
   }).join("");
-  const intro = !drinks.length ? `<div class="card intro"><h2>Fais le point, de mémoire</h2><p>Combien de verres depuis lundi ? Touche <b>+</b> et ajoute-les jour par jour. Sans jugement, et tout reste sur ton téléphone.</p><a class="btn" href="#ajouter">Ajouter un verre</a></div>` : "";
+  const intro = !drinks.length ? `<div class="card intro"><h2>Fais le point, de mémoire</h2><p>Combien de verres d'alcool depuis lundi ? Touche <b>+</b> et ajoute-les jour par jour. Sans jugement, et tout reste sur ton téléphone.</p><a class="btn" href="#ajouter">Ajouter un verre</a></div>` : "";
   return `<h1>Ma semaine : ${s.total} verre${s.total > 1 ? "s" : ""}</h1>${goal() !== null ? `<p class="goal${s.totalExact > goal() ? " over" : ""}">${s.totalExact > goal() ? "Au-dessus de" : "Dans"} ton objectif de ${goal()} verre${goal() > 1 ? "s" : ""} par semaine</p>` : ""}${wnav()}
   <div class="bars card">${bars}</div>
   ${intro}
@@ -288,8 +288,8 @@ const WZ_PICKS = () => [beer("legere", "demi"), beer("legere", "bouteille"), bee
 function viewBienvenue() {
   const dots = `<div class="wdots" aria-label="Étape ${wz + 1} sur 4">${[0, 1, 2, 3].map(i => `<i class="${i <= wz ? "on" : ""}"></i>`).join("")}</div>`;
   const nav = (cont = "Continuer") => `<div class="wnext"><button class="btn ghost" data-wz="next">Passer</button><button class="btn" data-wz="save">${cont}</button></div>`;
-  if (wz === 0) return `${dots}<h1>Salut ! Ici, on compte les verres, pas les reproches.</h1>
-    <p class="sub">Mon Verre Clair t'aide à voir ce que tu bois vraiment, en verres, en euros et en calories. Pas de sermon, pas de compte à créer, et tout reste sur ton téléphone. Même nous, on ne voit rien.</p>
+  if (wz === 0) return `${dots}<h1>Salut ! Ici, on compte tes verres d'alcool, pas les reproches.</h1>
+    <p class="sub">Mon Verre Clair t'aide à voir combien d'alcool tu bois vraiment, en verres, en euros et en calories. Pas de sermon, pas de compte à créer, et tout reste sur ton téléphone. Même nous, on ne voit rien.</p>
     <h2 style="margin-top:14px">Qu'est-ce qui t'amène ?</h2>
     <div class="reasons">${REASONS.map(r => `<button class="wp rs${wzWhy === r.k ? " on" : ""}" data-why="${r.k}" aria-pressed="${wzWhy === r.k}"><span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></span></button>`).join("")}</div>
     ${nav()}`;

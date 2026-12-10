@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réorganisation Verre Clair</title>
+<meta name="claude:search" content="Maquettes de la réorganisation d'une appli mobile de suivi de consommation d'alcool : écran Ma semaine, écran unique Ajouter un verre avec favoris et heure, écran Mon bilan. Trois téléphones côte à côte, style pêche et menthe.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, chaleureux
+   IDEA planche de maquettes : trois écrans de téléphone du nouveau parcours
+   PICTURE les téléphones eux-mêmes
+   COLOUR planche neutre, téléphones en pêche #fff1e8, corail #ff7a59, menthe #c9f0df
+   TYPE Fredoka partout
+   LAYOUT bande de téléphones, carrousel sur mobile, explications dessous */
+:root{color-scheme:light dark;--pg:light-dark(#f6f4ef,#17161a);--pink:light-dark(#1d1b20,#f1eee8);--pm:light-dark(#5d5862,#b3adb8);--bg:#fff1e8;--ink:#3a2a2a;--mute:#7a6560;--card:#fff;--soft:#ffd9c6;--acc:#ff7a59;--acc2:#e8603f;--mint:#c9f0df;--mint2:#2f9e74;--line:#f1d9cb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--pink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,5.5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--pm);margin:0;max-width:62ch}
+.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+figure{margin:0;flex:none;scroll-snap-align:center}
+figcaption{text-align:center;color:var(--pm);font-size:14px;margin-top:8px}
+.phone{width:380px;height:720px;border-radius:40px;padding:10px;background:#141414}
+.scr{height:100%;border-radius:31px;overflow:hidden;background:var(--bg);color:var(--ink);position:relative;display:flex;flex-direction:column;font-size:13px;line-height:1.35}
+.sb{display:flex;justify-content:space-between;padding:9px 20px 2px;font-size:11px;font-weight:600}
+.in{padding:6px 14px 70px;display:flex;flex-direction:column;gap:8px;overflow:hidden;flex:1}
+.t1{font-size:21px;font-weight:700;line-height:1.1}
+.mute{color:var(--mute)}
+.wn{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:99px;padding:3px}
+.wn i{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:#fff;border-radius:18px;padding:10px 8px 6px;align-items:end}
+.bars div{display:grid;justify-items:center;gap:3px;font-size:10px;color:var(--mute)}
+.bars b{display:block;width:16px;border-radius:5px;background:var(--mint2)}
+.bars b.o{background:var(--acc)}.bars b.f{background:transparent;border:1.5px dashed var(--line);height:44px}
+.bars .td{color:var(--acc2);font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kp div{background:#fff;border-radius:14px;padding:7px 8px}
+.kp strong{display:block;font-size:15px}
+.kp small{font-size:10.5px;color:var(--mute)}
+.lnk{background:var(--mint);border-radius:14px;padding:9px 12px;font-weight:600;display:flex;justify-content:space-between}
+.dlist div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;margin-bottom:5px}
+.dlist .ic{display:flex;gap:2px}
+.ic svg{width:15px;height:17px}
+.tab{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 60px 1fr 1fr;align-items:end;padding:6px 2px 12px;text-align:center;color:#8a746d;border-radius:0 0 31px 31px}
+.tab span{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:500;white-space:nowrap}
+.tab span svg{width:22px;height:22px;padding:3px 10px;box-sizing:content-box;border-radius:99px}
+.tab .on{color:var(--acc2);font-weight:600}
+.tab .on svg{background:#ffe3d6}
+.tab .plus{width:54px;height:54px;border-radius:50%;background:var(--acc);color:#fff;font-size:32px;font-weight:500;line-height:52px;margin:-26px auto 0;box-shadow:0 4px 12px rgba(232,96,63,.35)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{background:#fff;border-radius:99px;padding:5px 9px;font-size:12px}
+.chip.on{background:var(--acc);color:#fff;font-weight:600}
+.hour{display:flex;gap:6px;align-items:center}
+.hour .big{background:#fff;border:2px solid var(--acc);border-radius:12px;padding:4px 12px;font-size:20px;font-weight:700}
+.sec{font-weight:600;font-size:13.5px;margin-top:2px}
+.fav{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.fav div{background:#fff;border-radius:14px;padding:8px;display:flex;gap:6px;align-items:center;font-size:12px;line-height:1.2}
+.fav div svg{width:22px;height:24px;flex:none}
+.fav .star{margin-left:auto;color:#f2a93b}
+.fams{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.fams div{background:#fff;border-radius:12px;padding:6px 2px;text-align:center;font-size:11px}
+.fams div.on{outline:2px solid var(--acc)}
+.fams svg{width:22px;height:24px;display:block;margin:0 auto 2px}
+.list div{display:flex;justify-content:space-between;background:#fff;border-radius:12px;padding:6px 10px;margin-bottom:4px;font-size:12px}
+.list .st{color:#c9b3a8}
+.cta{margin-top:auto;background:var(--acc);color:#fff;border-radius:16px;padding:11px;text-align:center;font-weight:700;font-size:15px}
+.hero{background:var(--mint);border-radius:20px;padding:12px;display:flex;gap:10px;align-items:center}
+.hero .n{font-size:40px;font-weight:700;color:var(--acc2);line-height:1}
+.eq{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.eq div{background:#fff;border-radius:14px;padding:8px}
+.eq strong{display:block;font-size:16px}
+.eq small{font-size:11px;color:var(--mute)}
+.cmp{background:#fff;border-radius:14px;padding:8px 10px;font-size:12px}
+.dots{display:flex;gap:3px;margin-top:5px}.dots i{flex:1;height:7px;border-radius:4px;background:var(--mint)}.dots i.o{background:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
+.notes section{background:light-dark(#fff,#211f25);border-radius:18px;padding:16px 18px}
+.notes h2{font-size:19px;margin:0 0 6px}
+.notes p,.notes li{color:var(--pm);margin:0 0 6px}
+.notes ul{padding-left:18px;margin:0}
+@media(max-width:600px){.row{margin-inline:-16px;padding-inline:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="b" viewBox="0 0 20 22"><rect x="3" y="5" width="11" height="15" rx="2" fill="#f7b733"/><rect x="3" y="3" width="11" height="5" rx="2.5" fill="#fff" stroke="#e8d8c8" stroke-width=".8"/><path d="M14 9h2.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H14" fill="none" stroke="#f7b733" stroke-width="2"/></symbol>
+ <symbol id="v" viewBox="0 0 20 22"><path d="M5 2h10c0 6-2 9-5 9S5 8 5 2z" fill="#c2405b"/><rect x="9.2" y="10" width="1.6" height="8" fill="#b9a7ad"/><rect x="6" y="18" width="8" height="2" rx="1" fill="#b9a7ad"/></symbol>
+ <symbol id="f" viewBox="0 0 20 22"><path d="M4 7h12l-1.2 12a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#fff" stroke="#c9b3a8"/><path d="M4.8 13h10.4l-.6 6a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8z" fill="#d98b3a"/></symbol>
+ <symbol id="c" viewBox="0 0 20 22"><path d="M3 3h14l-7 8z" fill="#ff9a6b"/><rect x="9.2" y="10" width="1.6" height="8" fill="#b9a7ad"/><rect x="6" y="18" width="8" height="2" rx="1" fill="#b9a7ad"/><circle cx="15" cy="3.5" r="2.2" fill="#4fc1a6"/></symbol>
+<symbol id="t-sem" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="t-his" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="t-con" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M3.8 10.5h5.6M14.6 10.5h5.6M12 14v6.3" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="t-pro" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<header class="band"><div class="wrap">
+ <h1>Une seule façon d'ajouter un verre</h1>
+ <p class="lead">Proposition de réorganisation : l'accueil devient « Ma semaine », un gros bouton + ouvre l'écran unique « Ajouter un verre » (quand, favoris, toutes les boissons), et le bilan détaillé devient « Mon bilan ». Le carnet devient un historique en lecture.</p>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="row">
+ <figure><div class="phone"><div class="scr"><div class="sb"><span>14:40</span><span>●●● 82%</span></div><div class="in">
+  <div class="t1">Ma semaine : 8 verres</div>
+  <div class="wn"><i>‹</i><span>Semaine du 7 au 13 décembre</span><i style="opacity:.4">›</i></div>
+  <div class="bars">
+   <div><b style="height:17px"></b>L</div><div><b style="height:2px;background:var(--line)"></b>M</div><div><b class="o" style="height:44px"></b>M</div><div class="td"><b style="height:13px"></b>J</div><div><b class="f"></b>V</div><div><b class="f"></b>S</div><div><b class="f"></b>D</div>
+  </div>
+  <div class="kp"><div><strong>≈ 2 400 €</strong><small>par an</small></div><div><strong>774</strong><small>kcal</small></div><div><strong>1</strong><small>jour sans</small></div></div>
+  <div class="lnk"><span>Voir mon bilan de la semaine</span><span>›</span></div>
+  <div class="sec">Aujourd'hui · jeudi 10</div>
+  <div class="dlist"><div><span>Demi, bière légère <span class="mute">· 19:30</span></span><span class="ic"><svg><use href="#b"/></svg></span></div></div>
+  <div class="sec">Mercredi 9 <span class="mute">· 5,9 verres</span></div>
+  <div class="dlist"><div><span class="ic"><svg><use href="#b"/></svg><svg><use href="#b"/></svg><svg><use href="#v"/></svg><svg><use href="#v"/></svg><svg><use href="#c"/></svg></span><span class="mute">›</span></div></div>
+  <div class="sec">Lundi 7 <span class="mute">· 1,3 verre</span></div>
+ </div>
+ <div class="tab"><span class="on"><svg><use href="#t-sem"/></svg>Ma semaine</span><span><svg><use href="#t-his"/></svg>Historique</span><div class="plus">+</div><span><svg><use href="#t-con"/></svg>Conduite</span><span><svg><use href="#t-pro"/></svg>Profil</span></div></div></div><figcaption>1. Accueil « Ma semaine »</figcaption></figure>
+
+ <figure><div class="phone"><div class="scr"><div class="sb"><span>14:41</span><span>●●● 82%</span></div><div class="in">
+  <div class="t1">Ajouter un verre</div>
+  <div class="sec">Quand ?</div>
+  <div class="chips"><span class="chip">Lun 7</span><span class="chip">Mar 8</span><span class="chip">Mer 9</span><span class="chip on">Aujourd'hui</span></div>
+  <div class="hour"><span class="big">21:30</span><span class="chip">Maintenant</span><span class="chip">−1 h</span><span class="chip">−2 h</span></div>
+  <div class="sec">Mes favoris</div>
+  <div class="fav">
+   <div><svg><use href="#b"/></svg>Demi, bière légère<span class="star">★</span></div>
+   <div><svg><use href="#v"/></svg>Vin rouge<span class="star">★</span></div>
+   <div><svg><use href="#c"/></svg>Spritz<span class="star">★</span></div>
+   <div><svg><use href="#b"/></svg>Pinte d'IPA<span class="star">★</span></div>
+  </div>
+  <div class="sec">Toutes les boissons</div>
+  <div class="fams"><div class="on"><svg><use href="#b"/></svg>Bières</div><div><svg><use href="#v"/></svg>Vins</div><div><svg><use href="#f"/></svg>Forts</div><div><svg><use href="#c"/></svg>Cocktails</div></div>
+  <div class="list"><div><span>Légère · demi, 33 cl, pinte</span><span class="st">☆</span></div><div><span>Moyenne · demi, 33 cl, pinte</span><span class="st">☆</span></div><div><span>Forte · demi, 33 cl, pinte</span><span class="st">☆</span></div></div>
+  <div class="cta">Ajouter 2 verres à 21:30</div>
+ </div></div></div><figcaption>2. Écran unique « Ajouter un verre »</figcaption></figure>
+
+ <figure><div class="phone"><div class="scr"><div class="sb"><span>14:42</span><span>●●● 82%</span></div><div class="in">
+  <div class="t1">Mon bilan de la semaine</div>
+  <div class="mute">Semaine du 7 au 13 décembre · 4 jours sur 7</div>
+  <div class="hero"><div class="n">8</div><div><b>verres standard</b><br><span class="mute">Pas de panique, on regarde ça ensemble.</span></div></div>
+  <div class="eq"><div><strong>≈ 2 400 €</strong><small>par an à ce rythme</small></div><div><strong>≈ 3 croissants</strong><small>774 kcal</small></div><div><strong>1 soirée</strong><small>à plus de 2 verres</small></div><div><strong>1 jour</strong><small>sans alcool, bien joué</small></div></div>
+  <div class="cmp">Tu fais partie des 22 % d'adultes qui dépassent les repères. Près de 8 sur 10 restent en dessous.<div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div></div>
+  <div class="mute" style="font-size:11px">Repère santé : 10 verres max par semaine, 2 par jour, et des jours sans.</div>
+ </div>
+ <div class="tab"><span class="on"><svg><use href="#t-sem"/></svg>Ma semaine</span><span><svg><use href="#t-his"/></svg>Historique</span><div class="plus">+</div><span><svg><use href="#t-con"/></svg>Conduite</span><span><svg><use href="#t-pro"/></svg>Profil</span></div></div></div><figcaption>3. « Mon bilan », depuis Ma semaine</figcaption></figure>
+</div>
+<div class="notes">
+ <section><h2>Ce qui change</h2><ul>
+  <li>Un seul endroit pour ajouter un verre : le bouton + au centre, partout dans l'appli.</li>
+  <li>L'heure est toujours là, réglée sur maintenant pour aujourd'hui et sur 20 h pour un jour passé, modifiable d'un geste.</li>
+  <li>Favoris : une étoile sur n'importe quelle boisson, format compris (ex. pinte d'IPA). Ils remplacent « ma bière habituelle ».</li>
+  <li>On peut cocher plusieurs verres puis valider une seule fois.</li>
+  <li>Bug corrigé au passage : les icônes géantes et le nom écrasé par « 1,3 » dans la liste du jour (l'icône n'avait pas de taille fixe dans cette liste).</li>
+ </ul></section>
+ <section><h2>Les nouveaux noms</h2><ul>
+  <li>« Faire le point » devient <b>Ma semaine</b> (l'accueil).</li>
+  <li>« Faisons le point » devient <b>Voir mon bilan de la semaine</b>.</li>
+  <li>« Mon carnet » devient <b>Historique</b> : mois, semaines passées, détail d'un jour, sans saisie.</li>
+  <li>« Puis-je prendre le volant ? » a son onglet <b>Conduite</b>.</li>
+ </ul></section>
+</div>
+<p class="lead" style="margin-top:14px;font-size:14px">Chiffres d'exemple.</p>
+</div></main>
+</body>
+</html>

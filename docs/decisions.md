@@ -1,0 +1,53 @@
+# Décisions (et pourquoi)
+
+Toutes prises avec Dada en décembre 2026.
+
+## Intention
+- **But** : aider les gens à se rendre compte de leur consommation. Constat de départ de Dada : en buvant très peu lui-même, il voit que la consommation autour de lui est élevée. **Éveiller les consciences, pas moraliser.**
+- Les personnes visées ne se pensent pas concernées et ne tiendront pas un carnet quotidien : d'où une **porte d'entrée « faire le point sur sa semaine, de mémoire, en moins d'une minute »**.
+- Résultat d'abord en **équivalents concrets** (€ sur un an, calories en croissants, jours chargés, jours sans), puis une **comparaison douce** aux autres adultes (Santé publique France). Repères officiels en retrait.
+- Design **attractif, coloré, rassurant** ; pas de rouge alarmant.
+
+## Forme et technique
+- **Une seule appli** : le bilan sert d'accueil du suivi (au départ « carnet »).
+- **PWA, données uniquement sur le téléphone** (IndexedDB + stockage persistant), sauvegarde/restauration par fichier, invitation à installer (bouton direct sur Android, guide en 3 gestes sur iPhone). Pas de store pour l'instant (Capacitor plus tard si besoin).
+- **Nom** : « Mon Verre Clair » (écran d'accueil : « Verre Clair »).
+- **Hébergement** : Cloudflare Pages de Dada, branché sur le dépôt GitHub public. Pas GitHub Pages ni Netlify.
+- **Semaine calendaire** (lundi → dimanche), pas glissante.
+- **URL avec #** conservées (Dada a renoncé aux adresses propres).
+
+## Boissons
+- Les **20 boissons les plus bues en France** (pas de classement officiel ; sélection inspirée de FranceAgriMer 2024).
+- **Bières en 3 paliers** (idée de Dada, le degré des bières artisanales varie beaucoup) : légère, moyenne, forte, chacune en demi (25 cl), bouteille (33 cl), pinte (50 cl). Degré exact possible.
+- « Pastis / Ricard » (demande de Dada). Formats affichés avec leur contenance en petit.
+- **Calories** incluses partout (demande de Dada).
+
+## Refonte de la saisie (10/12)
+- **Un seul écran « Ajouter un verre »** (bouton + central), plutôt que deux façons de saisir (bilan et carnet), qui perdaient l'utilisateur.
+- **L'heure compte** (Dada) : pour la conduite, et pour repérer les moments où l'on pourrait éviter de boire. Aujourd'hui = heure exacte (maintenant, −1 h, −2 h). Jour passé = **moment** (Midi, Apéro, Repas du soir, Soirée, Nuit) ou heure précise : on se souvient mieux du moment que de l'heure, et une heure par défaut (20 h) fausserait les « moments ».
+- **Favoris étoilés choisis par l'utilisateur** (pas devinés : « l'appli me connaît » peut mettre mal à l'aise). Ils remplacent « ma bière habituelle ».
+- **Compteur − n +** sur chaque boisson (idée de Dada, comme les sites de courses).
+- Menu bas : **Ma semaine · Historique · + · Conduite · Profil**, avec icônes (libellés gardés par Dada). « Faire le point » → « Ma semaine » ; « Faisons le point » → « Voir mon bilan de la semaine ». Le carnet devient **Historique**, sans saisie.
+- **« Tes moments »** dans le bilan, seulement à partir de 15 verres sur 4 semaines (en dessous, une tendance n'en est pas une).
+
+## Accueil de première visite
+- 4 écrans, chacun avec « Passer » : à quoi sert l'appli + **ce qui t'amène** (curiosité, faire le point, lever le pied, relever un défi) ; **objectif** suggéré selon la raison (10, 10, 7, 0) ; boissons habituelles → favoris ; profil (sexe, poids, permis, facultatifs).
+- Ton **drôle et bienveillant** (demande de Dada).
+
+## Relecture (10/12)
+- Les jours **avant la première utilisation** ne comptent pas comme « jours sans alcool » (« Pas encore suivi »).
+- Le **€ par an** n'est extrapolé qu'à partir de **3 jours suivis**.
+- Le bouton dit « Ajouter N **boissons** » (une pinte = 2 verres standard).
+- L'objectif s'affiche sous « Ma semaine » s'il est différent de 10.
+- **Objectif libre de 0 à 50** : « bloquer à 10, c'est déjà un jugement » (Dada). Au-delà de 10, simple info neutre sur le repère santé.
+- Estimation d'alcoolémie possible **sans sexe indiqué** (coefficient le plus prudent).
+
+## Conduite
+- Estimation indicative, jamais « tu peux conduire ». Encadré d'avertissement avec pictogramme et **mention de non-responsabilité** (demande de Dada).
+
+## Promotion
+- **Pas de bouton de partage** (refus de Dada).
+- Validé : prévenir l'entourage (Dada s'en charge) et un mode **défi de janvier** prêt avant le 1er janvier (voir `backlog.md`).
+
+## Premier test utilisateur (10/12)
+- La personne n'a pas compris tout de suite que l'appli parlait d'alcool : le nom évite exprès le mot. Ajout d'une accroche sous le nom (« Ta conso d'alcool, sans jugement »), du mot « alcool » dès la première phrase de l'accueil, dans le titre de la page et les descriptions.
