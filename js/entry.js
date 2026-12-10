@@ -71,7 +71,8 @@ export const REASONS = [
 ];
 export const suggestedGoal = k => REASONS.find(r => r.k === k)?.goal ?? 10;
 export function goalComment(g) {
-  if (g >= 10) return "Le repère santé officiel. Solide comme base.";
+  if (g > 10) return "Le repère santé est de 10 verres par semaine. Ici, c'est toi qui fixes le cap.";
+  if (g === 10) return "Le repère santé officiel. Solide comme base.";
   if (g >= 7) return "Un bel équilibre : tu gardes l'apéro, tu laisses tomber le superflu.";
   if (g >= 3) return "Ambitieux. Ton foie t'envoie déjà des cœurs.";
   if (g >= 1) return "Presque rien. Chaque verre va devenir un vrai choix.";

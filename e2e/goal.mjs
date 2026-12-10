@@ -1,0 +1,14 @@
+import { chromium } from "playwright-core";
+import http from "node:http"; import handler from "serve-handler";
+const srv = http.createServer((q, r) => handler(q, r, { public: "." })).listen(4573);
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await (await b.newContext({ viewport: { width: 390, height: 700 }, deviceScaleFactor: 2, locale: "fr-FR" })).newPage();
+const errs = []; p.on("pageerror", e => errs.push(String(e)));
+await p.goto("http://localhost:4573/"); await p.waitForSelector(".reasons"); await p.click('[data-why="point"]'); await p.click('[data-wz="save"]');
+for (let i = 0; i < 4; i++) await p.click('[data-wg="1"]');
+await p.screenshot({ path: "/tmp/goal14.png" });
+await p.click('[data-wz="save"]'); await p.click('[data-wz="next"]'); await p.click('[data-wz="home"]'); await p.waitForSelector(".bars");
+console.log("titre:", await p.textContent(".goal"));
+await p.goto("http://localhost:4573/#profil"); await p.waitForSelector("#pg"); console.log("profil objectif:", await p.inputValue("#pg"));
+await p.fill("#pg", "30"); await p.click('#prof button[type="submit"]'); await p.waitForTimeout(400); await p.reload(); await p.waitForSelector("#pg"); console.log("après 30:", await p.inputValue("#pg"));
+console.log(JSON.stringify(errs)); await b.close(); srv.close();

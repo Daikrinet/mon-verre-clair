@@ -77,3 +77,7 @@ test("petit mot selon l'objectif, de 0 à 10", () => {
   for (let g = 0; g <= 10; g++) assert.ok(goalComment(g).length > 5, "objectif " + g);
   assert.notEqual(goalComment(0), goalComment(10));
 });
+test("objectif au-delà de 10 : info neutre, pas de blocage", () => {
+  assert.equal(goalComment(15), "Le repère santé est de 10 verres par semaine. Ici, c'est toi qui fixes le cap.");
+  assert.equal(goalComment(50), goalComment(11));
+});

@@ -76,3 +76,4 @@ test("sanitizeProfile garde les favoris valides et l'accueil fait", () => {
   assert.deepEqual(sanitizeProfile({ favs: "x" }).favs, undefined);
 });
 test("sanitizeProfile accepte « pas de permis »", () => { assert.equal(sanitizeProfile({ p: "n" }).p, "n"); assert.equal(sanitizeProfile({ p: "x" }).p, undefined); });
+test("sanitizeProfile : objectif jusqu'à 50", () => { assert.equal(sanitizeProfile({ g: 25 }).g, 25); assert.equal(sanitizeProfile({ g: 51 }).g, undefined); });

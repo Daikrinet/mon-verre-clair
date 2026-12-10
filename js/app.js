@@ -31,7 +31,7 @@ function sinceDate() {
   for (const d of drinks) if (d.t < t) t = d.t;
   return sod(new Date(t));
 }
-const goal = () => Number.isFinite(profile.g) && profile.g < 10 ? profile.g : null;
+const goal = () => Number.isFinite(profile.g) && profile.g !== 10 ? profile.g : null;
 const euroKP = s => s.counted >= 3 ? `<strong>≈ ${int(s.eurosYear)} €</strong><small>par an à ce rythme</small>` : `<strong>… €</strong><small>par an, dès 3 jours suivis</small>`;
 const verres = n => fmt(n) + (n >= 2 ? " verres" : " verre");
 const whenLabel = x => x.m ? momentLabel(x.m) : hm(x.t);
@@ -232,7 +232,8 @@ function viewProfil() {
    <label>Sexe<select id="ps"><option value="">Je préfère ne pas dire</option><option value="h">Homme</option><option value="f">Femme</option></select></label>
    <label>Poids (kg)<input id="pw" type="number" inputmode="numeric" min="30" max="250" value="${esc(p.w ?? "")}"></label>
    <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="n">Pas de permis</option></select></label>
-   <label>Objectif (verres par semaine)<input id="pg" type="number" inputmode="numeric" min="0" max="10" value="${esc(p.g ?? 10)}"></label>
+   <label>Objectif (verres par semaine)<input id="pg" type="number" inputmode="numeric" min="0" max="50" value="${esc(p.g ?? 10)}"></label>
+   <p class="note" style="margin-top:-4px">Pour info, le repère santé est de 10 verres par semaine.</p>
    <h3>Prix moyens payés</h3>
    <div class="grid2">${FAMILIES.map(f => `<label>${esc(FAMILY_LABEL[f])} (€)<input id="pr-${f}" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="${esc(pr[f])}"></label>`).join("")}</div>
    <p class="note">Pour un demi, un verre de vin de 12,5 cl, 4 cl d'alcool fort, un cocktail de 18 cl.</p>
@@ -293,9 +294,9 @@ function viewBienvenue() {
     <div class="reasons">${REASONS.map(r => `<button class="wp rs${wzWhy === r.k ? " on" : ""}" data-why="${r.k}" aria-pressed="${wzWhy === r.k}"><span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></span></button>`).join("")}</div>
     ${nav()}`;
   if (wz === 1) return `${dots}<h1>Ton objectif</h1><p class="sub">Combien de verres au maximum par semaine ? Tu pourras le changer quand tu veux dans ton profil.</p>
-    <div class="card goalpick"><div class="step big"><button data-wg="-1" ${wzGoal <= 0 ? "disabled" : ""} aria-label="Un verre de moins">−</button><output aria-live="polite">${wzGoal}</output><button data-wg="1" ${wzGoal >= 10 ? "disabled" : ""} aria-label="Un verre de plus">+</button></div>
+    <div class="card goalpick"><div class="step big"><button data-wg="-1" ${wzGoal <= 0 ? "disabled" : ""} aria-label="Un verre de moins">−</button><output aria-live="polite">${wzGoal}</output><button data-wg="1" ${wzGoal >= 50 ? "disabled" : ""} aria-label="Un verre de plus">+</button></div>
     <p class="gl2">verre${wzGoal > 1 ? "s" : ""} max par semaine</p><p class="gcom">${esc(goalComment(wzGoal))}</p></div>
-    <p class="note">Repère santé : au maximum 10 verres par semaine, 2 par jour, et des jours sans alcool.</p>
+    ${wzGoal > 10 ? "" : '<p class="note">Repère santé : au maximum 10 verres par semaine, 2 par jour, et des jours sans alcool.</p>'}
     ${nav()}`;
   if (wz === 2) {
     specs.clear();
@@ -373,7 +374,7 @@ document.addEventListener("click", async e => {
   // accueil
   if (ds.wfav) { favs = toggleFav(favs, specs.get(ds.wfav)); return rerender(); }
   if (ds.why) { wzWhy = ds.why; wzGoal = suggestedGoal(ds.why); return rerender(); }
-  if (ds.wg) { wzGoal = Math.max(0, Math.min(10, wzGoal + +ds.wg)); return rerender(); }
+  if (ds.wg) { wzGoal = Math.max(0, Math.min(50, wzGoal + +ds.wg)); return rerender(); }
   if (ds.wz === "next") { wz = Math.min(3, wz + 1); render(); return scrollTo(0, 0); }
   if (ds.wz === "save") {
     if (wz === 0 && wzWhy) await saveProfile({ why: wzWhy });
@@ -433,7 +434,7 @@ function readProfile() {
   const num = id => { const el = $(id); if (!el) return undefined; const v = parseFloat(String(el.value).replace(",", ".")); return Number.isFinite(v) ? v : undefined; };
   const w = num("pw");
   const p = { s: $("ps").value, w: w >= 30 && w <= 250 ? w : undefined, p: $("pp").value };
-  if ($("pg")) { p.g = Math.min(10, Math.max(0, num("pg") ?? 10)); const prices = {}; for (const f of FAMILIES) { const v = num("pr-" + f); if (v !== undefined && v >= 0) prices[f] = v; } p.prices = prices; }
+  if ($("pg")) { p.g = Math.min(50, Math.max(0, num("pg") ?? 10)); const prices = {}; for (const f of FAMILIES) { const v = num("pr-" + f); if (v !== undefined && v >= 0) prices[f] = v; } p.prices = prices; }
   profile = { ...profile, ...p };
 }
 document.addEventListener("submit", async e => {
