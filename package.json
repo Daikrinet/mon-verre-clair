@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "TZ=Europe/Paris node --test tests/*.test.js",
-    "e2e": "node e2e/smoke.mjs . /tmp && node e2e/offline.mjs ."
+    "e2e": "node e2e/smoke.mjs . /tmp && node e2e/offline.mjs . && node e2e/install.mjs . /tmp"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.2.9",

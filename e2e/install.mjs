@@ -7,7 +7,7 @@ const errs = [];
 // Android : faux événement beforeinstallprompt
 let ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "fr-FR" });
 let p = await ctx.newPage(); p.on("pageerror", e => errs.push(String(e)));
-await p.goto("http://localhost:4570/#bilan"); await p.waitForSelector(".day");
+await p.goto("http://localhost:4570/#historique"); await p.waitForSelector("#panel");
 await p.evaluate(() => { const e = new Event("beforeinstallprompt", { cancelable: true }); e.prompt = async () => { window.__prompted = true; }; e.userChoice = Promise.resolve({ outcome: "accepted" }); dispatchEvent(e); });
 await p.waitForSelector('[data-act="install"]'); await p.screenshot({ path: out + "/android.png", clip: { x: 0, y: 0, width: 390, height: 420 } });
 await p.click('[data-act="install"]'); await p.waitForTimeout(200);
@@ -16,7 +16,7 @@ await ctx.close();
 // iPhone
 ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "fr-FR", userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1" });
 p = await ctx.newPage(); p.on("pageerror", e => errs.push(String(e)));
-await p.goto("http://localhost:4570/#bilan"); await p.waitForSelector('[data-act="iosinstall"]');
+await p.goto("http://localhost:4570/#historique"); await p.waitForSelector('[data-act="iosinstall"]');
 await p.screenshot({ path: out + "/ios-bandeau.png", clip: { x: 0, y: 0, width: 390, height: 420 } });
 await p.click('[data-act="iosinstall"]'); await p.waitForTimeout(300); await p.screenshot({ path: out + "/ios-guide.png" });
 console.log("erreurs:", JSON.stringify(errs)); await b.close(); srv.close();

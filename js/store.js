@@ -79,5 +79,8 @@ export function sanitizeProfile(p) {
   if (p.beer && typeof p.beer === "object") { const b = { tier: BEER_TIERS[p.beer.tier] ? p.beer.tier : "legere", size: BEER_SIZES[p.beer.size] ? p.beer.size : "demi" }; if (num(p.beer.deg, 0.5, 20)) b.deg = p.beer.deg; out.beer = b; }
   if (typeof p.big === "boolean") out.big = p.big;
   if (typeof p.hideInstall === "boolean") out.hideInstall = p.hideInstall;
+  if (typeof p.onboarded === "boolean") out.onboarded = p.onboarded;
+  if (Array.isArray(p.favs)) out.favs = p.favs.filter(f => f && typeof f.n === "string" && f.n.length <= 40 && num(f.ml, 1, 2000) && num(f.deg, 0.1, 80))
+    .slice(0, 30).map(f => ({ n: f.n, fam: FAMILIES.includes(f.fam) ? f.fam : undefined, ml: f.ml, deg: f.deg, sucre: num(f.sucre, 0, 2) ? f.sucre : undefined }));
   return out;
 }

@@ -4,9 +4,9 @@ const srv = http.createServer((q, r) => handler(q, r, { public: process.argv[2] 
 const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const errs = [];
 p.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
-await p.goto("http://localhost:4568/#bilan"); await p.waitForSelector(".day");
-await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForSelector(".day");
+await p.goto("http://localhost:4568/#historique"); await p.waitForSelector("#panel");
+await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForSelector("#panel");
 const man = await p.evaluate(async () => (await fetch("manifest.webmanifest")).json());
-await ctx.setOffline(true); await p.reload(); await p.waitForSelector(".day", { timeout: 5000 });
+await ctx.setOffline(true); await p.reload(); await p.waitForSelector("#panel", { timeout: 5000 });
 console.log("hors-ligne OK:", await p.textContent("h1"), "| manifest:", man.name, man.icons.length, "icônes");
 console.log("erreurs:", JSON.stringify(errs)); await b.close(); srv.close();

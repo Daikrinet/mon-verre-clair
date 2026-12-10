@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { IDBFactory } from "fake-indexeddb";
-import { openStore, exportData, importData, requestPersist } from "../js/store.js";
+import { openStore, exportData, importData, requestPersist, sanitizeProfile } from "../js/store.js";
 
 const D = (id, t = 1765000000000) => ({ id, t, n: "Vin rouge", fam: "vin", ml: 125, deg: 13, sucre: 0.125, u: 1.3 });
 
@@ -67,4 +67,11 @@ test("M3 : verre importé sans u : u recalculé", async () => {
   const s = await openStore(new IDBFactory());
   await importData(s, JSON.stringify({ app: "mon-carnet-alcool", version: 1, drinks: [{ id: "q", t: 1, n: "Demi", ml: 250, deg: 5 }] }));
   assert.equal((await s.allDrinks())[0].u, 1);
+});
+
+test("sanitizeProfile garde les favoris valides et l'accueil fait", () => {
+  const p = sanitizeProfile({ onboarded: true, favs: [{ n: "Vin rouge", fam: "vin", ml: 125, deg: 12.5, sucre: 0.125 }, { n: "<img>", ml: "x", deg: 5 }, { n: "Bière", ml: 99999, deg: 5 }, "nimp"] });
+  assert.equal(p.onboarded, true);
+  assert.equal(p.favs.length, 1); assert.equal(p.favs[0].n, "Vin rouge");
+  assert.deepEqual(sanitizeProfile({ favs: "x" }).favs, undefined);
 });

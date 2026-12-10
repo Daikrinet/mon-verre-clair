@@ -1,35 +1,43 @@
 # Mon Verre Clair
 
-**Un miroir, pas un juge.** Mon Verre Clair aide chacun à se rendre compte de ce qu'il boit vraiment, en une minute et sans morale. On remplit sa semaine de mémoire, et l'appli traduit les verres en choses concrètes : l'argent sur un an, les calories, les soirées chargées, les jours sans. Pour ceux qui le souhaitent, un carnet permet ensuite de suivre ses semaines.
+**Un miroir, pas un juge.** Mon Verre Clair aide chacun à se rendre compte de ce qu'il boit vraiment, en une minute et sans morale. On note ses verres, ou on remplit sa semaine de mémoire, et l'appli les traduit en choses concrètes : l'argent sur un an, les calories, les jours chargés, les jours sans, et les moments où l'on boit le plus.
 
 Toutes les données restent sur le téléphone. Il n'y a ni compte, ni serveur, ni publicité, ni statistiques d'usage.
 
 <p>
-  <img src="docs/captures/1-bilan.png" width="200" alt="Écran « Mes verres de la semaine »">
-  <img src="docs/captures/2-saisie.png" width="200" alt="Ajout des verres d'un jour">
-  <img src="docs/captures/3-resultat.png" width="200" alt="Écran de résultat « Faisons le point »">
-  <img src="docs/captures/4-carnet.png" width="200" alt="Carnet de la semaine">
+  <img src="docs/captures/1-ma-semaine.png" width="180" alt="Écran « Ma semaine »">
+  <img src="docs/captures/2-ajouter.png" width="180" alt="Écran « Ajouter un verre »">
+  <img src="docs/captures/3-mon-bilan.png" width="180" alt="Écran « Mon bilan de la semaine »">
+  <img src="docs/captures/4-historique.png" width="180" alt="Historique du mois">
 </p>
 
 ## Ce que fait l'appli
 
-### Faire le point (écran d'accueil)
-- On remplit **sa semaine (du lundi au dimanche) de mémoire**, en moins d'une minute, avec 4 gros boutons : bière, vin, alcool fort, cocktail. Un bouton « Autre boisson » donne accès à toute la liste.
-- **Ma bière habituelle** : comme le degré des bières varie beaucoup, on choisit une fois son palier et son format.
-- L'écran de résultat montre :
-  - le total en verres standards ;
-  - l'**argent dépensé** sur un an à ce rythme ;
-  - les **calories** de la semaine, avec leur équivalent en croissants ;
-  - le nombre de **soirées à plus de 2 verres** ;
-  - les **jours sans alcool**, salués ;
-  - une **comparaison douce** avec les autres adultes en France.
-- « Suivre mes semaines » enregistre la semaine dans le carnet, sans doublon avec ce qui y est déjà noté.
+### Première visite
+Un accueil en 3 écrans, chacun facile à passer : ses boissons habituelles (qui deviennent des favoris), puis sexe, poids et permis pour l'estimation d'alcoolémie.
 
-### Le carnet
-- On note un verre en un geste, maintenant ou plus tôt dans la journée.
-- On consulte ses bilans par **jour, semaine et mois**, avec les verres, les calories, les jours sans alcool et les jours à plus de 2 verres.
-- On fixe un objectif personnel (10 verres par semaine au maximum).
-- L'appli donne une **estimation d'alcoolémie** et l'heure estimée du retour sous le seuil légal. Cette estimation est indicative (voir l'avertissement plus bas).
+### Ma semaine (écran d'accueil)
+- La semaine du lundi au dimanche : un graphique par jour, l'argent sur un an à ce rythme, les calories, les jours sans alcool.
+- Le détail de chaque jour, avec l'heure ou le moment de chaque verre. Une erreur se corrige d'un geste.
+
+### Ajouter un verre (bouton + au centre)
+- Un seul écran : **quand** (aujourd'hui, un des 6 jours précédents ou une autre date), puis **les favoris**, puis **toutes les boissons**.
+- Aujourd'hui, l'heure est réglée sur maintenant, avec −1 h et −2 h. Elle sert à l'estimation pour la conduite.
+- Pour un jour passé, on choisit un **moment** (midi, apéro, repas du soir, soirée, nuit) ou une heure précise.
+- Une étoile sur n'importe quelle boisson la met en **favori**.
+- On peut choisir plusieurs verres avant de valider.
+
+### Mon bilan de la semaine
+- Le total en verres standards ;
+- l'**argent dépensé** sur un an à ce rythme ;
+- les **calories**, avec leur équivalent en croissants ;
+- les **jours à plus de 2 verres** et les **jours sans alcool** ;
+- une **comparaison douce** avec les autres adultes en France ;
+- **Tes moments** : à partir de 15 verres notés sur 4 semaines, le moment et le jour où l'on boit le plus (« 57 % de tes verres sont pris à l'apéro, surtout le vendredi »).
+
+### Historique et Conduite
+- **Historique** : les mois, les 4 dernières semaines et le détail d'un jour.
+- **Conduite** : une **estimation d'alcoolémie** et l'heure estimée du retour sous le seuil légal. Cette estimation est indicative (voir l'avertissement plus bas).
 
 ### 20 boissons courantes
 Les bières sont classées en **3 paliers**, chacun disponible en demi (25 cl), bouteille (33 cl) ou pinte (50 cl). On peut aussi saisir le degré exact.
@@ -74,7 +82,7 @@ Il n'y a aucune étape de build : les fichiers de la racine sont servis tels que
 js/calc.js    calculs : verres standards, calories, prix, bières, alcoolémie
 js/week.js    statistiques sur 7 jours et textes de comparaison
 js/store.js   stockage IndexedDB (ou mémoire), sauvegarde et restauration
-js/bilan.js   logique du bilan « Faisons le point »
+js/entry.js   saisie : moments, heure, favoris, « Tes moments »
 js/ui.js      petites briques d'affichage
 js/app.js     écrans, navigation, actions
 sw.js         cache hors-ligne

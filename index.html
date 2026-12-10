@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon Verre Clair</title>
-<meta name="claude:search" content="Appli mobile pour faire le point sur ses verres d'alcool de la semaine, sans jugement. On remplit les 7 derniers jours de mémoire, puis on voit le total, l'argent, les calories et une comparaison aux repères. Carnet de suivi, profil et estimation d'alcoolémie, style pêche et menthe.">
+<meta name="claude:search" content="Appli mobile pour faire le point sur ses verres d'alcool de la semaine, sans jugement. Écran Ma semaine, bouton + pour ajouter un verre (jour, heure ou moment, favoris), bilan avec argent, calories, comparaison aux repères et moments où l'on boit. Historique, estimation d'alcoolémie, style pêche et menthe.">
 <meta name="description" content="Fais le point sur tes verres de la semaine, sans jugement. Tes données restent sur ton téléphone.">
 <meta name="theme-color" content="#ff7a59">
 <link rel="manifest" href="manifest.webmanifest">
@@ -137,12 +137,85 @@ input,select{font-size:16px;border:2px solid var(--line);border-radius:12px;padd
 .row>*{flex:1}
 .bac{font-size:2rem;font-weight:700}
 .stop{font-weight:700;color:var(--acc2)}
+/* Refonte : ma semaine, ajouter, bilan, accueil */
+.list li>svg{width:26px;height:28px;flex:none}
+.btn[disabled]{background:#e9cfc2;color:#fff}
+a.btn{text-decoration:none}
+.chip.on{background:var(--acc);color:#fff;font-weight:600}
+.chip.sm{min-height:36px;padding:4px 12px;font-size:.85rem;background:var(--card)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.chips.scroll .chip{flex:none}
+.hour{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.hour input{width:auto;font-size:1.3rem;font-weight:600;border-color:var(--acc);padding:6px 10px}
+.inl{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--mute);font-size:.9rem}
+.inl input{width:auto;min-height:40px;padding:6px 8px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 8px 8px}
+.bd{border:0;background:none;display:grid;justify-items:center;gap:3px;font-size:.78rem;color:var(--mute);padding:0}
+.bd.td{color:var(--acc2);font-weight:700}
+.bt{font-size:.72rem;min-height:1em;color:var(--ink)}
+.bw{height:64px;width:20px;display:flex;align-items:flex-end}
+.bw i{display:block;width:100%;border-radius:6px;background:var(--mint2)}
+.bw i.o{background:var(--acc)}.bw i.z{background:var(--line)}
+.bw i.f{height:100%;background:none;border:1.5px dashed var(--line)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.kp div{background:var(--card);border-radius:16px;padding:9px 10px}
+.kp strong{display:block;font-size:1.1rem;font-weight:600}
+.kp small{color:var(--mute);font-size:.78rem}
+.lnk{display:flex;justify-content:space-between;align-items:center;background:var(--mint);border-radius:16px;padding:13px 14px;font-weight:600;color:var(--ink);text-decoration:none;min-height:48px}
+.dsec{margin-top:14px;scroll-margin-top:12px}
+.dh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dh b{font-weight:600}
+.dh span{flex:1;color:var(--mute);font-size:.9rem}
+.list.card{padding:2px 12px;margin:0}
+.list.card li:last-child{border-bottom:0}
+.zerod{color:var(--mint2);font-weight:500;margin:0;font-size:.92rem}
+.intro{background:var(--mint)}
+.picks{display:grid;gap:6px}
+.pick{display:flex;align-items:stretch;background:var(--card);border-radius:16px;border:2px solid transparent}
+.pick.in{border-color:var(--acc)}
+.pa{flex:1;border:0;background:none;display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;min-height:54px}
+.pa svg{width:26px;height:28px;flex:none}
+.pa span{flex:1}
+.pa strong{display:block;font-weight:600;font-size:.95rem;line-height:1.2}
+.pa small{display:block;color:var(--mute);font-size:.78rem;line-height:1.25}
+.pa em{font-style:normal;font-weight:700;color:var(--acc2)}
+.star{border:0;background:none;width:48px;flex:none;display:grid;place-items:center}
+.star svg{width:24px;height:24px}
+.fts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.ft{border:2px solid transparent;background:var(--card);border-radius:14px;padding:6px 2px;display:grid;justify-items:center;gap:2px;font-size:.8rem;min-height:60px}
+.ft svg{width:24px;height:26px}
+.ft[aria-pressed=true]{border-color:var(--acc);font-weight:600}
+.row.nowrap{flex-wrap:nowrap;margin-bottom:6px}
+.custom{margin-top:6px}
+.bask{margin-top:12px}
+.ctabar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);padding-top:10px;margin-top:6px;background:linear-gradient(transparent,var(--bg) 30%)}
+.mom{display:grid;gap:6px;margin-top:6px}
+.mom div{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;font-size:.88rem}
+.mom i{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.mom b{display:block;height:100%;background:var(--mint2);border-radius:5px}
+.mom b.top{background:var(--acc)}
+.mom small{text-align:right;color:var(--mute)}
+.wdots{display:flex;gap:6px;margin:4px 0 10px}
+.wdots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.wdots i.on{background:var(--acc)}
+.wpicks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.wp{border:2px solid transparent;background:var(--card);border-radius:16px;padding:10px;display:flex;gap:8px;align-items:center;text-align:left;min-height:54px;font-size:.92rem;line-height:1.2}
+.wp svg{width:24px;height:26px;flex:none}
+.wp.on{border-color:var(--acc);background:#fff7f2;font-weight:600}
+.wnext{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}
+.pl{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--acc);color:#fff}
 /* Barre d'onglets */
 nav.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
-nav.tabbar div{display:flex;max-width:520px;width:100%}
-nav.tabbar a{flex:1;text-align:center;padding:10px 4px 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:.88rem;min-height:56px;display:grid;justify-items:center;gap:2px}
-nav.tabbar a svg{width:24px;height:24px}
-nav.tabbar a[aria-current=page]{color:var(--acc2)}
+nav.tabbar div{display:grid;grid-template-columns:1fr 1fr 68px 1fr 1fr;max-width:520px;width:100%;align-items:end}
+nav.tabbar a{text-align:center;padding:6px 2px 10px;color:#8a746d;text-decoration:none;font-weight:500;font-size:.72rem;min-height:58px;display:grid;justify-items:center;align-content:end;gap:2px;white-space:nowrap}
+nav.tabbar a svg{width:22px;height:22px;padding:3px 12px;box-sizing:content-box;border-radius:99px}
+nav.tabbar a[aria-current=page]{color:var(--acc2);font-weight:600}
+nav.tabbar a[aria-current=page] svg{background:#ffe3d6}
+nav.tabbar a.add{padding:0 0 10px}
+nav.tabbar a.add b{width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;font-size:2.1rem;font-weight:500;line-height:56px;margin-top:-26px;box-shadow:0 4px 14px rgba(232,96,63,.38);display:block}
+nav.tabbar a.add[aria-current=page] b{background:var(--acc2)}
+body.wizard nav.tabbar{display:none}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 74px);background:var(--ink);color:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:30;width:min(92vw,480px)}
 .toast span{flex:1}
 .toast button{border:0;background:#fff;color:var(--ink);border-radius:99px;padding:8px 12px;font-weight:600}
@@ -166,9 +239,11 @@ nav.tabbar a[aria-current=page]{color:var(--acc2)}
 </div>
 
 <nav class="tabbar" aria-label="Navigation"><div>
- <a href="#bilan" data-r="bilan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1.6 17a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11h10" stroke="currentColor" stroke-width="2"/></svg>Faire le point</a>
- <a href="#carnet" data-r="carnet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mon carnet</a>
- <a href="#profil" data-r="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Profil</a>
+ <a href="#semaine" data-r="semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ma semaine</span></a>
+ <a href="#historique" data-r="historique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Historique</span></a>
+ <a href="#ajouter" data-r="ajouter" class="add" aria-label="Ajouter un verre"><b aria-hidden="true">+</b></a>
+ <a href="#conduite" data-r="conduite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M3.8 10.5h5.6M14.6 10.5h5.6M12 14v6.3" stroke="currentColor" stroke-width="2"/></svg><span>Conduite</span></a>
+ <a href="#profil" data-r="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Profil</span></a>
 </div></nav>
 
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" id="sheetin"></div></div>
