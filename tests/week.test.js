@@ -51,6 +51,12 @@ test("M1 : 0,4 verre n'est pas « aucun verre »", () => {
   assert.doesNotMatch(resultPhrase(s), /Aucun verre/);
   assert.match(resultPhrase(weekStats([], MON, NOW)), /Aucun verre/);
 });
+test("résultat : rien de noté du tout n'est pas un « Chapeau »", () => {
+  const s = weekStats([], MON, NOW);
+  assert.match(resultPhrase(s, false), /Rien de noté pour l'instant/);
+  assert.doesNotMatch(resultPhrase(s, false), /Chapeau/);
+  assert.match(resultPhrase(s, true), /Aucun verre cette semaine\. Chapeau/);
+});
 test("M2 : points colorés selon le sexe", () => { assert.equal(dotsOver(), 2); assert.equal(dotsOver("h"), 3); assert.equal(dotsOver("f"), 2); });
 
 test("weekStats : les jours avant la première utilisation ne comptent pas", () => {

@@ -85,10 +85,10 @@ function viewSemaine() {
     return `<section class="dsec" id="j-${key(d)}"><div class="dh"><b>${esc(title)}</b><span>${ds.length ? esc(verres(u)) : ""}</span><button class="chip sm" data-addon="${key(d)}" aria-label="Ajouter un verre ${esc(dayLong(d))}">+ Ajouter</button></div>
     ${ds.length ? `<ul class="list card">${ds.map(drinkRow).join("")}</ul>` : d < since ? '<p class="note" style="margin:0">Pas encore suivi : ajoute tes verres de mémoire si tu t\'en souviens.</p>' : isT ? '<p class="note" style="margin:0">Rien de noté pour l\'instant.</p>' : '<p class="zerod">Jour sans alcool</p>'}</section>`;
   }).join("");
-  const intro = !drinks.length ? `<div class="card intro"><h2>Fais le point, de mémoire</h2><p>Combien de verres d'alcool depuis lundi ? Touche <b>+</b> et ajoute-les jour par jour. Sans jugement, et tout reste sur ton téléphone.</p><a class="btn" href="#ajouter">Ajouter un verre</a></div>` : "";
+  const intro = !drinks.length ? `<button class="forgot" data-stab="jours"><span><b>Des verres oubliés ?</b><small>Ajoute-les sur les jours passés</small></span><span aria-hidden="true">›</span></button>` : "";
   const over = dotsOver(profile.s), gl = goal();
   const resume = `<div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard</div><div class="note">${s.elapsed < 7 ? "Semaine en cours, " + s.elapsed + " jour" + (s.elapsed > 1 ? "s" : "") + " sur 7" : "Semaine complète"}</div></div></div>
-  <p class="sub" style="margin-top:10px">${resultPhrase(s)}</p>
+  <p class="sub" style="margin-top:10px">${resultPhrase(s, drinks.length > 0)}</p>
   ${gl !== null ? `<p class="goal${s.totalExact > gl ? " over" : ""}">${s.totalExact > gl ? "Au-dessus de" : "Dans"} ton objectif de ${gl} verre${gl > 1 ? "s" : ""} par semaine</p>` : ""}
   <div class="bars card">${bars}</div>
   ${intro}
@@ -102,7 +102,7 @@ function viewSemaine() {
   ${momentsHTML()}
   <p class="note">Repère santé : 10 verres max par semaine, pas plus de 2 par jour, et des jours sans.</p>
   <p class="quiet">Besoin d'en parler ? <button data-act="help">Alcool Info Service</button></p>`;
-  const jours = `${list}<p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
+  const jours = `${!drinks.length ? '<p class="note" style="margin:0 0 4px">Tu peux ajouter des verres sur n\'importe quel jour, même passé.</p>' : ""}${list}<p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
   return `<h1>Ma semaine</h1>${wnav()}
   <div class="seg" role="group" aria-label="Affichage"><button data-stab="resume" aria-pressed="${semTab === "resume"}">Résumé</button><button data-stab="jours" aria-pressed="${semTab === "jours"}">Jour par jour</button></div>
   ${semTab === "jours" ? jours : resume}`;

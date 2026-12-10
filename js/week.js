@@ -62,7 +62,9 @@ export function comparisonText(exceeds, sex) {
   return TXT[exceeds ? "over" : "under"][k];
 }
 
-export function resultPhrase(s) {
+// tracked : l'appli a déjà au moins un verre noté ; sinon « Chapeau » sonnerait faux (rien n'a encore été saisi).
+export function resultPhrase(s, tracked = true) {
+  if (s.totalExact === 0 && !tracked) return "Rien de noté pour l'instant.";
   if (s.totalExact === 0) return "Aucun verre cette semaine. Chapeau !";
   return s.exceeds ? "Pas de panique, on regarde ça ensemble." : "Belle semaine, tu restes dans les repères.";
 }

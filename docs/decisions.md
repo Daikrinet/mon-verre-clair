@@ -72,3 +72,7 @@ Toutes prises avec Dada en décembre 2026.
 - « Aide » ouvrait la ligne d'écoute Alcool Info Service, pas une aide sur l'appli. Il encombrait le haut de chaque écran (Dada).
 - Retiré du bandeau et de l'écran « Ajouter ». L'accès reste : lien discret « Besoin d'en parler ? » en bas du Résumé de Ma semaine, et carte dans le Profil avec le numéro. La fenêtre d'aide est inchangée.
 - **Don (Weero, PayPal)** : repoussé, à revoir plus tard (maquette `docs/maquettes/aide-et-don.html`).
+
+## Ma semaine quand rien n'est noté (10/12)
+- La grande carte verte « Fais le point, de mémoire » et son gros bouton sont supprimés (doublon du + du menu). À la place : une ligne **blanche** (le mint prêtait à confusion avec le premier bloc, Dada) « Des verres oubliés ? · Ajoute-les sur les jours passés », qui ouvre Jour par jour ; une phrase d'aide en haut de Jour par jour. La ligne disparaît dès qu'un verre est noté.
+- Tant qu'aucun verre n'a jamais été noté, la phrase du Résumé est « Rien de noté pour l'instant. » : « Chapeau ! » serait faux (rien n'a été saisi). « Chapeau » reste pour une semaine sans verre quand l'appli est déjà utilisée.
