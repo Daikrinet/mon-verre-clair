@@ -85,3 +85,9 @@ Toutes prises avec Dada en décembre 2026.
 ## Profil enregistré tout de suite (10/12)
 - Dada a changé son sexe de Homme à Femme et la comparaison de Ma semaine disait toujours « hommes » : le profil ne s'enregistrait qu'avec le bouton « Enregistrer », que rien n'obligeait à toucher.
 - Sexe, poids, permis et objectif sont enregistrés dès qu'on les change (toast « Profil enregistré. »). **Le bouton « Enregistrer » est supprimé** (Dada) ; une phrase le dit au bas du formulaire.
+
+## Retours des utilisateurs (10/12)
+- Un **formulaire Google** (créé par Dada) reçoit les avis, via une carte « Un avis, une idée, un bug ? » dans le Profil (grande carte, tutoiement « Dis-moi », « s'ouvre sur un autre site »). Lien ouvert dans un nouvel onglet ; **aucune donnée de l'appli n'est transmise** (ni verres, ni profil, ni version).
+- Pas de pop-up ni de rappel. Si les retours sont rares après quelques semaines, ajouter une ligne en bas de « Ma semaine ».
+- À vérifier côté Dada : formulaire testé en navigation privée (son adresse ne doit apparaître nulle part), « Collecter les adresses e-mail » désactivé.
+- Le **don** (Weero, PayPal) reste repoussé.

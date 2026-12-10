@@ -11,6 +11,16 @@ await p.goto("http://localhost:4582/#historique"); await p.waitForSelector("#pan
 await p.goto("http://localhost:4582/#ajouter"); await p.waitForSelector(".picks"); await p.locator(".picks .pa").nth(1).click(); await p.click('[data-act="save"]'); await p.waitForSelector(".seg");
 const go = async r => { await p.click(`a[data-r="${r}"]`); await p.waitForSelector({ profil: "#prof", conduite: "#drive" }[r] || ".seg"); };
 await go("profil");
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdOlDAvOXp9U39zoB_VgTsxBZ894hB8eajQevqdMl6V7jytcw/viewform";
+const card = p.locator("#view .card", { hasText: "Un avis, une idée, un bug ?" });
+ok((await card.count()) === 1, "carte « Un avis, une idée, un bug ? » dans le profil");
+const lk = card.locator("a");
+ok((await lk.getAttribute("href")) === FORM, "le bouton mène au formulaire (adresse propre, sans paramètre d'édition)");
+ok((await lk.getAttribute("target")) === "_blank" && /noopener/.test(await lk.getAttribute("rel")), "nouvel onglet, noopener");
+const ct = await card.innerText();
+ok(/Dis-moi/.test(ct) && /autre site/.test(ct) && !/Google/.test(ct), "texte : « Dis-moi… », « autre site », sans citer Google");
+ok(/Besoin d'en parler/.test(await p.locator("#view").innerText()) && (await p.locator("#view .card h2").allTextContents()).findIndex(t => /Besoin d'en parler/.test(t)) < (await p.locator("#view .card h2").allTextContents()).findIndex(t => /avis/.test(t)), "la carte avis est après la carte d'aide");
+await p.screenshot({ path: "/tmp/profil-avis.png" });
 ok((await p.locator("#prof button[type=submit]").count()) === 0 && !/Enregistrer/.test(await p.locator("#prof").innerText()), "plus de bouton « Enregistrer »");
 ok(/enregistrés automatiquement/.test(await p.locator("#prof").innerText()), "le formulaire dit que tout est enregistré automatiquement");
 await p.selectOption("#ps", "h"); await go("semaine");

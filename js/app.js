@@ -244,6 +244,7 @@ function viewProfil() {
    <p class="note" id="saved">Tes changements sont enregistrés automatiquement. Le poids et le sexe servent uniquement à l'estimation d'alcoolémie ; le sexe sert aussi à la comparaison. Sans sexe indiqué, l'estimation est calculée de la façon la plus prudente.</p>
   </form>
   <div class="card"><h2>Besoin d'en parler ?</h2><p><b>Alcool Info Service</b> : appel anonyme et gratuit, de 8 h à 23 h, 7 jours sur 7.</p><a class="btn soft" href="tel:0980980930">0 980 980 930</a><p class="note" style="margin:8px 0 0">Aussi sur <a href="https://www.alcool-info-service.fr" target="_blank" rel="noopener">alcool-info-service.fr</a> (chat et forum).</p></div>
+  <div class="card"><h2>Un avis, une idée, un bug ?</h2><p>Dis-moi ce qui t'a aidé ou gêné. Le formulaire est anonyme et s'ouvre sur un autre site : rien de tes données de l'appli n'est envoyé.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdOlDAvOXp9U39zoB_VgTsxBZ894hB8eajQevqdMl6V7jytcw/viewform" target="_blank" rel="noopener noreferrer">Donner mon avis ↗</a></div>
   <div class="card"><h2>Confort</h2><button class="chip" data-act="big" aria-pressed="${!!p.big}">${p.big ? "Texte normal" : "Texte plus grand"}</button></div>
   <div class="card" id="install"><h2>Mes données</h2>
    <p>Tout reste sur ce téléphone : aucun compte, aucun serveur. Pense à sauvegarder tes données de temps en temps, et avant de changer de téléphone.</p>
