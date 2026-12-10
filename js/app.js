@@ -101,7 +101,7 @@ function allDrinksHTML() {
   const tabs = [["biere", "Bières"], ["vin", "Vins"], ["fort", "Forts"], ["cocktail", "Cocktails"]].map(([f, l]) => `<button class="ft" data-ft="${f}" aria-pressed="${f === famTab}">${icon(f)}<span>${l}</span></button>`).join("");
   let body;
   if (famTab === "biere") {
-    const sizes = Object.entries(BEER_SIZES).map(([k, z]) => `<button class="chip${k === beerSize ? " on" : ""}" data-size="${k}" aria-pressed="${k === beerSize}">${esc(z.label)} (${fmt(z.ml / 10)} cl)</button>`).join("");
+    const sizes = Object.entries(BEER_SIZES).map(([k, z]) => `<button class="chip${k === beerSize ? " on" : ""}" data-size="${k}" aria-pressed="${k === beerSize}">${esc(z.label)} <small>(${fmt(z.ml / 10)} cl)</small></button>`).join("");
     body = `<div class="row nowrap">${sizes}</div>` + Object.entries(BEER_TIERS).map(([k, t]) => pickBtn(beer(k, beerSize), "", `${t.window} · ${t.examples}`)).join("") + PRESETS.filter(p => p.fam === "biere").map(p => pickBtn(p, "", p.s)).join("");
   } else body = PRESETS.filter(p => p.fam === famTab).map(p => pickBtn(p, "", p.s)).join("");
   return `<div class="fts">${tabs}</div><div class="picks">${body}</div>
