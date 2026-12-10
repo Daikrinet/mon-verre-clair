@@ -3,7 +3,7 @@
   "short_name": "Verre Clair",
   "description": "Suis ta consommation d'alcool, verre par verre, sans jugement. Gratuit, sans compte, tes données restent sur ton téléphone.",
   "lang": "fr",
-  "start_url": "./#bilan",
+  "start_url": "./#semaine",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

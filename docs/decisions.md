@@ -11,7 +11,7 @@ Toutes prises avec Dada en décembre 2026.
 ## Forme et technique
 - **Une seule appli** : le bilan sert d'accueil du suivi (au départ « carnet »).
 - **PWA, données uniquement sur le téléphone** (IndexedDB + stockage persistant), sauvegarde/restauration par fichier, invitation à installer (bouton direct sur Android, guide en 3 gestes sur iPhone). Pas de store pour l'instant (Capacitor plus tard si besoin).
-- **Nom** : « Mon Verre Clair » (écran d'accueil : « Verre Clair »).
+- **Nom** : « Mon Verre Clair » (écran d'accueil : « Verre Clair »).  Nom court « Verre Clair » confirmé par Dada (10/12). `start_url` : `./#semaine`.
 - **Hébergement** : Cloudflare Pages de Dada, branché sur le dépôt GitHub public. Pas GitHub Pages ni Netlify.
 - **Semaine calendaire** (lundi → dimanche), pas glissante.
 - **URL avec #** conservées (Dada a renoncé aux adresses propres).
