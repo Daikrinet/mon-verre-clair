@@ -106,7 +106,7 @@ Pour tester en local : `npx serve .`, puis ouvre l'adresse affichée.
 
 ## ⚠️ Avertissement
 L'estimation d'alcoolémie est **purement indicative**. Le corps de chacun réagit différemment selon le repas, la fatigue ou les médicaments. **Seul un éthylotest ou un alcootest fait foi.** Dans le doute, ne conduis pas.
-
+ Mon Verre Clair ne peut être tenu responsable de la décision de prendre le volant ni de ses conséquences.
 Mon Verre Clair n'est pas un dispositif médical. Si tu bois beaucoup chaque jour, n'arrête pas d'un coup sans avis médical.
 
 ## Besoin d'en parler ?

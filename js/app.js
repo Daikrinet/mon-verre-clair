@@ -264,7 +264,9 @@ function viewConduite() {
   <div class="card" id="drive">${driveHTML()}</div>
   <div class="card"><h2>Aujourd'hui</h2>${ds.length ? `<p>${esc(verres(u))} standard noté${u >= 2 ? "s" : ""}.</p><ul class="list">${ds.map(drinkRow).join("")}</ul>` : "<p>Aucun verre noté aujourd'hui.</p>"}
   <a class="btn soft" href="#ajouter" data-addon="${key(new Date())}" style="margin-top:10px">Noter un verre maintenant</a></div>
-  <p class="note"><b>Indication seulement.</b> Le corps de chacun réagit différemment (repas, fatigue, médicaments). Seul un éthylotest ou un alcootest fait foi. Dans le doute, ne conduis pas : passe le volant ou rentre autrement.</p>`;
+  <div class="warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="#ffd25e" stroke="#3a2a2a" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#3a2a2a" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#3a2a2a"/></svg>
+  <div><p><b>Indication seulement, pas une autorisation de conduire.</b> Le corps de chacun réagit différemment (repas, fatigue, médicaments). Seul un éthylotest ou un alcootest fait foi. Dans le doute, ne conduis pas : passe le volant ou rentre autrement.</p>
+  <p class="note" style="margin:0">Mon Verre Clair ne peut être tenu responsable de ta décision de prendre le volant ni de ses conséquences.</p></div></div>`;
 }
 
 /* ---------- accueil (première visite) ---------- */
