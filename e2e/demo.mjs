@@ -19,7 +19,7 @@ await p.evaluate(() => new Promise(ok => {
       for (const [i, h, m, mo] of plan) { const x = new Date(d); x.setHours(h, m, 0, 0); const s = sp[i]; st.put({ id: "demo" + (n++), t: x.getTime(), n: s[0], fam: s[1], ml: s[2], deg: s[3], u: s[2] * s[3] / 100 * .8 / 10, m: mo }); }
     }
     const t = new Date(now - 90 * 60000); st.put({ id: "demo-t", t: t.getTime(), n: "Vin rouge", fam: "vin", ml: 125, deg: 13, u: 1.3 });
-    tx.objectStore("settings").put({ key: "profile", value: { onboarded: true, s: "h", w: 75, p: "0", favs: [{ n: "Bière légère · demi 25 cl", fam: "biere", ml: 250, deg: 5, sucre: .12 }, { n: "Vin rouge", fam: "vin", ml: 125, deg: 13, sucre: .125 }, { n: "Spritz", fam: "cocktail", ml: 180, deg: 9, sucre: .77 }] } });
+    tx.objectStore("settings").put({ key: "profile", value: { onboarded: true, s: "h", w: 75, p: "0", g: 7, favs: [{ n: "Bière légère · demi 25 cl", fam: "biere", ml: 250, deg: 5, sucre: .12 }, { n: "Vin rouge", fam: "vin", ml: 125, deg: 13, sucre: .125 }, { n: "Spritz", fam: "cocktail", ml: 180, deg: 9, sucre: .77 }] } });
     tx.oncomplete = () => ok();
   };
 }));

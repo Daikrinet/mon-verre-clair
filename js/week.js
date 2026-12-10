@@ -14,7 +14,8 @@ export function defaultWeekStart(now) {
   return now.getDay() === 1 ? new Date(m.getFullYear(), m.getMonth(), m.getDate() - 7) : m;
 }
 
-export function weekStats(drinks, start, now, prices) {
+// since : premier jour d'utilisation ; les jours d'avant ne comptent ni comme « sans alcool » ni dans le € par an.
+export function weekStats(drinks, start, now, prices, since) {
   const days = weekDays(start);
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
   const weekEnd = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 7).getTime();
@@ -28,16 +29,20 @@ export function weekStats(drinks, start, now, prices) {
     raw[i] += Number.isFinite(d.u) ? d.u : units(d.ml, d.deg);
     kcal += kcalOf(d); euros += price(d, prices);
   }
-  const past = raw.slice(0, elapsed);
+  const from = since ? new Date(since.getFullYear(), since.getMonth(), since.getDate()).getTime() : -Infinity;
+  const idx = [...Array(elapsed).keys()].filter(i => days[i].getTime() >= from);
+  const counted = idx.length;
+  const past = idx.map(i => raw[i]);
   const sum = raw.reduce((a, b) => a + b, 0);
   const daysOver2 = past.filter(x => x > 2 + EPS).length;
   const daysZero = past.filter(x => x < EPS).length;
   return {
     total: Math.round(sum), totalExact: r1(sum), perDay: raw.map(r1), elapsed,
     kcal: Math.round(kcal), croissants: Math.round(kcal / 250),
-    eurosYear: elapsed ? Math.round(euros / elapsed * 365 / 100) * 100 : 0,
+    counted,
+    eurosYear: counted >= 3 ? Math.round(euros / counted * 365 / 100) * 100 : 0,
     daysOver2, daysZero,
-    exceeds: sum > 10 + EPS || daysOver2 > 0 || (elapsed === 7 && daysZero === 0)
+    exceeds: sum > 10 + EPS || daysOver2 > 0 || (counted === 7 && daysZero === 0)
   };
 }
 

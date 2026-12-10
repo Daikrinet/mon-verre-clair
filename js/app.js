@@ -25,6 +25,14 @@ const inDay = d => { const a = sod(d).getTime(), b = dayEnd(d).getTime(); return
 const sumDay = d => inDay(d).reduce((s, x) => s + x.u, 0);
 const kcalDay = d => inDay(d).reduce((s, x) => s + kcal(x), 0);
 const cap = s => s[0].toUpperCase() + s.slice(1);
+// Premier jour suivi : le plus ancien entre le premier lancement et le premier verre noté.
+function sinceDate() {
+  let t = profile.since ? parseKey(profile.since).getTime() : Date.now();
+  for (const d of drinks) if (d.t < t) t = d.t;
+  return sod(new Date(t));
+}
+const goal = () => Number.isFinite(profile.g) && profile.g < 10 ? profile.g : null;
+const euroKP = s => s.counted >= 3 ? `<strong>≈ ${int(s.eurosYear)} €</strong><small>par an à ce rythme</small>` : `<strong>… €</strong><small>par an, dès 3 jours suivis</small>`;
 const verres = n => fmt(n) + (n >= 2 ? " verres" : " verre");
 const whenLabel = x => x.m ? momentLabel(x.m) : hm(x.t);
 
@@ -63,8 +71,8 @@ function drinkRow(x) {
   return `<li>${icon(family(x))}<span>${esc(x.n)}<br><span class="note">${esc(whenLabel(x))} · ${esc(verres(x.u))} standard</span></span><button class="x" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)} (${esc(whenLabel(x))})">✕</button></li>`;
 }
 function viewSemaine() {
-  const now = new Date(), s = weekStats(drinks, weekStart, now, profile.prices);
-  const days = [...Array(7)].map((_, i) => addDays(weekStart, i));
+  const now = new Date(), s = weekStats(drinks, weekStart, now, profile.prices, sinceDate());
+  const days = [...Array(7)].map((_, i) => addDays(weekStart, i)), since = sinceDate();
   const mx = Math.max(3, ...s.perDay), today = key(now);
   const bars = days.map((d, i) => {
     const fut = i >= s.elapsed, u = s.perDay[i];
@@ -75,13 +83,13 @@ function viewSemaine() {
     const ds = inDay(d), u = ds.reduce((a, x) => a + x.u, 0), isT = key(d) === today;
     const title = (isT ? "Aujourd'hui · " : "") + (isT ? dayLong(d).split(" ").slice(0, 2).join(" ") : cap(dayLong(d).split(" ").slice(0, 2).join(" ")));
     return `<section class="dsec" id="j-${key(d)}"><div class="dh"><b>${esc(title)}</b><span>${ds.length ? esc(verres(u)) : ""}</span><button class="chip sm" data-addon="${key(d)}" aria-label="Ajouter un verre ${esc(dayLong(d))}">+ Ajouter</button></div>
-    ${ds.length ? `<ul class="list card">${ds.map(drinkRow).join("")}</ul>` : '<p class="zerod">Jour sans alcool</p>'}</section>`;
+    ${ds.length ? `<ul class="list card">${ds.map(drinkRow).join("")}</ul>` : d < since ? '<p class="note" style="margin:0">Pas encore suivi : ajoute tes verres de mémoire si tu t\'en souviens.</p>' : isT ? '<p class="note" style="margin:0">Rien de noté pour l\'instant.</p>' : '<p class="zerod">Jour sans alcool</p>'}</section>`;
   }).join("");
   const intro = !drinks.length ? `<div class="card intro"><h2>Fais le point, de mémoire</h2><p>Combien de verres depuis lundi ? Touche <b>+</b> et ajoute-les jour par jour. Sans jugement, et tout reste sur ton téléphone.</p><a class="btn" href="#ajouter">Ajouter un verre</a></div>` : "";
-  return `<h1>Ma semaine : ${s.total} verre${s.total > 1 ? "s" : ""}</h1>${wnav()}
+  return `<h1>Ma semaine : ${s.total} verre${s.total > 1 ? "s" : ""}</h1>${goal() !== null ? `<p class="goal${s.totalExact > goal() ? " over" : ""}">${s.totalExact > goal() ? "Au-dessus de" : "Dans"} ton objectif de ${goal()} verre${goal() > 1 ? "s" : ""} par semaine</p>` : ""}${wnav()}
   <div class="bars card">${bars}</div>
   ${intro}
-  <div class="kp"><div><strong>≈ ${int(s.eurosYear)} €</strong><small>par an à ce rythme</small></div><div><strong>${int(s.kcal)}</strong><small>kcal</small></div><div><strong>${s.daysZero}</strong><small>jour${s.daysZero > 1 ? "s" : ""} sans</small></div></div>
+  <div class="kp"><div>${euroKP(s)}</div><div><strong>${int(s.kcal)}</strong><small>kcal</small></div><div><strong>${s.daysZero}</strong><small>jour${s.daysZero > 1 ? "s" : ""} sans</small></div></div>
   <a class="lnk" href="#bilan">Voir mon bilan de la semaine<span aria-hidden="true">›</span></a>
   ${list}
   <p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
@@ -138,7 +146,7 @@ function viewAjouter() {
   <h3>Mes favoris</h3>${favHTML}
   <h3>Toutes les boissons</h3>${allDrinksHTML()}
   ${bask}
-  <div class="ctabar"><button class="btn" data-act="save" ${!nb || need ? "disabled" : ""}>${!nb ? "Touche une boisson" : need ? "Choisis un moment" : `Ajouter ${nb} verre${nb > 1 ? "s" : ""} · ${esc(addWhenLabel())}`}</button></div>`;
+  <div class="ctabar"><button class="btn" data-act="save" ${!nb || need ? "disabled" : ""}>${!nb ? "Touche une boisson" : need ? "Choisis un moment" : `Ajouter ${nb} boisson${nb > 1 ? "s" : ""} · ${esc(addWhenLabel())}`}</button></div>`;
 }
 function resetAdd(day) { addAgo = 0; addDay = sod(day || new Date()); addTime = null; addMoment = null; basket = []; otherDay = false; }
 
@@ -151,13 +159,13 @@ function momentsHTML() {
   <p class="note" style="margin:8px 0 0">Sur les 4 dernières semaines. Une piste : prévoir une boisson sans alcool que tu aimes pour ce moment-là.</p></div>`;
 }
 function viewBilan() {
-  const now = new Date(), s = weekStats(drinks, weekStart, now, profile.prices);
+  const now = new Date(), s = weekStats(drinks, weekStart, now, profile.prices, sinceDate());
   const phrase = resultPhrase(s), over = dotsOver(profile.s);
   return `<h1>Mon bilan de la semaine</h1>${wnav()}
   <div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard</div><div class="note">${s.elapsed < 7 ? "Semaine en cours, " + s.elapsed + " jour" + (s.elapsed > 1 ? "s" : "") + " sur 7" : "Semaine complète"}</div></div></div>
   <p class="sub" style="margin-top:10px">${phrase}</p>
   <div class="eq">
-   <div><strong>≈ ${int(s.eurosYear)} €</strong><small>par an à ce rythme</small></div>
+   <div>${euroKP(s)}</div>
    <div><strong>≈ ${s.croissants} croissant${s.croissants > 1 ? "s" : ""}</strong><small>${int(s.kcal)} kcal cette semaine</small></div>
    <div><strong>${s.daysOver2 ? s.daysOver2 + " jour" + (s.daysOver2 > 1 ? "s" : "") : "Aucun jour"}</strong><small>à plus de 2 verres</small></div>
    <div><strong>${s.daysZero ? s.daysZero + " jour" + (s.daysZero > 1 ? "s" : "") : "Pas encore"}</strong><small>${s.daysZero ? "sans alcool, bien joué" : "de jour sans alcool cette semaine"}</small></div>
@@ -185,7 +193,7 @@ function panelHTML() {
   }
   if (tab === "semaine") {
     const rows = [0, 1, 2, 3].map(k => { const m = addDays(monday(now), -7 * k); const ds = [...Array(7)].map((_, i) => addDays(m, i)).filter(d => d <= now); const us = ds.map(sumDay); return { m, t: us.reduce((s, x) => s + x, 0), kc: ds.reduce((s, d) => s + kcalDay(d), 0), sans: us.filter(x => x === 0).length, heavy: us.filter(x => x > 2).length }; });
-    return `<h3>Les 4 dernières semaines</h3><ul class="list">${rows.map((r, k) => `<li><span>${k ? "Semaine du " + r.m.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "Cette semaine"}<br><span class="note">${r.sans} jour${r.sans > 1 ? "s" : ""} sans · ${r.heavy} jour${r.heavy > 1 ? "s" : ""} à plus de 2 · ${int(r.kc)} kcal</span></span><span class="u" style="${r.t > 10 ? "color:var(--acc2)" : ""}">${fmt(r.t)} / 10</span></li>`).join("")}</ul>
+    return `<h3>Les 4 dernières semaines</h3><ul class="list">${rows.map((r, k) => `<li><span>${k ? "Semaine du " + r.m.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "Cette semaine"}<br><span class="note">${r.sans} jour${r.sans > 1 ? "s" : ""} sans · ${r.heavy} jour${r.heavy > 1 ? "s" : ""} à plus de 2 · ${int(r.kc)} kcal</span></span><span class="u" style="${r.t > (goal() ?? 10) ? "color:var(--acc2)" : ""}">${fmt(r.t)} / ${goal() ?? 10}</span></li>`).join("")}</ul>
     <p class="note">Moyenne : ${fmt(rows.reduce((s, r) => s + r.t, 0) / 4)} verres et ${int(rows.reduce((s, r) => s + r.kc, 0) / 4)} kcal par semaine.</p>`;
   }
   const y = monthRef.getFullYear(), mo = monthRef.getMonth(), first = new Date(y, mo, 1), nd = new Date(y, mo + 1, 0).getDate(), off = (first.getDay() + 6) % 7;
@@ -337,7 +345,7 @@ async function saveBasket(btn) {
     weekStart = monday(new Date(t)); resetAdd();
     location.hash = "#semaine";
     const ids = list.map(d => d.id);
-    toast(plural(list.length, "verre") + " ajouté" + (list.length > 1 ? "s" : "") + ".", async () => { for (const id of ids) await safe(() => store.removeDrink(id)); await reload(); render(); });
+    toast(list.length + " boisson" + (list.length > 1 ? "s" : "") + " ajoutée" + (list.length > 1 ? "s" : "") + ".", async () => { for (const id of ids) await safe(() => store.removeDrink(id)); await reload(); render(); });
   } finally { saving = false; }
 }
 async function download(text) {
@@ -439,6 +447,7 @@ addEventListener("appinstalled", () => { installEvt = null; if (store) render();
   store = await openStore();
   try { profile = await store.getProfile(); drinks = await store.allDrinks(); } catch (e) { profile = {}; drinks = []; }
   favs = initialFavs(profile);
+  if (!profile.since) { const t = drinks.reduce((m, d) => Math.min(m, d.t), Date.now()); await saveProfile({ since: key(new Date(t)) }); }
   applyBig();
   if (standalone()) requestPersist();
   if (!profile.onboarded) {

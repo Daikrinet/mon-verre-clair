@@ -53,3 +53,23 @@ test("M1 : 0,4 verre n'est pas « aucun verre »", () => {
   assert.match(resultPhrase(weekStats([], MON, NOW)), /Aucun verre/);
 });
 test("M2 : points colorés selon le sexe", () => { assert.equal(dotsOver(), 2); assert.equal(dotsOver("h"), 3); assert.equal(dotsOver("f"), 2); });
+
+test("weekStats : les jours avant la première utilisation ne comptent pas", () => {
+  const now = new Date(2026, 11, 10, 21); // jeudi
+  const start = new Date(2026, 11, 7), since = new Date(2026, 11, 9); // début mercredi
+  const s = weekStats([mk(new Date(2026, 11, 9, 20))], start, now, undefined, since);
+  assert.equal(s.elapsed, 4); assert.equal(s.counted, 2);
+  assert.equal(s.daysZero, 1); // jeudi seulement, pas lundi ni mardi
+  assert.equal(s.eurosYear, 0); // moins de 3 jours suivis : pas d'extrapolation
+});
+test("weekStats : € par an à partir de 3 jours suivis", () => {
+  const now = new Date(2026, 11, 10, 21), start = new Date(2026, 11, 7);
+  const s = weekStats([mk(new Date(2026, 11, 9, 20))], start, now, undefined, new Date(2026, 11, 8));
+  assert.equal(s.counted, 3); assert.ok(s.eurosYear > 0);
+  const sem = weekStats([], start, now); assert.equal(sem.counted, 4);
+});
+test("weekStats : semaine complète sans jour sans alcool ne compte que si les 7 jours sont suivis", () => {
+  const all = []; days.forEach(d => { const x = new Date(d); x.setHours(20); all.push(mk(x)); });
+  assert.equal(weekStats(all, MON, NOW, undefined, new Date(2026, 11, 2)).exceeds, false);
+  assert.equal(weekStats(all, MON, NOW).exceeds, true);
+});
