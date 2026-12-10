@@ -1,4 +1,4 @@
-import { units, kcal, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, FAMILIES, FAMILY_LABEL, family, bac, H, DEFAULT_PRICES } from "./calc.js";
+import { units, kcal, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, family, bac, H } from "./calc.js";
 import { weekStats, comparisonText, resultPhrase, dotsOver } from "./week.js";
 import { openStore, requestPersist, exportData, importData } from "./store.js";
 import { MOMENTS, momentOf, momentLabel, drinkTime, favKey, isFav, toggleFav, initialFavs, momentsInsight, REASONS, suggestedGoal, goalComment } from "./entry.js";
@@ -11,6 +11,7 @@ let weekStart = monday(new Date());
 let tab = "mois", selDay = sod(new Date()), monthRef = new Date(), beerSize = "demi", undo = null, tt = 0;
 // Écran « Ajouter un verre »
 let addAgo = 0, addDay = sod(new Date()), addTime = null, addMoment = null, basket = [], famTab = "biere", saving = false, otherDay = false, whenOpen = false;
+let semTab = "resume";
 let wz = 0, wzWhy = null, wzGoal = 10; // accueil : étape, raison, objectif
 const specs = new Map(); // clé -> boisson, rempli au rendu
 let installEvt = null;
@@ -32,7 +33,6 @@ function sinceDate() {
   return sod(new Date(t));
 }
 const goal = () => Number.isFinite(profile.g) && profile.g !== 10 ? profile.g : null;
-const euroKP = s => s.counted >= 3 ? `<strong>≈ ${int(s.eurosYear)} €</strong><small>par an à ce rythme</small>` : `<strong>… €</strong><small>par an, dès 3 jours suivis</small>`;
 const verres = n => fmt(n) + (n >= 2 ? " verres" : " verre");
 const whenLabel = x => x.m ? momentLabel(x.m) : hm(x.t);
 
@@ -71,7 +71,7 @@ function drinkRow(x) {
   return `<li>${icon(family(x))}<span>${esc(x.n)}<br><span class="note">${esc(whenLabel(x))} · ${esc(verres(x.u))} standard</span></span><button class="x" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)} (${esc(whenLabel(x))})">✕</button></li>`;
 }
 function viewSemaine() {
-  const now = new Date(), s = weekStats(drinks, weekStart, now, profile.prices, sinceDate());
+  const now = new Date(), s = weekStats(drinks, weekStart, now, sinceDate());
   const days = [...Array(7)].map((_, i) => addDays(weekStart, i)), since = sinceDate();
   const mx = Math.max(3, ...s.perDay), today = key(now);
   const bars = days.map((d, i) => {
@@ -86,13 +86,25 @@ function viewSemaine() {
     ${ds.length ? `<ul class="list card">${ds.map(drinkRow).join("")}</ul>` : d < since ? '<p class="note" style="margin:0">Pas encore suivi : ajoute tes verres de mémoire si tu t\'en souviens.</p>' : isT ? '<p class="note" style="margin:0">Rien de noté pour l\'instant.</p>' : '<p class="zerod">Jour sans alcool</p>'}</section>`;
   }).join("");
   const intro = !drinks.length ? `<div class="card intro"><h2>Fais le point, de mémoire</h2><p>Combien de verres d'alcool depuis lundi ? Touche <b>+</b> et ajoute-les jour par jour. Sans jugement, et tout reste sur ton téléphone.</p><a class="btn" href="#ajouter">Ajouter un verre</a></div>` : "";
-  return `<h1>Ma semaine : ${s.total} verre${s.total > 1 ? "s" : ""}</h1>${goal() !== null ? `<p class="goal${s.totalExact > goal() ? " over" : ""}">${s.totalExact > goal() ? "Au-dessus de" : "Dans"} ton objectif de ${goal()} verre${goal() > 1 ? "s" : ""} par semaine</p>` : ""}${wnav()}
+  const over = dotsOver(profile.s), gl = goal();
+  const resume = `<div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard</div><div class="note">${s.elapsed < 7 ? "Semaine en cours, " + s.elapsed + " jour" + (s.elapsed > 1 ? "s" : "") + " sur 7" : "Semaine complète"}</div></div></div>
+  <p class="sub" style="margin-top:10px">${resultPhrase(s)}</p>
+  ${gl !== null ? `<p class="goal${s.totalExact > gl ? " over" : ""}">${s.totalExact > gl ? "Au-dessus de" : "Dans"} ton objectif de ${gl} verre${gl > 1 ? "s" : ""} par semaine</p>` : ""}
   <div class="bars card">${bars}</div>
   ${intro}
-  <div class="kp"><div>${euroKP(s)}</div><div><strong>${int(s.kcal)}</strong><small>kcal</small></div><div><strong>${s.daysZero}</strong><small>jour${s.daysZero > 1 ? "s" : ""} sans</small></div></div>
-  <a class="lnk" href="#bilan">Voir mon bilan de la semaine<span aria-hidden="true">›</span></a>
-  ${list}
-  <p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
+  <div class="eq">
+   <div class="w"><strong>≈ ${s.croissants} croissant${s.croissants > 1 ? "s" : ""}</strong><small>${int(s.kcal)} kcal cette semaine</small></div>
+   <div><strong>${s.daysOver2 ? s.daysOver2 + " jour" + (s.daysOver2 > 1 ? "s" : "") : "Aucun jour"}</strong><small>à plus de 2 verres</small></div>
+   <div><strong>${s.daysZero ? s.daysZero + " jour" + (s.daysZero > 1 ? "s" : "") : "Pas encore"}</strong><small>${s.daysZero ? "sans alcool, bien joué" : "de jour sans alcool cette semaine"}</small></div>
+  </div>
+  <div class="card">${esc(comparisonText(s.exceeds, profile.s))}<div class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i >= 10 - over ? "o" : ""}"></i>`).join("")}</div>
+  <p class="note" style="margin:8px 0 0">Source : Baromètre de Santé publique France 2024.</p></div>
+  ${momentsHTML()}
+  <p class="note">Repère santé : 10 verres max par semaine, pas plus de 2 par jour, et des jours sans.</p>`;
+  const jours = `${list}<p class="note" style="margin-top:12px">Les nombres sont en verres standard (10 g d'alcool).</p>`;
+  return `<h1>Ma semaine</h1>${wnav()}
+  <div class="seg" role="group" aria-label="Affichage"><button data-stab="resume" aria-pressed="${semTab === "resume"}">Résumé</button><button data-stab="jours" aria-pressed="${semTab === "jours"}">Jour par jour</button></div>
+  ${semTab === "jours" ? jours : resume}`;
 }
 
 /* ---------- ajouter un verre ---------- */
@@ -157,7 +169,7 @@ function viewAjouter() {
 }
 function resetAdd(day) { whenOpen = false; addAgo = 0; addDay = sod(day || new Date()); addTime = null; addMoment = null; basket = []; otherDay = false; }
 
-/* ---------- mon bilan ---------- */
+/* ---------- tes moments ---------- */
 function momentsHTML() {
   const r = momentsInsight(drinks, new Date());
   if (!r.ready) return `<div class="card"><h2>Tes moments</h2><p class="note">Encore ${Math.max(1, Math.ceil(r.need - r.total))} verre${Math.ceil(r.need - r.total) >= 2 ? "s" : ""} notés sur 4 semaines, et tu verras à quels moments tu bois le plus. C'est souvent là qu'on peut lever le pied le plus facilement.</p></div>`;
@@ -165,25 +177,6 @@ function momentsHTML() {
   <div class="mom">${r.shares.map(x => `<div><span>${esc(x.label)}</span><i><b style="width:${x.pct}%" class="${x.k === r.top ? "top" : ""}"></b></i><small>${x.pct} %</small></div>`).join("")}</div>
   <p class="note" style="margin:8px 0 0">Sur les 4 dernières semaines. Une piste : prévoir une boisson sans alcool que tu aimes pour ce moment-là.</p></div>`;
 }
-function viewBilan() {
-  const now = new Date(), s = weekStats(drinks, weekStart, now, profile.prices, sinceDate());
-  const phrase = resultPhrase(s), over = dotsOver(profile.s);
-  return `<h1>Mon bilan de la semaine</h1>${wnav()}
-  <div class="hero">${bigGlass(Math.min(1, s.totalExact / 14))}<div><div class="big">${s.total}</div><div style="font-weight:600">verre${s.total > 1 ? "s" : ""} standard</div><div class="note">${s.elapsed < 7 ? "Semaine en cours, " + s.elapsed + " jour" + (s.elapsed > 1 ? "s" : "") + " sur 7" : "Semaine complète"}</div></div></div>
-  <p class="sub" style="margin-top:10px">${phrase}</p>
-  <div class="eq">
-   <div>${euroKP(s)}</div>
-   <div><strong>≈ ${s.croissants} croissant${s.croissants > 1 ? "s" : ""}</strong><small>${int(s.kcal)} kcal cette semaine</small></div>
-   <div><strong>${s.daysOver2 ? s.daysOver2 + " jour" + (s.daysOver2 > 1 ? "s" : "") : "Aucun jour"}</strong><small>à plus de 2 verres</small></div>
-   <div><strong>${s.daysZero ? s.daysZero + " jour" + (s.daysZero > 1 ? "s" : "") : "Pas encore"}</strong><small>${s.daysZero ? "sans alcool, bien joué" : "de jour sans alcool cette semaine"}</small></div>
-  </div>
-  <div class="card">${esc(comparisonText(s.exceeds, profile.s))}<div class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i >= 10 - over ? "o" : ""}"></i>`).join("")}</div>
-  <p class="note" style="margin:8px 0 0">Source : Baromètre de Santé publique France 2024.</p></div>
-  ${momentsHTML()}
-  <p class="note">Repère santé : 10 verres max par semaine, pas plus de 2 par jour, et des jours sans.</p>
-  <a class="btn ghost" href="#semaine">Retour à ma semaine</a>`;
-}
-
 /* ---------- historique ---------- */
 function viewHistorique() {
   return `<h1>Historique</h1><div class="card"><div class="tabs" role="tablist">${[["mois", "Mois"], ["semaine", "Semaines"], ["jour", "Jour"]].map(([t, l]) => `<button role="tab" data-tab="${t}" aria-selected="${t === tab}">${l}</button>`).join("")}</div><div id="panel">${panelHTML()}</div></div>`;
@@ -233,7 +226,7 @@ function driveHTML() {
 
 /* ---------- profil ---------- */
 function viewProfil() {
-  const p = profile, pr = { ...DEFAULT_PRICES, ...(p.prices || {}) };
+  const p = profile;
   return `<h1>Mon profil</h1>
   <form class="card form" id="prof">
    <label>Sexe<select id="ps"><option value="">Je préfère ne pas dire</option><option value="h">Homme</option><option value="f">Femme</option></select></label>
@@ -241,9 +234,6 @@ function viewProfil() {
    <label>Permis<select id="pp"><option value="0">Plus de 3 ans</option><option value="1">Probatoire (moins de 3 ans)</option><option value="n">Pas de permis</option></select></label>
    <label>Objectif (verres par semaine)<input id="pg" type="number" inputmode="numeric" min="0" max="50" value="${esc(p.g ?? 10)}"></label>
    <p class="note" style="margin-top:-4px">Pour info, le repère santé est de 10 verres par semaine.</p>
-   <h3>Prix moyens payés</h3>
-   <div class="grid2">${FAMILIES.map(f => `<label>${esc(FAMILY_LABEL[f])} (€)<input id="pr-${f}" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="${esc(pr[f])}"></label>`).join("")}</div>
-   <p class="note">Pour un demi, un verre de vin de 12,5 cl, 4 cl d'alcool fort, un cocktail de 18 cl.</p>
    <button class="btn" type="submit">Enregistrer</button>
    <p class="note" id="saved">Le poids et le sexe servent uniquement à l'estimation d'alcoolémie ; le sexe sert aussi à la comparaison. Sans sexe indiqué, l'estimation est calculée de la façon la plus prudente.</p>
   </form>
@@ -296,7 +286,7 @@ function viewBienvenue() {
   const dots = `<div class="wdots" aria-label="Étape ${wz + 1} sur 4">${[0, 1, 2, 3].map(i => `<i class="${i <= wz ? "on" : ""}"></i>`).join("")}</div>`;
   const nav = (cont = "Continuer") => `<div class="wnext"><button class="btn ghost" data-wz="next">Passer</button><button class="btn" data-wz="save">${cont}</button></div>`;
   if (wz === 0) return `${dots}<h1>Salut ! Ici, on compte tes verres d'alcool, pas les reproches.</h1>
-    <p class="sub">Mon Verre Clair t'aide à voir combien d'alcool tu bois vraiment, en verres, en euros et en calories. Pas de sermon, pas de compte à créer, et tout reste sur ton téléphone. Même nous, on ne voit rien.</p>
+    <p class="sub">Mon Verre Clair t'aide à voir combien d'alcool tu bois vraiment, en verres et en calories. Pas de sermon, pas de compte à créer, et tout reste sur ton téléphone. Même nous, on ne voit rien.</p>
     <h2 style="margin-top:14px">Qu'est-ce qui t'amène ?</h2>
     <div class="reasons">${REASONS.map(r => `<button class="wp rs${wzWhy === r.k ? " on" : ""}" data-why="${r.k}" aria-pressed="${wzWhy === r.k}"><span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></span></button>`).join("")}</div>
     ${nav()}`;
@@ -328,16 +318,16 @@ function openSheet(kind) { sheetKind = kind; renderSheet(); $("sheet").hidden = 
 function closeSheet() { $("sheet").hidden = true; sheetKind = null; }
 function renderSheet() { $("sheetin").innerHTML = sheetKind === "ios" ? iosHTML() : helpHTML(); }
 
-const ROUTES = ["semaine", "ajouter", "bilan", "historique", "conduite", "profil", "bienvenue"];
-function route() { const r = location.hash.slice(1); return r === "carnet" ? "historique" : r === "resultat" ? "bilan" : ROUTES.includes(r) ? r : "semaine"; }
+const ROUTES = ["semaine", "ajouter", "historique", "conduite", "profil", "bienvenue"];
+function route() { const r = location.hash.slice(1); return r === "carnet" ? "historique" : r === "resultat" || r === "bilan" ? "semaine" : ROUTES.includes(r) ? r : "semaine"; }
 function render() {
   const r = route();
-  const cur = r === "bilan" ? "semaine" : r;
+  const cur = r;
   for (const a of document.querySelectorAll("nav.tabbar a")) { if (a.dataset.r === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
   document.body.classList.toggle("wizard", r === "bienvenue");
   document.body.classList.toggle("add", r === "ajouter");
   banners();
-  const v = { semaine: viewSemaine, ajouter: viewAjouter, bilan: viewBilan, historique: viewHistorique, conduite: viewConduite, profil: viewProfil, bienvenue: viewBienvenue }[r];
+  const v = { semaine: viewSemaine, ajouter: viewAjouter, historique: viewHistorique, conduite: viewConduite, profil: viewProfil, bienvenue: viewBienvenue }[r];
   $("view").innerHTML = v();
   if (r === "profil" || (r === "bienvenue" && wz === 3)) { $("ps").value = profile.s || ""; $("pp").value = profile.p || "0"; }
 }
@@ -392,7 +382,8 @@ document.addEventListener("click", async e => {
   if (ds.wz === "done" || ds.wz === "home") { if ($("wprof")) readProfile(); return finishWizard(ds.wz === "done" ? "#ajouter" : "#semaine"); }
   // ma semaine
   if (ds.wk) { const w = addDays(weekStart, 7 * +ds.wk); if (w <= monday(new Date())) weekStart = w; return render(); }
-  if (ds.jump) return $("j-" + ds.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (ds.stab) { semTab = ds.stab; return rerender(); }
+  if (ds.jump) { semTab = "jours"; render(); return $("j-" + ds.jump)?.scrollIntoView({ block: "start" }); }
   if (ds.addon) { e.preventDefault(); resetAdd(parseKey(ds.addon)); keepAdd = true; if (location.hash === "#ajouter") { keepAdd = false; render(); } else location.hash = "#ajouter"; return; }
   if (ds.del) { const d = drinks.find(x => x.id === ds.del); if (!d) return; if (!await safe(() => store.removeDrink(d.id))) return; await reload(); rerender(); return toast("Verre supprimé.", async () => { await safe(() => store.addDrinks([d])); await reload(); render(); }); }
   // ajouter
@@ -444,7 +435,7 @@ function readProfile() {
   const num = id => { const el = $(id); if (!el) return undefined; const v = parseFloat(String(el.value).replace(",", ".")); return Number.isFinite(v) ? v : undefined; };
   const w = num("pw");
   const p = { s: $("ps").value, w: w >= 30 && w <= 250 ? w : undefined, p: $("pp").value };
-  if ($("pg")) { p.g = Math.min(50, Math.max(0, num("pg") ?? 10)); const prices = {}; for (const f of FAMILIES) { const v = num("pr-" + f); if (v !== undefined && v >= 0) prices[f] = v; } p.prices = prices; }
+  if ($("pg")) { p.g = Math.min(50, Math.max(0, num("pg") ?? 10)); }
   profile = { ...profile, ...p };
 }
 document.addEventListener("submit", async e => {
@@ -475,7 +466,7 @@ addEventListener("appinstalled", () => { installEvt = null; if (store) render();
   if (standalone()) requestPersist();
   if (!profile.onboarded) {
     if (drinks.length || profile.beer || profile.s) await saveProfile({ onboarded: true, favs });
-    else if (!location.hash || location.hash === "#semaine" || location.hash === "#bilan") location.replace("#bienvenue");
+    else if (!location.hash || location.hash === "#semaine") location.replace("#bienvenue");
   }
   render();
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});

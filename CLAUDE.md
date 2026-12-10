@@ -10,7 +10,7 @@ Appli web installable (PWA) qui aide chacun à se rendre compte de sa consommati
 ## Méthode de travail (à suivre à chaque demande)
 1. **Reformuler la demande et donner un avis franc** (risques, alternative plus simple).
 2. **Pour tout changement visible : maquette d'abord**, à valider par Dada **avant d'écrire le code**.
-   - Format : une page HTML avec des téléphones côte à côte, dans le style Pêche et menthe (modèles : `docs/maquettes/reorganisation.html`, `docs/maquettes/defi-janvier.html`), publiée comme artifact ou envoyée en captures d'écran.
+   - Format : une page HTML avec des téléphones côte à côte, dans le style Pêche et menthe (modèles : `docs/maquettes/reorganisation.html`, `docs/maquettes/ma-semaine.html`), publiée comme artifact ou envoyée en captures d'écran.
    - Ajouter sous la maquette « ce qui change » et les points à trancher, avec une recommandation.
 3. Construire en TDD (test qui échoue, puis code), lancer `npm test` et les e2e.
 4. **Montrer le rendu réel** (captures à 390 px, vérification à 360 et 320 px) et **attendre l'accord explicite de Dada (« go ») avant chaque push** : un push sur `main` publie le site en production.
@@ -25,16 +25,16 @@ Appli web installable (PWA) qui aide chacun à se rendre compte de sa consommati
 - **Pas de bouton de partage** (refus explicite de Dada).
 - **Conduite** : estimation indicative seulement, ne jamais écrire « tu peux conduire ». L'éthylotest ou l'alcootest reste la référence. Mention de non-responsabilité sur l'écran Conduite.
 - **Loi Évin** : ne jamais montrer l'alcool de façon attirante, rester sur l'angle santé et prise de conscience.
-- Les URL gardent les `#` (`#ajouter`, `#bilan`…) : choix de Dada.
+- Les URL gardent les `#` (`#ajouter`, `#semaine`…) : choix de Dada.
 
 ## Technique
 - Site statique **sans étape de build** : `index.html` (structure + tout le CSS) et modules ES natifs dans `js/`.
-  - `calc.js` calculs purs (verres standard, calories, prix, bières, alcoolémie)
+  - `calc.js` calculs purs (verres standard, calories, bières, alcoolémie)
   - `week.js` statistiques d'une semaine calendaire, textes de comparaison
   - `entry.js` saisie : moments, heure, favoris, « Tes moments », raisons et objectif de l'accueil
   - `store.js` IndexedDB (repli mémoire), export/import, nettoyage du profil importé
   - `ui.js` petites briques d'affichage ; `app.js` écrans, navigation, actions
-- `sw.js` : cache hors-ligne. **Incrémenter `VERSION` à chaque mise en ligne** (actuellement `carnet-v12`).
+- `sw.js` : cache hors-ligne. **Incrémenter `VERSION` à chaque mise en ligne** (actuellement `carnet-v15`).
 - Clés internes à ne pas changer (compatibilité des données) : base IndexedDB `carnet`, champ `app: "mon-carnet-alcool"` des sauvegardes.
 - Toute donnée importée passe par `sanitizeProfile` / `validDrink` ; tout texte affiché passe par `esc()`.
 

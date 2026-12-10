@@ -38,7 +38,7 @@ console.log("cta:", await p.textContent('[data-act="save"]'));
 await p.click('[data-act="save"]'); await p.waitForSelector(".bars");
 await p.screenshot({ path: out + "/3-semaine.png", fullPage: true }); await wide("semaine");
 console.log("titre:", await p.textContent("h1"));
-await p.click(".lnk"); await p.waitForSelector(".hero"); await p.waitForTimeout(1200);
+await p.waitForSelector(".hero"); await p.waitForTimeout(1200);
 await p.screenshot({ path: out + "/4-bilan.png", fullPage: true }); await wide("bilan");
 await p.click('a[data-r="historique"]'); await p.waitForSelector("#panel");
 await p.screenshot({ path: out + "/5-historique.png", fullPage: true }); await wide("hist");
@@ -52,6 +52,6 @@ await p.reload(); await p.waitForSelector("#prof"); console.log("permis gardé:"
 await p.click("#helpbtn"); await p.waitForSelector("#sheet:not([hidden])"); await p.keyboard.press("Escape");
 await p.click('a[data-r="semaine"]'); await p.waitForSelector(".bars"); await p.click('[data-wk="-1"]'); await wide("semaine-1");
 const before = await p.locator(".dsec .x").count(); await p.click('a[data-r="semaine"]'); await p.click('[data-wk="1"]').catch(() => {});
-await p.setViewportSize({ width: 320, height: 700 }); for (const r of ["semaine", "ajouter", "bilan", "historique", "conduite", "profil"]) { await p.goto("http://localhost:4568/#" + r); await p.waitForTimeout(300); await wide("320-" + r); }
+await p.setViewportSize({ width: 320, height: 700 }); for (const r of ["semaine", "ajouter", "historique", "conduite", "profil"]) { await p.goto("http://localhost:4568/#" + r); await p.waitForTimeout(300); await wide("320-" + r); }
 console.log("erreurs:", JSON.stringify(errs));
 await b.close(); srv.close();

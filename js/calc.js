@@ -1,4 +1,4 @@
-// Calculs purs : verres standards, calories, prix, bières par paliers, alcoolémie estimée.
+// Calculs purs : verres standards, calories, bières par paliers, alcoolémie estimée.
 export const H = 3.6e6, DAY = 864e5;
 
 export const units = (ml, deg) => ml * deg / 100 * 0.8 / 10;
@@ -68,14 +68,6 @@ export function family(d) {
 export function kcal(d) {
   const sucre = Number.isFinite(d.sucre) ? d.sucre : SUCRE[family(d)];
   return d.ml * d.deg / 100 * 0.8 * 7 + d.ml * sucre;
-}
-
-export const DEFAULT_PRICES = { biere: 3, vin: 3, fort: 4, cocktail: 8 };
-const REF_ML = { biere: 250, vin: 125, fort: 40, cocktail: 180 };
-
-export function price(d, prices) {
-  const f = family(d), p = { ...DEFAULT_PRICES, ...(prices || {}) };
-  return p[f] * d.ml / REF_ML[f];
 }
 
 // Repris de la V1 : Widmark, élimination linéaire prudente.

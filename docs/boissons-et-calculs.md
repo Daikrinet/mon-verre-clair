@@ -38,10 +38,6 @@ Boisson personnalisée : nom, volume, degré ; famille déduite du degré ; sucr
 ## Calories
 `kcal = grammes d'alcool × 7 + volume (ml) × sucre`. Équivalent : 1 croissant = 250 kcal.
 
-## Argent
-Prix par défaut (modifiables dans le profil) : bière 3 € pour 25 cl, vin 3 € pour 12,5 cl, fort 4 € pour 4 cl, cocktail 8 € pour 18 cl (proportionnels au volume).
-**€ par an** = dépense des jours suivis ÷ nombre de jours suivis × 365, arrondi à 100 €, affiché seulement à partir de **3 jours suivis**.
-
 ## Semaine et repères
 - Semaine calendaire, du lundi au dimanche. Jours « suivis » = jours écoulés depuis le premier jour d'utilisation (`profile.since`, ou le plus ancien verre noté).
 - Repères Santé publique France : **max 10 verres par semaine, 2 par jour, des jours sans alcool**.

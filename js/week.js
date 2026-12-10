@@ -1,5 +1,5 @@
 // Statistiques d'une semaine calendaire (lundi au dimanche) et messages de comparaison.
-import { kcal as kcalOf, price, units } from "./calc.js";
+import { kcal as kcalOf, units } from "./calc.js";
 
 const EPS = 1e-9;
 const r1 = x => Math.round(x * 10) / 10;
@@ -14,20 +14,20 @@ export function defaultWeekStart(now) {
   return now.getDay() === 1 ? new Date(m.getFullYear(), m.getMonth(), m.getDate() - 7) : m;
 }
 
-// since : premier jour d'utilisation ; les jours d'avant ne comptent ni comme « sans alcool » ni dans le € par an.
-export function weekStats(drinks, start, now, prices, since) {
+// since : premier jour d'utilisation ; les jours d'avant ne comptent pas comme « sans alcool ».
+export function weekStats(drinks, start, now, since) {
   const days = weekDays(start);
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
   const weekEnd = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 7).getTime();
   const end = Math.min(tomorrow, weekEnd);
   const elapsed = days.filter(d => d.getTime() < end).length;
   const raw = [0, 0, 0, 0, 0, 0, 0];
-  let kcal = 0, euros = 0;
+  let kcal = 0;
   for (const d of drinks) {
     if (d.t < days[0].getTime() || d.t >= end) continue;
     let i = 6; while (i > 0 && d.t < days[i].getTime()) i--;
     raw[i] += Number.isFinite(d.u) ? d.u : units(d.ml, d.deg);
-    kcal += kcalOf(d); euros += price(d, prices);
+    kcal += kcalOf(d);
   }
   const from = since ? new Date(since.getFullYear(), since.getMonth(), since.getDate()).getTime() : -Infinity;
   const idx = [...Array(elapsed).keys()].filter(i => days[i].getTime() >= from);
@@ -40,7 +40,6 @@ export function weekStats(drinks, start, now, prices, since) {
     total: Math.round(sum), totalExact: r1(sum), perDay: raw.map(r1), elapsed,
     kcal: Math.round(kcal), croissants: Math.round(kcal / 250),
     counted,
-    eurosYear: counted >= 3 ? Math.round(euros / counted * 365 / 100) * 100 : 0,
     daysOver2, daysZero,
     exceeds: sum > 10 + EPS || daysOver2 > 0 || (counted === 7 && daysZero === 0)
   };

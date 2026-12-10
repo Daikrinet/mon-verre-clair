@@ -5,7 +5,7 @@ Toutes prises avec Dada en décembre 2026.
 ## Intention
 - **But** : aider les gens à se rendre compte de leur consommation. Constat de départ de Dada : en buvant très peu lui-même, il voit que la consommation autour de lui est élevée. **Éveiller les consciences, pas moraliser.**
 - Les personnes visées ne se pensent pas concernées et ne tiendront pas un carnet quotidien : d'où une **porte d'entrée « faire le point sur sa semaine, de mémoire, en moins d'une minute »**.
-- Résultat d'abord en **équivalents concrets** (€ sur un an, calories en croissants, jours chargés, jours sans), puis une **comparaison douce** aux autres adultes (Santé publique France). Repères officiels en retrait.
+- Résultat d'abord en **équivalents concrets** (calories en croissants, jours chargés, jours sans), puis une **comparaison douce** aux autres adultes (Santé publique France). Repères officiels en retrait.
 - Design **attractif, coloré, rassurant** ; pas de rouge alarmant.
 
 ## Forme et technique
@@ -36,7 +36,7 @@ Toutes prises avec Dada en décembre 2026.
 
 ## Relecture (10/12)
 - Les jours **avant la première utilisation** ne comptent pas comme « jours sans alcool » (« Pas encore suivi »).
-- Le **€ par an** n'est extrapolé qu'à partir de **3 jours suivis**.
+- ~~Le € par an n'est extrapolé qu'à partir de 3 jours suivis.~~ Supprimé le 10/12 (voir plus bas).
 - Le bouton dit « Ajouter N **boissons** » (une pinte = 2 verres standard).
 - L'objectif s'affiche sous « Ma semaine » s'il est différent de 10.
 - **Objectif libre de 0 à 50** : « bloquer à 10, c'est déjà un jugement » (Dada). Au-delà de 10, simple info neutre sur le repère santé.
@@ -47,7 +47,7 @@ Toutes prises avec Dada en décembre 2026.
 
 ## Promotion
 - **Pas de bouton de partage** (refus de Dada).
-- Validé : prévenir l'entourage (Dada s'en charge) et un mode **défi de janvier** prêt avant le 1er janvier (voir `backlog.md`).
+- Validé : prévenir l'entourage (Dada s'en charge) et ~~un mode défi de janvier~~ (abandonné le 10/12, voir plus bas).
 
 ## Premier test utilisateur (10/12)
 - La personne n'a pas compris tout de suite que l'appli parlait d'alcool : le nom évite exprès le mot. Ajout d'une accroche sous le nom (« Ta conso d'alcool, sans jugement »), du mot « alcool » dès la première phrase de l'accueil, dans le titre de la page et les descriptions.
@@ -60,3 +60,10 @@ Toutes prises avec Dada en décembre 2026.
 - Écartés : ajout en un tap avec « Annuler » (casse « Ajouter N boissons »), fusion des formats dans la ligne (cache le choix qui change le calcul). Inchangés : compteur − n +, étoile, bouton + central.
 - Le récap « Ma sélection · N verres standard » garde son titre : il couvre toutes les familles (vin + bière), les lignes ne montrent que l'onglet affiché.
 - À regarder à l'usage : si les mêmes verres reviennent presque toujours, pousser les favoris plutôt qu'alléger encore l'écran.
+
+## « Ma semaine » en un seul écran, sans coût (10/12)
+- Deux écrans portaient le même onglet « Ma semaine » (le bilan et la semaine jour par jour) et l'un ou l'autre s'ouvrait au hasard de la dernière adresse gardée (`#bilan` ou `#semaine`). Confusant (Dada).
+- **Un seul écran « Ma semaine », deux vues** (choix B de Dada, maquette `docs/maquettes/ma-semaine.html`) : **Résumé** (gros chiffre, phrase, objectif, barres par jour, équivalences, comparaison, « Tes moments ») et **Jour par jour** (liste, « + Ajouter », suppression). Ouvre toujours sur Résumé ; un tap sur une barre ouvre Jour par jour à ce jour.
+- L'ancien `#bilan` redirige vers « Ma semaine ». Plus de lien « Voir mon bilan de la semaine ».
+- **Le coût (€) disparaît** : jugé « bien trop approximatif », et « l'objectif c'est la santé avant tout » (Dada). Retirés : le € par an, les prix moyens du profil, le mot « euros » dans l'accueil et la description du site. Les anciennes sauvegardes restent lisibles (le champ `prices` est ignoré à l'import).
+- **Mode défi de janvier abandonné** (Dada) : maquette supprimée, plus de carte d'invitation prévue. L'option « Relever un défi » de l'accueil reste (objectif suggéré 0).

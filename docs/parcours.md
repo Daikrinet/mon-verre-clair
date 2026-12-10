@@ -9,13 +9,12 @@ Chaque écran a « Passer ».
 La marque `profile.onboarded` empêche de le revoir ; posée automatiquement pour les utilisateurs qui avaient déjà des données.
 
 ## Ma semaine (accueil, `#semaine`)
-Titre « Ma semaine : N verres », objectif si différent de 10, navigation entre semaines, barres par jour, € par an (dès 3 jours suivis), kcal, jours sans, lien « Voir mon bilan de la semaine », détail de chaque jour (heure ou moment, suppression avec Annuler, « + Ajouter » sur un jour). Jours avant la première utilisation : « Pas encore suivi ».
+Titre « Ma semaine », navigation entre semaines, puis deux vues (Résumé ouvert par défaut ; l'ancien `#bilan` y mène aussi).
+- **Résumé** : gros chiffre en verres standard, phrase douce, objectif si différent de 10, barres par jour (un tap ouvre Jour par jour), croissants et kcal, jours à plus de 2 verres, jours sans, comparaison SPF avec 10 pastilles, « Tes moments », repère santé.
+- **Jour par jour** : détail de chaque jour (heure ou moment, suppression avec Annuler, « + Ajouter » sur un jour). Jours avant la première utilisation : « Pas encore suivi ».
 
 ## Ajouter un verre (bouton +, `#ajouter`)
 Quand ? (une ligne « Aujourd'hui · heure · Modifier » ; dépliée : Aujourd'hui, Hier, 5 jours précédents, Autre jour → heure (Maintenant, −1 h, −2 h, réglable) ou moment pour un jour passé ; déplié d'office pour un autre jour) → Mes favoris → Toutes les boissons (onglets Bières, Vins, Forts, Cocktails ; formats de bière) → Boisson personnalisée → bouton « Ajouter N boissons · quand » (seulement une fois une boisson choisie). Pas de bandeau « Mon Verre Clair » sur cet écran, « ? » pour l'aide.
-
-## Mon bilan de la semaine (`#bilan`)
-Total en verres standard, phrase douce, € par an, croissants, jours à plus de 2 verres, jours sans, comparaison SPF avec 10 pastilles, « Tes moments », repère santé.
 
 ## Historique (`#historique`)
 Onglets Mois (calendrier coloré), Semaines (4 dernières, comparées à l'objectif), Jour (détail et suppression). Pas de saisie.
@@ -24,7 +23,7 @@ Onglets Mois (calendrier coloré), Semaines (4 dernières, comparées à l'objec
 Estimation, verres du jour, « Noter un verre maintenant », encadré d'avertissement.
 
 ## Profil (`#profil`)
-Sexe, poids, permis, objectif (avec info repère santé), prix moyens, texte plus grand, sauvegarder/restaurer mes données, installer l'appli, repères, « Comment l'appli calcule ».
+Sexe, poids, permis, objectif (avec info repère santé), texte plus grand, sauvegarder/restaurer mes données, installer l'appli, repères, « Comment l'appli calcule ».
 
 ## Partout
 Bouton « Aide » (Alcool Info Service), bandeau d'installation (Android : bouton direct ; iPhone : guide en 3 gestes), messages avec « Annuler ».

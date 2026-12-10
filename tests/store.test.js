@@ -56,7 +56,7 @@ test("C1 : profil importé assaini", async () => {
   const s = await openStore(new IDBFactory());
   const evil = { app: "mon-carnet-alcool", version: 1, drinks: [], profile: { s: "h", w: "70\"><img src=x onerror=alert(1)>", prices: { biere: "\"><img>", vin: 4 }, beer: { tier: "x", size: "pinte", deg: "<b>" }, big: true, hack: "<script>" } };
   await importData(s, JSON.stringify(evil));
-  assert.deepEqual(await s.getProfile(), { s: "h", prices: { vin: 4 }, beer: { tier: "legere", size: "pinte" }, big: true });
+  assert.deepEqual(await s.getProfile(), { s: "h", beer: { tier: "legere", size: "pinte" }, big: true });
 });
 test("C1/M5 : profil importé fusionné avec l'existant", async () => {
   const s = await openStore(new IDBFactory()); await s.setProfile({ w: 80, g: 7 });

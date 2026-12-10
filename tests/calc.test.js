@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { units, family, kcal, price, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, bac } from "../js/calc.js";
+import { units, family, kcal, PRESETS, BEER_TIERS, BEER_SIZES, beer, BILAN_DRINKS, bac } from "../js/calc.js";
 
 const P = n => PRESETS.find(p => p.n === n);
 test("units bière 25 cl 5 %", () => assert.equal(units(250, 5), 1));
@@ -23,8 +23,6 @@ test("famille par champ, par ancien nom V1, par degré", () => {
   assert.equal(family({ n: "Perso", ml: 100, deg: 16 }), "vin");
   assert.equal(family({ n: "Perso", ml: 40, deg: 16.1 }), "fort");
 });
-test("prix pinte = 2 × demi", () => assert.equal(price(beer("legere", "pinte")), 6));
-test("prix personnalisés", () => assert.equal(price(P("Whisky"), { biere: 3, vin: 3, fort: 8, cocktail: 8 }), 8));
 test("BILAN_DRINKS pointe vers des préréglages", () => { for (const n of Object.values(BILAN_DRINKS)) assert.ok(P(n), n); });
 test("bac sans profil = null", () => assert.equal(bac([], {}, Date.now()), null));
 test("bac : 1 verre, 70 kg, homme, à l'instant ≈ 0,2 g/L", () => {

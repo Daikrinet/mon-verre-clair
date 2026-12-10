@@ -17,7 +17,7 @@ Toutes les données restent sur le téléphone. Il n'y a ni compte, ni serveur, 
 Un accueil en 4 écrans, chacun facile à passer, avec une pointe d'humour : à quoi sert l'appli et ce qui t'amène (curiosité, faire le point, lever le pied, relever un défi), ton objectif de verres par semaine (suggéré selon ta raison), tes boissons habituelles (qui deviennent des favoris), puis sexe, poids et permis pour l'estimation d'alcoolémie.
 
 ### Ma semaine (écran d'accueil)
-- La semaine du lundi au dimanche : un graphique par jour, l'argent sur un an à ce rythme, les calories, les jours sans alcool.
+- La semaine du lundi au dimanche : un graphique par jour, les calories, les jours sans alcool, deux vues (Résumé et Jour par jour).
 - Le détail de chaque jour, avec l'heure ou le moment de chaque verre. Une erreur se corrige d'un geste.
 
 ### Ajouter un verre (bouton + au centre)
@@ -27,9 +27,8 @@ Un accueil en 4 écrans, chacun facile à passer, avec une pointe d'humour : à 
 - Une étoile sur n'importe quelle boisson la met en **favori**.
 - On peut choisir plusieurs verres avant de valider.
 
-### Mon bilan de la semaine
+### Ma semaine : le résumé
 - Le total en verres standards ;
-- l'**argent dépensé** sur un an à ce rythme ;
 - les **calories**, avec leur équivalent en croissants ;
 - les **jours à plus de 2 verres** et les **jours sans alcool** ;
 - une **comparaison douce** avec les autres adultes en France ;
@@ -81,7 +80,7 @@ Pour reprendre le projet (avec ou sans Claude) : lire `CLAUDE.md`, puis le dossi
 Il n'y a aucune étape de build : les fichiers de la racine sont servis tels quels (HTML, CSS, modules JavaScript natifs).
 
 ```
-js/calc.js    calculs : verres standards, calories, prix, bières, alcoolémie
+js/calc.js    calculs : verres standards, calories, bières, alcoolémie
 js/week.js    statistiques sur 7 jours et textes de comparaison
 js/store.js   stockage IndexedDB (ou mémoire), sauvegarde et restauration
 js/entry.js   saisie : moments, heure, favoris, « Tes moments »
